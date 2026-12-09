@@ -188,7 +188,7 @@ export const MarkdownTab: React.FC = observer(() => {
 					{label: '[text](url)', content: '[Masked link](https://teamdesk.help)'},
 					{label: '<url>', content: '<https://teamdesk.help>'},
 					{label: 'url', content: 'https://teamdesk.help'},
-					{label: '<email>', content: '<support@fluxer.com>'},
+					{label: '<email>', content: '<support@teamdesk.help>'},
 				],
 			},
 			{

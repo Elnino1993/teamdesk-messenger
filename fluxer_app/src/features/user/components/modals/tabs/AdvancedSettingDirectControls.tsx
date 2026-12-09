@@ -8,7 +8,6 @@ import {
 	VideoSeekThumbnailsControl,
 } from '@app/features/user/components/modals/tabs/advanced_settings_tab/AdvancedAccessibilityControls';
 import {
-	DownloadButtonControl,
 	FavoritesControl,
 	HelpCenterButtonControl,
 	HideKeyboardHintsControl,
@@ -212,9 +211,8 @@ export const AdvancedSettingControl = observer(({item}: {item: SearchableSetting
 				<PlutoniumButtonControl data-flx="user.advanced-setting-direct-controls.advanced-setting-control.plutonium-button-control" />
 			);
 		case 'appearance-show-download-button':
-			return (
-				<DownloadButtonControl data-flx="user.advanced-setting-direct-controls.advanced-setting-control.download-button-control" />
-			);
+			// TeamDesk: the download button is gone, so is its toggle
+			return null;
 		case 'chat-settings-auto-send-gifs':
 			return (
 				<AutoSendGifsControl data-flx="user.advanced-setting-direct-controls.advanced-setting-control.auto-send-gifs-control" />

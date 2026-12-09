@@ -3,7 +3,6 @@
 import {APP_STORE_NAME, GOOGLE_PLAY_NAME} from '@app/features/app/config/I18nDisplayConstants';
 import {DEFAULT_PREMIUM_PRODUCT_NAME, PRODUCT_NAME} from '@app/features/app/config/ProductConstants';
 import RuntimeConfig from '@app/features/app/state/RuntimeConfig';
-import DeveloperOptions from '@app/features/devtools/state/DeveloperOptions';
 import type {PremiumStateResponse, PriceIdsResponse} from '@fluxer/schema/src/domains/premium/PremiumSchemas';
 import type {PremiumStoreSubscriptionState} from '@fluxer/schema/src/domains/premium/StoreBillingSchemas';
 
@@ -19,17 +18,13 @@ export function getPremiumProductFullName(): string {
 }
 
 export function shouldShowPremiumFeatures(): boolean {
-	if (DeveloperOptions.selfHostedModeOverride) {
-		return false;
-	}
-	return !RuntimeConfig.isSelfHosted() || RuntimeConfig.premiumEnabled;
+	// TeamDesk: no paid tiers in this messenger
+	return false;
 }
 
 export function shouldShowFluxerPremiumIcon(): boolean {
-	if (DeveloperOptions.selfHostedModeOverride) {
-		return false;
-	}
-	return !RuntimeConfig.isSelfHosted();
+	// TeamDesk: no paid tiers in this messenger
+	return false;
 }
 
 export function arePremiumPurchasesAvailable(purchaseDisabled = false): boolean {

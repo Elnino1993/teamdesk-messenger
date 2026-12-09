@@ -18,7 +18,7 @@ export const APP_STORE_NAME = 'App Store';
 export const GOOGLE_PLAY_NAME = 'Google Play';
 export const PIX_PAYMENT_METHOD = 'Pix';
 export const UPI_PAYMENT_METHOD = 'UPI';
-export const SUPPORT_EMAIL = 'support@fluxer.com';
+export const SUPPORT_EMAIL = 'support@teamdesk.help';
 export const SUPPORT_EMAIL_MAILTO = `mailto:${SUPPORT_EMAIL}`;
 export const I18N_WEBLATE_DOMAIN = 'weblate.fluxer.tools';
 export const I18N_WEBLATE_URL = `https://${I18N_WEBLATE_DOMAIN}`;
@@ -41,8 +41,8 @@ export const LINK_PREVIEW_EXAMPLE_URL = 'https://teamdesk.help';
 export const EXAMPLE_GIF_URLS = `${EXAMPLE_URL}/gif1.gif\n${EXAMPLE_URL}/gif2.gif`;
 export const THE_OTHER_PLATFORM_TEMPLATE_EXAMPLE_URL = `https://${THE_OTHER_PLATFORM.toLowerCase()}.new/abcd1234`;
 const DESKTOP_DOWNLOAD_URLS: Record<string, string> = {
-	stable: 'https://fluxer.com/download',
-	canary: 'https://canary.fluxer.com/download',
+	stable: 'https://messenger.teamdesk.help/',
+	canary: 'https://messenger.teamdesk.help/',
 	development: 'http://localhost:8088/download',
 };
 
