@@ -185,9 +185,9 @@ export const MarkdownTab: React.FC = observer(() => {
 			{
 				title: i18n._(LINKS_DESCRIPTOR),
 				items: [
-					{label: '[text](url)', content: '[Masked link](https://fluxer.com)'},
-					{label: '<url>', content: '<https://fluxer.com>'},
-					{label: 'url', content: 'https://fluxer.com'},
+					{label: '[text](url)', content: '[Masked link](https://teamdesk.help)'},
+					{label: '<url>', content: '<https://teamdesk.help>'},
+					{label: 'url', content: 'https://teamdesk.help'},
 					{label: '<email>', content: '<support@fluxer.com>'},
 				],
 			},

@@ -354,7 +354,8 @@ function createGuildNavigationRows({
 			focusTargetIdentity: 'add-guild',
 		});
 	}
-	if (visibility.downloadVisible) {
+	// TeamDesk: no own desktop client yet, so the download row is off
+	if (false && visibility.downloadVisible) {
 		rows.push({
 			kind: 'download',
 			key: 'download',
