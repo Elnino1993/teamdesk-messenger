@@ -338,7 +338,8 @@ function createGuildNavigationRows({
 			});
 		}
 	}
-	if (visibility.discoveryVisible) {
+	// TeamDesk: team messenger, no public community discovery
+	if (false && visibility.discoveryVisible) {
 		rows.push({
 			kind: 'discovery',
 			key: 'discovery',
