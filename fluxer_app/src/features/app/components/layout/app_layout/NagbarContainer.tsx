@@ -93,9 +93,11 @@ const NAGBARS: Record<NagbarType, NagbarEntry> = {
 	[NagbarType.CUSTOM_CSS_OFF]: {Component: CustomCssOffNagbar},
 };
 
-export const NagbarContainer: React.FC<NagbarContainerProps> = observer(({nagbars}) => {
+export const NagbarContainer: React.FC<NagbarContainerProps> = observer(({nagbars: allNagbars}) => {
 	const mobileLayout = MobileLayout;
 	const showPremiumFeatures = shouldShowPremiumFeatures();
+	// TeamDesk: no own desktop or mobile apps yet, so no download prompts
+	const nagbars = allNagbars.filter((n) => n.type !== NagbarType.MOBILE_APP && n.type !== NagbarType.DESKTOP_DOWNLOAD);
 	if (nagbars.length === 0) return null;
 	return (
 		<div className={styles.container} data-flx="app.app-layout.nagbar-container.container">
