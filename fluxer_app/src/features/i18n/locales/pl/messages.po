@@ -1417,7 +1417,7 @@ msgstr "{count, plural, one {# na scenie} few {# na scenie} many {# na scenie} o
 #. Heading of the list of Operator Passes in the Operator Pass settings, and the count of passes an account has. Operator Pass is a product name, keep it as is.
 #: src/features/premium/components/operator_pass/OperatorPassHoldingsSection.tsx
 msgid "{count, plural, one {# Operator Pass} other {# Operator Passes}}"
-msgstr "{count, plural, one {# przepustka Operator Pass} few {# przepustki Operator Pass} many {# przepustek Operator Pass} other {# przepustki Operator Pass}}"
+msgstr "{count, plural, one {# przepustka TeamDesk Pass} few {# przepustki TeamDesk Pass} many {# przepustek TeamDesk Pass} other {# przepustki TeamDesk Pass}}"
 
 #: src/features/messaging/utils/ReactionUtils.ts
 msgid "{count, plural, one {# other} other {# others}}"
@@ -7594,7 +7594,7 @@ msgstr "Rozmowy, na które zezwalasz, nadal będą przychodzić, ale bez dzwonka
 #. Row in the list of Operator Passes for the pass that comes with Visionary. {date} is the date the account got Visionary, without a time. Visionary is a product name, keep it as is.
 #: src/features/premium/components/operator_pass/OperatorPassHoldingsSection.tsx
 msgid "Came with Visionary, {date}"
-msgstr "Dołączona do Visionary, {date}"
+msgstr "Dołączona do TeamDesk Founder, {date}"
 
 #. Generic voice/video setting label for the active camera device.
 #. Name of the macOS Camera permission. Use the name macOS shows under System Settings, Privacy & Security in this language.
@@ -11861,7 +11861,7 @@ msgstr "Nie udało się załadować kodów zapasowych."
 #. Muted line in settings when the list of paid Operator Pass purchases could not be loaded. A Try again button follows. Operator Pass is a product name.
 #: src/features/premium/components/operator_pass/OperatorPassPurchasesSection.tsx
 msgid "Couldn't load your Operator Pass purchases."
-msgstr "Nie udało się załadować Twoich zakupów Operator Pass."
+msgstr "Nie udało się załadować Twoich zakupów TeamDesk Pass."
 
 #. Error message in the search result open failed modal.
 #: src/features/search/components/alerts/SearchResultOpenFailedModal.tsx
@@ -11916,7 +11916,7 @@ msgstr "Nie udało się ponownie wygenerować klucza tajnego"
 #. Title of the generic fallback error modal shown when rejoining the Visionary community fails.
 #: src/features/app/components/dialogs/components/plutonium/hooks/useCommunityActions.tsx
 msgid "Couldn't rejoin the Visionary community"
-msgstr "Nie udało się ponownie dołączyć do społeczności Visionary"
+msgstr "Nie udało się ponownie dołączyć do społeczności TeamDesk Founder"
 
 #. Error message in the use entrance sound. Keep the tone plain and specific.
 #: src/features/user/components/modals/tabs/hooks/useEntranceSound.ts
@@ -15143,7 +15143,7 @@ msgstr "Każda z nich wymaga klucza API od dostawcy. Zostaw pola puste, aby pomi
 #. Error when you try to pass on an Operator Pass that cannot move. Visionary is a product name and stays untranslated.
 #: src/features/premium/components/operator_pass/OperatorPassPassItOnModal.tsx
 msgid "Each pass can be passed on only once, so a pass you received can't be passed on again. The pass in your Visionary can't be passed on either."
-msgstr "Każdą przepustkę można przekazać tylko raz, więc otrzymanej przepustki nie można przekazać ponownie. Przepustki wchodzącej w skład Twojego Visionary również nie można przekazać."
+msgstr "Każdą przepustkę można przekazać tylko raz, więc otrzymanej przepustki nie można przekazać ponownie. Przepustki wchodzącej w skład Twojego TeamDesk Founder również nie można przekazać."
 
 #. Description of turning on personal notes in the setup wizard.
 #: src/features/app/components/setup/SetupPolicySteps.tsx
@@ -16576,7 +16576,7 @@ msgstr "Wszyscy w kanale {channel} będą Cię słyszeć."
 #. Bullet point in the P2P call dialog. Plutonium is the name of the paid subscription and must not be translated. 4K and fps are video terms.
 #: src/features/voice/utils/VoiceMessageDescriptors.ts
 msgid "Everyone in the call gets Plutonium stream quality for free, with up to 4K source resolution and 60 fps."
-msgstr "Wszyscy w rozmowie otrzymują bezpłatnie jakość transmisji Plutonium: do 4K rozdzielczości źródłowej i 60 FPS."
+msgstr "Wszyscy w rozmowie otrzymują bezpłatnie jakość transmisji TeamDesk Pro: do 4K rozdzielczości źródłowej i 60 FPS."
 
 #. Body of the confirmation dialog before a moderator ends a live stage, when ending it disconnects everyone.
 #: src/features/voice/utils/StageMessageDescriptors.ts
@@ -18612,7 +18612,7 @@ msgstr "Kup {operatorPassName}"
 #. Button next to the list of Operator Passes in the Operator Pass settings. It opens the Operator Pass checkout. Operator Pass is a product name.
 #: src/features/premium/components/operator_pass/OperatorPassHoldingsSection.tsx
 msgid "Get another pass"
-msgstr "Uzyskaj kolejną przepustkę Operator Pass"
+msgstr "Uzyskaj kolejną przepustkę TeamDesk Pass"
 
 #. Label in the notifications.
 #: src/features/user/components/modals/tabs/notifications_tab/Notifications.tsx
@@ -19602,7 +19602,7 @@ msgstr "Ukryj przycisk centrum pomocy"
 #. Switch under the Operator Pass badge row in the "Badges" profile settings, with no description under it. When on, other people no longer see the number of passes on the badge or on the Operators' wall. Operator Pass is a product name and stays untranslated.
 #: src/features/user/components/modals/tabs/my_profile_tab/ProfileBadgeSettings.tsx
 msgid "Hide how many Operator Passes you have"
-msgstr "Ukryj, ile masz przepustek Operator Pass"
+msgstr "Ukryj, ile masz przepustek TeamDesk Pass"
 
 #. Short label in the system welcome section. Keep it concise.
 #: src/features/guild/components/modals/guild_tabs/guild_overview_tab/sections/SystemWelcomeSection.tsx
@@ -19979,7 +19979,7 @@ msgstr "Akceptuję <0>warunki {OPERATOR_PASS_NAME}</0>. Każdą przepustkę moż
 #. Required checkbox in the dialog where a Visionary turns on the Operator Pass that comes with Visionary. Consumer law text, translate faithfully and keep every condition. The linked text names the Operator Pass terms document. {OPERATOR_PASS_NAME} is a product name and stays untranslated, and so does Visionary. Passed on means given to another account with the Pass it on feature.
 #: src/features/premium/components/operator_pass/OperatorPassVisionaryModal.tsx
 msgid "I accept the <0>{OPERATOR_PASS_NAME} terms</0>. This pass is part of your Visionary, so it can't be passed on."
-msgstr "Akceptuję <0>warunki {OPERATOR_PASS_NAME}</0>. Ta przepustka jest częścią pakietu Visionary, więc nie można jej przekazać."
+msgstr "Akceptuję <0>warunki {OPERATOR_PASS_NAME}</0>. Ta przepustka jest częścią pakietu TeamDesk Founder, więc nie można jej przekazać."
 
 #. Primary button label for accepting updated Terms of service.
 #: src/features/auth/components/modals/TermsAcceptanceModal.tsx
@@ -20075,7 +20075,7 @@ msgstr "Jeśli macOS poprosi o zamknięcie i ponowne otwarcie aplikacji {product
 #. Text under the Plutonium page heading about other ways to support the app. productName is the app name.
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
 msgid "If open source and self-hosting are the parts you care about most, the Operator Pass and donations are good ways to support {productName}."
-msgstr "Jeśli najbardziej zależy Ci na otwartym kodzie i własnym hostingu, Operator Pass i darowizny to dobre sposoby na wspieranie {productName}."
+msgstr "Jeśli najbardziej zależy Ci na otwartym kodzie i własnym hostingu, TeamDesk Pass i darowizny to dobre sposoby na wspieranie {productName}."
 
 #. Report flow: safety banner shown on urgent questions and on the summary of an urgent report.
 #: src/features/moderation/components/report_flow/ReportFlowCopy.ts
@@ -22034,7 +22034,7 @@ msgstr "Dowiedz się więcej o {premiumProductName}"
 #. Link text in the Plutonium page tag footnote. Opens the Visionary help article.
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
 msgid "Learn more about Visionary"
-msgstr "Dowiedz się więcej o Visionary"
+msgstr "Dowiedz się więcej o TeamDesk Founder"
 
 #. Confirmation text before leaving a private thread. threadName is the thread name.
 #: src/features/threads/utils/ThreadMessageDescriptors.ts
@@ -23203,7 +23203,7 @@ msgstr "Maskuj prywatne dane przed udostępnieniem ekranu lub transmisji."
 #. Switch under the Visionary badge row in the "Badges" profile settings. Keep the tone plain and specific.
 #: src/features/user/components/modals/tabs/my_profile_tab/ProfileBadgeSettings.tsx
 msgid "Mask Visionary as subscription"
-msgstr "Pokazuj Visionary jako subskrypcję"
+msgstr "Pokazuj TeamDesk Founder jako subskrypcję"
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/SharedDescriptors.ts
@@ -26716,7 +26716,7 @@ msgstr "Jedna przepustka z zamówienia {orderNumber} złożonego {date}."
 #. Line in the dialog that withdraws from one Operator Pass of a purchase, shown when the order number is not known. This is the statutory line naming the contract being withdrawn from, required for the withdrawal function by EU consumer law (Directive 2023/2673, article 11a) and in Sweden by distansavtalslagen 2 kap. 10 a §. {date} is the purchase date, such as Dec 4, 2026.
 #: src/features/premium/components/operator_pass/OperatorPassWithdrawModal.tsx
 msgid "One pass from the Operator Pass purchase made on {date}."
-msgstr "Jedna przepustka z zakupu Operator Pass z {date}."
+msgstr "Jedna przepustka z zakupu TeamDesk Pass z {date}."
 
 #. Accessible label of the button that raises the number of Operator Passes to buy by one.
 #: src/features/premium/components/operator_pass/checkout/CheckoutChooseStage.tsx
@@ -26925,7 +26925,7 @@ msgstr "Ufaj tylko witrynom, które znasz. Zaufana witryna może zobaczyć Twój
 #. Body of the error modal shown when a non-Visionary user tries to rejoin a gated Plutonium community.
 #: src/features/app/components/dialogs/components/plutonium/hooks/useCommunityActions.tsx
 msgid "Only Visionary members can join this community. Your access may have changed since this screen was opened."
-msgstr "Tylko członkowie Visionary mogą dołączyć do tej społeczności. Twój dostęp mógł się zmienić od momentu otwarcia tego ekranu."
+msgstr "Tylko członkowie TeamDesk Founder mogą dołączyć do tej społeczności. Twój dostęp mógł się zmienić od momentu otwarcia tego ekranu."
 
 #: src/features/channel/components/UserMessage.tsx
 msgid "Only you can see this message. <0>Dismiss</0>"
@@ -27580,29 +27580,29 @@ msgstr "Certyfikat Operator"
 #. Product name of the Operator Pass, shown as a link on the Plutonium page that opens the Operator Pass page on the website.
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
 msgid "Operator Pass"
-msgstr "Operator Pass"
+msgstr "TeamDesk Pass"
 
 #. Heading of the list of Operator Passes other people want to pass on to this account. Operator Pass is a product name.
 #: src/features/premium/components/operator_pass/OperatorPassHoldingsSection.tsx
 msgid "Operator Pass offers"
-msgstr "Oferty Operator Pass"
+msgstr "Oferty TeamDesk Pass"
 
 #. Title of a paid Operator Pass purchase in settings. Operator Pass is a product name.
 #: src/features/premium/components/operator_pass/OperatorPassPurchasesSection.tsx
 msgid "Operator Pass purchase"
-msgstr "Zakup Operator Pass"
+msgstr "Zakup TeamDesk Pass"
 
 #. Line in the dialog that withdraws from a paid Operator Pass purchase, shown when the order number is not known. This is the statutory line naming the contract being withdrawn from, required for the withdrawal function by EU consumer law (Directive 2023/2673, article 11a) and in Sweden by distansavtalslagen 2 kap. 10 a §. {date} is the purchase date, such as Dec 4, 2026.
 #: src/features/premium/components/operator_pass/OperatorPassWithdrawModal.tsx
 msgid "Operator Pass purchase made on {date}."
-msgstr "Zakup Operator Pass z {date}."
+msgstr "Zakup TeamDesk Pass z {date}."
 
 #. Link to the Operator Pass terms. Operator Pass is a product name.
 #. Link to the Operator Pass terms. Operator Pass is a product name.
 #: src/features/premium/components/operator_pass/OperatorPassHoldingsSection.tsx
 #: src/features/user/components/modals/tabs/operator_pass_tab/OperatorPassWallSettings.tsx
 msgid "Operator Pass terms"
-msgstr "Warunki Operator Pass"
+msgstr "Warunki TeamDesk Pass"
 
 #. Alternative text of the screenshot on a slide in the Operator Pass checkout dialog, read out by screen readers. The screenshot shows a short chat in the #operators channel. Operators are the people who have an Operator Pass, keep the word Operators in English. Fluxer Labs is the name of the official community, keep it unchanged. #operators is the channel's literal name, keep it unchanged. Talking means chatting with each other, never asking for or giving support. No trailing punctuation.
 #: src/features/premium/components/operator_pass/checkout/OperatorPassShowcaseSlides.ts
@@ -28951,7 +28951,7 @@ msgstr "Poczekaj chwilę i spróbuj zmienić nazwę ponownie."
 #. Settings search entry description. One-line summary of what the setting controls. Plutonium is the product name.
 #: src/features/user/components/settings_utils/search_index/AppearanceIndex.ts
 msgid "Plutonium button in the direct messages list"
-msgstr "Przycisk Plutonium na liście rozmów prywatnych"
+msgstr "Przycisk TeamDesk Pro na liście rozmów prywatnych"
 
 #. Country name. EU member state in the illegal-content report country dropdown.
 #: src/features/moderation/components/report/OptionDescriptors.ts
@@ -29611,7 +29611,7 @@ msgstr "Zaimki: "
 #. Nagbar body shown to Visionary premium users who have not enabled two-factor authentication. {productName} is Fluxer.
 #: src/features/app/components/layout/app_layout/nagbars/VisionaryMfaNagbar.tsx
 msgid "Protect your Visionary account by enabling two-factor authentication. Thanks for supporting {productName}!"
-msgstr "Chroń swoje konto Visionary, włączając uwierzytelnianie dwuskładnikowe. Dziękujemy za wspieranie {productName}!"
+msgstr "Chroń swoje konto TeamDesk Founder, włączając uwierzytelnianie dwuskładnikowe. Dziękujemy za wspieranie {productName}!"
 
 #: src/features/moderation/components/report/ReportStepDetails.tsx
 msgid "Provide at least a user ID or a user tag."
@@ -35041,7 +35041,7 @@ msgstr "Pokaż suwaki głośności uczestników dla poszczególnych urządzeń w
 #. Toggle label and settings search entry for showing the Plutonium button in the direct messages list. Plutonium is the product name.
 #: src/features/user/components/settings_utils/section_registry/SharedDescriptors.ts
 msgid "Show Plutonium button"
-msgstr "Pokaż przycisk Plutonium"
+msgstr "Pokaż przycisk TeamDesk Pro"
 
 #. Row in the quick CSS editor shortcuts dialog.
 #: src/features/theme_settings/components/QuickCssShortcutsModal.tsx
@@ -35176,7 +35176,7 @@ msgstr "Pokaż swój globalny baner profilowy w tej społeczności"
 #. Description of the masking switch under the Visionary badge row in the "Badges" profile settings. Keep the tone plain and specific.
 #: src/features/user/components/modals/tabs/my_profile_tab/ProfileBadgeSettings.tsx
 msgid "Show your Visionary as a regular subscription instead"
-msgstr "Pokazuj Visionary jako zwykłą subskrypcję"
+msgstr "Pokazuj TeamDesk Founder jako zwykłą subskrypcję"
 
 #. Activity log detail row under a media channel that shows download options on images and videos again. It continues the entry summary, so it has no subject. It is a past tense record of a change the actor in the summary already made, never an instruction to the reader.
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogForumPresentation.ts
@@ -35206,7 +35206,7 @@ msgstr "Wyświetlane przy każdym poście, aby ludzie mogli zareagować jednym k
 #. Note under the Visionary ID row in the "Badges" profile settings, shown while its switch is disabled because the Visionary badge is hidden or shown as a regular subscription. Visionary is a product name and stays untranslated.
 #: src/features/user/components/modals/tabs/my_profile_tab/ProfileBadgeSettings.tsx
 msgid "Shown only when your Visionary badge is visible and not masked."
-msgstr "Widoczne tylko wtedy, gdy Twoja odznaka Visionary jest widoczna i nie jest pokazywana jako subskrypcja."
+msgstr "Widoczne tylko wtedy, gdy Twoja odznaka TeamDesk Founder jest widoczna i nie jest pokazywana jako subskrypcja."
 
 #. Description text in the branding section. Keep the tone plain and specific.
 #: src/features/guild/components/modals/guild_tabs/guild_overview_tab/sections/BrandingSection.tsx
@@ -38002,7 +38002,7 @@ msgstr "Dziękujemy za informację. To samo w sobie nie narusza naszych zasad, w
 #. Error when an Operator Pass cannot be offered to the chosen account right now. Operator Pass is a product name and stays untranslated.
 #: src/features/premium/components/operator_pass/OperatorPassPassItOnModal.tsx
 msgid "That account can't receive a pass right now, for example because it's being deleted or can't have an Operator Pass."
-msgstr "To konto nie może teraz otrzymać przepustki, na przykład dlatego, że jest usuwane lub nie może mieć przepustki Operator Pass."
+msgstr "To konto nie może teraz otrzymać przepustki, na przykład dlatego, że jest usuwane lub nie może mieć przepustki TeamDesk Pass."
 
 #. Error in the browser when a code typed from the app is not found. instanceHost is the server the browser checked, such as api.fluxer.app. productName is the app name, such as Fluxer.
 #: src/features/auth/flow/auth_login_core/useDesktopHandoffFlow.ts
@@ -38087,12 +38087,12 @@ msgstr "Zespół ds. bezpieczeństwa {productName} przeanalizuje Twoje zgłoszen
 #. Second part of the Plutonium page footnote about custom username tags. Keep #0000 unchanged. visionaryLink is a link whose text is "Learn more about Visionary". Only shown on fluxer.com.
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
 msgid "The #0000 tag is reserved for {productName} Visionary members. {visionaryLink}."
-msgstr "Tag #0000 jest zarezerwowany dla członków Visionary {productName}. {visionaryLink}."
+msgstr "Tag #0000 jest zarezerwowany dla członków TeamDesk Founder {productName}. {visionaryLink}."
 
 #. Description text in the FluxerTag change modal.
 #: src/features/user/components/modals/FluxerTagChangeModal.tsx
 msgid "The #0000 tag is reserved for Visionary subscribers. Visionary is no longer available for purchase."
-msgstr "Tag #0000 jest zarezerwowany dla subskrybentów Visionary. Nie można już kupić Visionary."
+msgstr "Tag #0000 jest zarezerwowany dla subskrybentów TeamDesk Founder. Nie można już kupić TeamDesk Founder."
 
 #. Sentence after the line that starts with By paying in the Operator Pass checkout dialog on an instance that links no privacy policy. The linked text names the Operator Pass privacy notice, which covers the certificate name, the checkout record and the name and avatar people send for the Operators' wall. People never agree to it, it only informs. {OPERATOR_PASS_NAME} is a product name and stays untranslated. Capitalize the linked text the way your language does at its position in the sentence.
 #: src/features/app/components/dialogs/components/PurchaseDisclaimer.tsx
@@ -38130,7 +38130,7 @@ msgstr "Aplikacja uległa awarii. Sprawdzanie dostępności aktualizacji, które
 #. Text under the heading The Operator badge on a slide in the Operator Pass checkout dialog. The quoted example is the text on the badge, translate it the way the app shows it in your language. Operator badge is a name, keep Operator in English. Never add a word that says how long the badge lasts.
 #: src/features/premium/components/operator_pass/checkout/OperatorPassShowcaseSlides.ts
 msgid "The badge on your Fluxer profile shows when you got your pass, like \"Operator Pass since November 2026\". You can hide it, or just its date, in your settings at any time."
-msgstr "Odznaka na Twoim profilu TeamDesk pokazuje, od kiedy masz przepustkę, na przykład „Operator Pass od listopada 2026”. W ustawieniach możesz w każdej chwili ją ukryć albo ukryć samą datę."
+msgstr "Odznaka na Twoim profilu TeamDesk pokazuje, od kiedy masz przepustkę, na przykład „TeamDesk Pass od listopada 2026”. W ustawieniach możesz w każdej chwili ją ukryć albo ukryć samą datę."
 
 #. Activity log detail line under a lifted ban, for a temporary ban that had already ended on its own before it was lifted. A ban is the community ban, not the feature that blocks a user. {date} is when the ban ended, shown as a formatted date and time.
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogMemberMessages.ts
@@ -39123,7 +39123,7 @@ msgstr "Ta społeczność jest przeznaczona wyłącznie dla dorosłych."
 #. Title of the error modal shown when a non-Visionary user tries to rejoin a gated Plutonium community.
 #: src/features/app/components/dialogs/components/plutonium/hooks/useCommunityActions.tsx
 msgid "This community is for Visionary members"
-msgstr "Ta społeczność jest przeznaczona dla członków Visionary"
+msgstr "Ta społeczność jest przeznaczona dla członków TeamDesk Founder"
 
 #. Title of the error modal shown when a community from Explore has reached its member limit.
 #: src/features/discovery/commands/DiscoveryJoinCommands.tsx
@@ -39676,7 +39676,7 @@ msgstr "Moderatorzy wyłączyli dźwięk temu uczestnikowi"
 #. Muted line in the Operator Pass settings when the Operator Pass that came with Visionary ended because the account no longer has Visionary.
 #: src/features/premium/components/operator_pass/OperatorPassHoldingsSection.tsx
 msgid "This pass ended because your Visionary ended."
-msgstr "Ta przepustka wygasła, bo Twój Visionary się zakończył."
+msgstr "Ta przepustka wygasła, bo Twój TeamDesk Founder się zakończył."
 
 #. Text in the Operator Pass checkout dialog when the payment page timed out before anyone paid. A Start again button follows it.
 #: src/features/premium/components/operator_pass/checkout/CheckoutOutcomeStage.tsx
@@ -40986,7 +40986,7 @@ msgstr "Włącz prywatność transmisji"
 #. Title of the dialog where a Visionary turns on the Operator Pass that comes with Visionary. Operator Pass and Visionary are product names, keep them as is.
 #: src/features/premium/components/operator_pass/OperatorPassVisionaryModal.tsx
 msgid "Turn on your Operator Pass"
-msgstr "Włącz swój Operator Pass"
+msgstr "Włącz swój TeamDesk Pass"
 
 #. Settings search entry label. Names the settings search entry in the settings UI.
 #: src/features/user/utils/UserMessageDescriptors.ts
@@ -43520,42 +43520,42 @@ msgstr "Widoczność"
 #. Name of the Visionary plan, shown as the heading of the Subscriptions settings tab for a Visionary. Keep it as is.
 #: src/features/app/components/dialogs/components/plutonium/SubscriptionCard.tsx
 msgid "Visionary"
-msgstr "Visionary"
+msgstr "TeamDesk Founder"
 
 #. Developer / debug surface — keep terse and technical. Option label for the Visionary lifetime premium scenario. {visionaryLifetimeBadgeLabel} is the badge label.
 #: src/features/devtools/components/PremiumScenarioOptions.ts
 msgid "Visionary ({visionaryLifetimeBadgeLabel})"
-msgstr "Visionary ({visionaryLifetimeBadgeLabel})"
+msgstr "TeamDesk Founder ({visionaryLifetimeBadgeLabel})"
 
 #. Gift duration label for a lifetime Visionary benefit that includes the premium product name.
 #: src/features/gift/utils/GiftUtils.ts
 msgid "Visionary (lifetime {premiumProductName})"
-msgstr "Visionary (dożywotni dostęp do {premiumProductName})"
+msgstr "TeamDesk Founder (dożywotni dostęp do {premiumProductName})"
 
 #. Developer control label for the Visionary two-factor-authentication banner.
 #: src/features/devtools/components/NagbarControls.ts
 msgid "Visionary 2FA nagbar"
-msgstr "Pasek przypomnienia o 2FA dla Visionary"
+msgstr "Pasek przypomnienia o 2FA dla TeamDesk Founder"
 
 #. Modal body shown when a Visionary user tries to subscribe. Reassures them and points out gift purchases stay available.
 #: src/features/app/components/dialogs/components/plutonium/hooks/useCheckoutActions.tsx
 msgid "Visionary already includes permanent access, so a recurring subscription isn't needed. You can still buy gifts for others."
-msgstr "Visionary zapewnia już stały dostęp, więc subskrypcja cykliczna nie jest potrzebna. Nadal możesz kupować prezenty dla innych."
+msgstr "TeamDesk Founder zapewnia już stały dostęp, więc subskrypcja cykliczna nie jest potrzebna. Nadal możesz kupować prezenty dla innych."
 
 #. Developer tools debug menu label. Internal-only surface for developers; translators may keep this terse.
 #: src/features/channel/components/channel_header_components/developer_tools/AccountPremiumMenu.tsx
 msgid "Visionary badge"
-msgstr "Odznaka Visionary"
+msgstr "Odznaka TeamDesk Founder"
 
 #. Developer tools debug menu label. Internal-only surface for developers; translators may keep this terse.
 #: src/features/channel/components/channel_header_components/developer_tools/DeveloperOptionLabels.ts
 msgid "Visionary badge ID"
-msgstr "Identyfikator odznaki Visionary"
+msgstr "Identyfikator odznaki TeamDesk Founder"
 
 #. Developer tools debug menu label. Internal-only surface for developers; translators may keep this terse.
 #: src/features/channel/components/channel_header_components/developer_tools/AccountPremiumMenu.tsx
 msgid "Visionary ID number"
-msgstr "Numer identyfikatora Visionary"
+msgstr "Numer identyfikatora TeamDesk Founder"
 
 #: src/features/messaging/components/modals/ExternalLinkWarningModal.tsx
 msgid "Visit site"
@@ -44155,7 +44155,7 @@ msgstr "Wysłaliśmy nowy kod."
 #. Description under the switch "Welcome me in #operators" in the Operator Pass settings. #operators is a channel in the Fluxer Labs community, keep it as is. Turning the switch on after the pass is delivered still queues the one welcome. Operator Pass is a product name and stays untranslated. A limited profile means the profile privacy setting is anything other than "Friends and all communities". A welcome already sent is edited so it no longer mentions the person.
 #: src/features/user/components/modals/tabs/operator_pass_tab/OperatorPassLabsGreetingSetting.tsx
 msgid "We welcome you by name in #operators once, soon after your pass is delivered or you turn this on. While your Operator Pass badge is hidden or your profile is limited, we skip the welcome and take your name out of one we already sent."
-msgstr "Powitamy Cię po imieniu na #operators jeden raz, wkrótce po dostarczeniu przepustki lub po włączeniu tej opcji. Dopóki Twoja odznaka Operator Pass jest ukryta lub Twój profil jest ograniczony, pomijamy powitanie i usuwamy Twoje imię z powitania, które już wysłaliśmy."
+msgstr "Powitamy Cię po imieniu na #operators jeden raz, wkrótce po dostarczeniu przepustki lub po włączeniu tej opcji. Dopóki Twoja odznaka TeamDesk Pass jest ukryta lub Twój profil jest ograniczony, pomijamy powitanie i usuwamy Twoje imię z powitania, które już wysłaliśmy."
 
 #: src/features/auth/flow/BrowserLoginHandoffModal.tsx
 msgid "We will prefill {prefillEmail} once browser sign-in opens."
@@ -44408,7 +44408,7 @@ msgstr "Witamy w {premiumProductFullName}. Zobacz wszystkie funkcje {premiumProd
 #. Premium onboarding nagbar body for lifetime premium users. Visionary is the lifetime premium tier name. {premiumProductFullName} is the full premium product name. {premiumProductName} is the short product name.
 #: src/features/app/components/layout/app_layout/nagbars/PremiumOnboardingNagbar.tsx
 msgid "Welcome to {premiumProductFullName}. You have lifetime access as a Visionary. See all {premiumProductName} features."
-msgstr "Witamy w {premiumProductFullName}. Jako użytkownik Visionary masz dożywotni dostęp. Zobacz wszystkie funkcje {premiumProductName}."
+msgstr "Witamy w {premiumProductFullName}. Jako użytkownik TeamDesk Founder masz dożywotni dostęp. Zobacz wszystkie funkcje {premiumProductName}."
 
 #. Premium onboarding nagbar body for lifetime premium users on a self-hosted instance. {premiumProductFullName} is the full premium product name. {premiumProductName} is the short product name.
 #: src/features/app/components/layout/app_layout/nagbars/PremiumOnboardingNagbar.tsx
@@ -44651,7 +44651,7 @@ msgstr "Gdy funkcja „Naciśnij i mów” jest włączona, skrót steruje mikro
 #. Note under the Visionary badge row in the "Badges" profile settings. {labsName} is the name of the official community, such as Fluxer Labs. Visionary is the role name and #operators is a channel name, keep both as is. Masked means the switch "Mask Visionary as subscription" is on.
 #: src/features/user/components/modals/tabs/my_profile_tab/ProfileBadgeSettings.tsx
 msgid "While this badge is hidden or masked, {labsName} shows you without the Visionary role, and you keep #operators."
-msgstr "Dopóki ta odznaka jest ukryta lub pokazywana jako subskrypcja, w społeczności {labsName} nie masz roli Visionary, ale zachowujesz dostęp do #operators."
+msgstr "Dopóki ta odznaka jest ukryta lub pokazywana jako subskrypcja, w społeczności {labsName} nie masz roli TeamDesk Founder, ale zachowujesz dostęp do #operators."
 
 #. Note under the Operator Pass badge row in the "Badges" profile settings. {labsName} is the name of the official community, such as Fluxer Labs. Operator is the role name and #operators is a channel name, keep both as is.
 #: src/features/user/components/modals/tabs/my_profile_tab/ProfileBadgeSettings.tsx
@@ -44756,7 +44756,7 @@ msgstr "Dlaczego"
 #. Link at the end of the Plutonium page section about the company. Opens a help article on the website.
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
 msgid "Why Fluxer has Plutonium"
-msgstr "Dlaczego TeamDesk ma Plutonium"
+msgstr "Dlaczego TeamDesk ma TeamDesk Pro"
 
 #. Link after the date of birth text that opens the help article about why the app asks for a date of birth.
 #: src/features/auth/components/date_of_birth/DateOfBirthGate.tsx
@@ -44881,7 +44881,7 @@ msgstr "Za pomocą adresu e-mail"
 #. Privacy > Profile privacy: note under the section title, shown to people with an Operator Pass or Visionary. "Friends and all communities" is the label of the first option, translate it the same way. {labsName} is the name of the official community, such as Fluxer Labs. Operator and Visionary are role names and #operators is a channel name, keep them as is.
 #: src/features/user/components/modals/tabs/privacy_safety_tab/ProfilePrivacyTab.tsx
 msgid "With any choice other than \"Friends and all communities\", {labsName} shows you without the Operator and Visionary roles, and you keep #operators."
-msgstr "Przy każdym wyborze innym niż „Znajomi i wszystkie społeczności” w społeczności {labsName} nie masz ról Operator i Visionary, ale zachowujesz dostęp do #operators."
+msgstr "Przy każdym wyborze innym niż „Znajomi i wszystkie społeczności” w społeczności {labsName} nie masz ról Operator i TeamDesk Founder, ale zachowujesz dostęp do #operators."
 
 #. Description under the screen share bitrate select in the video tab. Automatic is the label of the default option.
 #: src/features/user/components/modals/tabs/UserVideoTab.tsx
@@ -45900,7 +45900,7 @@ msgstr "Korzystasz z {premiumProductName}. Dziękujemy za wspieranie niezależne
 #. Plutonium page hero subtitle for lifetime Visionary members.
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
 msgid "You're a Visionary. Your perks never expire, and gifts for friends are always available."
-msgstr "Masz status Visionary. Twoje korzyści nigdy nie wygasają, a prezenty dla znajomych są zawsze dostępne."
+msgstr "Masz status TeamDesk Founder. Twoje korzyści nigdy nie wygasają, a prezenty dla znajomych są zawsze dostępne."
 
 #. Privacy > Active now: confirmation modal body when turning sharing on.
 #: src/features/user/components/modals/tabs/privacy_safety_tab/ActiveNowTab.tsx
@@ -45929,7 +45929,7 @@ msgstr "Ten użytkownik jest już na Twojej liście znajomych."
 #. Modal title shown when a lifetime Visionary tier user tries to start a recurring Plutonium subscription.
 #: src/features/app/components/dialogs/components/plutonium/hooks/useCheckoutActions.tsx
 msgid "You're already Visionary"
-msgstr "Masz już Visionary"
+msgstr "Masz już TeamDesk Founder"
 
 #. Modal body shown when the bookmarks limit is reached and Plutonium is unavailable on this instance. {count} is the bookmark cap.
 #: src/features/app/components/alerts/MaxBookmarksModal.tsx
@@ -46292,12 +46292,12 @@ msgstr "Twoje zgłoszenie oczekuje na rozpatrzenie. Nadal możesz zaktualizować
 #. Sentence in the Operator Pass withdrawal dialogs, shown instead of the usual one when the withdrawal ends the last Operator Pass on the account and you have Visionary. The badge is the Operator badge on the profile and the wall listing is the spot on the Operators' wall. #operators is the channel name in Fluxer Labs and Visionary is a plan name, keep both as is. Visionary keeps access to #operators under section 13 of the Operator Pass terms.
 #: src/features/premium/components/operator_pass/OperatorPassWithdrawModal.tsx
 msgid "Your badge and wall listing go too. You keep #operators through your Visionary."
-msgstr "Twoja odznaka i wpis na ścianie również znikną. Dostęp do #operators zachowujesz dzięki swojemu Visionary."
+msgstr "Twoja odznaka i wpis na ścianie również znikną. Dostęp do #operators zachowujesz dzięki swojemu TeamDesk Founder."
 
 #. Body of the confirmation before offering your last Operator Pass, shown instead of the usual one when you have Visionary. The badge is the Operator badge and the wall listing is your entry on the Operators' wall. #operators is the channel name in Fluxer Labs and Visionary is a plan name, keep both as is. Visionary keeps access to #operators under section 13 of the Operator Pass terms. {name} is the display name of the person you offer it to.
 #: src/features/premium/components/operator_pass/OperatorPassPassItOnModal.tsx
 msgid "Your badge and wall listing go when the pass moves to {name}. You keep #operators through your Visionary."
-msgstr "Twoja odznaka i wpis na ścianie znikną, gdy przepustka przejdzie do osoby {name}. Dostęp do #operators zachowujesz dzięki swojemu Visionary."
+msgstr "Twoja odznaka i wpis na ścianie znikną, gdy przepustka przejdzie do osoby {name}. Dostęp do #operators zachowujesz dzięki swojemu TeamDesk Founder."
 
 #. Sentence in the Operator Pass withdrawal dialogs, shown only when the withdrawal ends the last Operator Pass on the account. The badge is the Operator badge on the profile, the wall listing is the spot on the Operators' wall, and #operators is the channel name in Fluxer Labs, kept as is. Together they stand for everything else that comes with the pass.
 #: src/features/premium/components/operator_pass/OperatorPassWithdrawModal.tsx
@@ -46352,7 +46352,7 @@ msgstr "Strona Twojego certyfikatu ma nowy link."
 #. First line in the dialog where a Visionary turns on the Operator Pass that comes with Visionary. {date} is a long date such as November 20, 2026. Never translate certificate as diploma, card, license or token.
 #: src/features/premium/components/operator_pass/OperatorPassVisionaryModal.tsx
 msgid "Your certificate shows the name below and {date}, the date you got Visionary."
-msgstr "Na Twoim certyfikacie widnieje nazwa poniżej i {date}, data otrzymania Visionary."
+msgstr "Na Twoim certyfikacie widnieje nazwa poniżej i {date}, data otrzymania TeamDesk Founder."
 
 #. Body of the confirmation shown before saving an edit to a message published from an announcement channel.
 #: src/features/messaging/commands/MessageCommands.tsx
@@ -46630,7 +46630,7 @@ msgstr "Twój certyfikat Operator"
 #. Shown in the dialog after a Visionary turned on the Operator Pass that comes with Visionary, above the button that downloads the certificate PDF.
 #: src/features/premium/components/operator_pass/OperatorPassVisionaryModal.tsx
 msgid "Your Operator Pass is on. Your certificate is ready to download."
-msgstr "Twój Operator Pass jest włączony. Certyfikat jest gotowy do pobrania."
+msgstr "Twój TeamDesk Pass jest włączony. Certyfikat jest gotowy do pobrania."
 
 #. Line for someone who already has an Operator Pass and gets another one, at checkout or when accepting an offer. The Operators' wall is the list of Operators on the homepage.
 #: src/features/premium/utils/PremiumMessageDescriptors.ts
@@ -46660,7 +46660,7 @@ msgstr "Twoja przepustka daje dostęp do #operators w społeczności {labsName},
 #. Name of the section in the Operator Pass settings tab that lists the Operator Passes the account holds.
 #: src/features/premium/utils/PremiumMessageDescriptors.ts
 msgid "Your passes"
-msgstr "Twoje przepustki Operator Pass"
+msgstr "Twoje przepustki TeamDesk Pass"
 
 #. Settings search entry description for the Operator Pass settings tab. One-line summary of what the tab holds. Operators' wall is the name of a section of the homepage.
 #: src/features/user/components/settings_utils/search_index/OperatorPassIndex.ts
@@ -46895,12 +46895,12 @@ msgstr "Twój koder wideo przestał kodować klatki, więc udostępnianie ekranu
 #. Line in the Operator Pass settings for a Visionary who has not turned on the Operator Pass that comes with Visionary yet. A Turn on button follows it. Visionary and Operator Pass are product names, keep them as is. You pay nothing more means turning it on costs nothing on top of what they paid for Visionary, never use a word that means free or included.
 #: src/features/premium/components/operator_pass/OperatorPassHoldingsSection.tsx
 msgid "Your Visionary comes with an Operator Pass. You pay nothing more to turn it on, and nothing about your Visionary changes."
-msgstr "Do Twojego Visionary dołączony jest Operator Pass. Za jego włączenie nic dodatkowo nie płacisz, a w Twoim Visionary nic się nie zmienia."
+msgstr "Do Twojego TeamDesk Founder dołączony jest TeamDesk Pass. Za jego włączenie nic dodatkowo nie płacisz, a w Twoim TeamDesk Founder nic się nie zmienia."
 
 #. Line in the dialog where a Visionary turns on the Operator Pass that comes with Visionary, shown when the account is not in {labsName}, the community name. Operator is a role name and #operators a channel name, keep both as is.
 #: src/features/premium/components/operator_pass/OperatorPassVisionaryModal.tsx
 msgid "Your Visionary gives you #operators in {labsName} once you join with this account. After you turn on your Operator Pass, joining also gives you the Operator role."
-msgstr "Dzięki Visionary uzyskasz dostęp do #operators, gdy tylko dołączysz do społeczności {labsName} z tego konta. Po włączeniu Operator Pass dołączenie daje Ci też rolę Operator."
+msgstr "Dzięki TeamDesk Founder uzyskasz dostęp do #operators, gdy tylko dołączysz do społeczności {labsName} z tego konta. Po włączeniu TeamDesk Pass dołączenie daje Ci też rolę Operator."
 
 #. Label for the YouTube Data API key field. YouTube Data API is a product name.
 #: src/features/app/components/setup/SetupServicesStep.tsx
