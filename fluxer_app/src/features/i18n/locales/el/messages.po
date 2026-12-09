@@ -17,7 +17,7 @@ msgstr ""
 #. Problem shown in the quick CSS editor on var() of a CSS variable that does not exist. {name} is the variable name without its leading dashes.
 #: src/features/theme_settings/editor/CssLint.ts
 msgid "--{name} isn't a Fluxer variable and isn't set anywhere in your CSS."
-msgstr "Το --{name} δεν είναι μεταβλητή του Fluxer και δεν έχει οριστεί πουθενά στο CSS σας."
+msgstr "Το --{name} δεν είναι μεταβλητή του TeamDesk και δεν έχει οριστεί πουθενά στο CSS σας."
 
 #. Description text in the messages tab.
 #: src/features/user/components/modals/tabs/appearance_tab/MessagesTab.tsx
@@ -1720,7 +1720,7 @@ msgstr "Ο/Η {displayName} σας έστειλε αίτημα φιλίας"
 #. Instance selector error shown when the instance speaks a protocol generation this client does not know. Domain is interpolated.
 #: src/features/auth/flow/instance_selector/InstanceDiscoveryFailure.ts
 msgid "{domain} runs a newer version of Fluxer than this app. Update Fluxer, then try again."
-msgstr "Το {domain} εκτελεί νεότερη έκδοση του Fluxer από αυτήν την εφαρμογή. Ενημερώστε το Fluxer και δοκιμάστε ξανά."
+msgstr "Το {domain} εκτελεί νεότερη έκδοση του TeamDesk από αυτήν την εφαρμογή. Ενημερώστε το TeamDesk και δοκιμάστε ξανά."
 
 #. Profile timezone difference text. duration is a localized hours/minutes phrase for how far ahead the target user's local time is.
 #: src/features/user/components/popouts/UserProfileShared.tsx
@@ -2909,7 +2909,7 @@ msgstr "#operators"
 #. Heading of a slide in the Operator Pass checkout dialog about the #operators channel. #operators is the channel's literal name and Fluxer Labs is the name of the official community, keep both unchanged. No trailing punctuation.
 #: src/features/premium/components/operator_pass/checkout/OperatorPassShowcaseSlides.ts
 msgid "#operators in Fluxer Labs"
-msgstr "#operators στο Fluxer Labs"
+msgstr "#operators στο TeamDesk Labs"
 
 #. Badge on the forward modal preview thumbnail. count is the number of other attachments that the thumbnail does not show.
 #. Short count of badges that are not shown next to a name or on a profile, such as +3. Pressing it opens the full list. Keep it as short as possible.
@@ -7435,7 +7435,7 @@ msgstr "Κουμπιά"
 #. Help text under the theme color picker in the setup wizard branding step.
 #: src/features/app/components/setup/SetupBrandingFields.tsx
 msgid "Buttons and highlights across the app use this color, and phone browsers use it for their toolbar. Reset it to keep Fluxer's indigo."
-msgstr "Τα κουμπιά και οι επισημάνσεις σε όλη την εφαρμογή χρησιμοποιούν αυτό το χρώμα, και τα προγράμματα περιήγησης στα κινητά το χρησιμοποιούν για τη γραμμή εργαλείων τους. Κάντε επαναφορά για να κρατήσετε το λουλακί του Fluxer."
+msgstr "Τα κουμπιά και οι επισημάνσεις σε όλη την εφαρμογή χρησιμοποιούν αυτό το χρώμα, και τα προγράμματα περιήγησης στα κινητά το χρησιμοποιούν για τη γραμμή εργαλείων τους. Κάντε επαναφορά για να κρατήσετε το λουλακί του TeamDesk."
 
 #: src/features/user/components/modals/tabs/component_gallery_tab/ComponentGalleryTabButtonsTab.tsx
 msgid "Buttons can trigger context menus on click by passing the onClick event directly to openContextMenu."
@@ -8077,7 +8077,7 @@ msgstr "Αλλαγή emoji"
 #. Completion in the quick CSS editor that inserts a :root rule, where theme variables are set.
 #: src/features/theme_settings/editor/CssCompletions.ts
 msgid "Change Fluxer variables"
-msgstr "Αλλαγή μεταβλητών Fluxer"
+msgstr "Αλλαγή μεταβλητών TeamDesk"
 
 #. Generic action label that opens the friend-nickname edit flow.
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
@@ -11608,12 +11608,12 @@ msgstr "Δεν ήταν δυνατή η σύνδεση με τους {names}"
 #. Instance selector error shown when no Fluxer instance answered at the address. Domain is interpolated.
 #: src/features/auth/flow/instance_selector/InstanceDiscoveryFailure.ts
 msgid "Couldn't connect to a Fluxer instance at {domain}. Check the address and that the instance is online."
-msgstr "Δεν ήταν δυνατή η σύνδεση με εγκατάσταση Fluxer στη διεύθυνση {domain}. Ελέγξτε τη διεύθυνση και βεβαιωθείτε ότι η εγκατάσταση είναι σε λειτουργία."
+msgstr "Δεν ήταν δυνατή η σύνδεση με εγκατάσταση TeamDesk στη διεύθυνση {domain}. Ελέγξτε τη διεύθυνση και βεβαιωθείτε ότι η εγκατάσταση είναι σε λειτουργία."
 
 #. Instance selector error shown when no Fluxer instance answered at an IP address or a name that only works on a local network, where the instance often uses a certificate it signed itself. The certificate comes over plain HTTP, so the fingerprint check guards against a swapped file. Domain and certificate URL are interpolated.
 #: src/features/auth/flow/instance_selector/InstanceDiscoveryFailure.ts
 msgid "Couldn't connect to a Fluxer instance at {domain}. Check the address and that the instance is online. If the instance signs its own certificate, download it from {certificateUrl}, check that its SHA-256 fingerprint matches the one the instance's admin gives you, install it on this device, then try again."
-msgstr "Δεν ήταν δυνατή η σύνδεση με εγκατάσταση Fluxer στη διεύθυνση {domain}. Ελέγξτε τη διεύθυνση και βεβαιωθείτε ότι η εγκατάσταση είναι σε λειτουργία. Αν η εγκατάσταση υπογράφει το δικό της πιστοποιητικό, κάντε λήψη του από το {certificateUrl}, ελέγξτε ότι το αποτύπωμα SHA-256 ταιριάζει με αυτό που σας δίνει ο διαχειριστής της εγκατάστασης, εγκαταστήστε το σε αυτήν τη συσκευή και δοκιμάστε ξανά."
+msgstr "Δεν ήταν δυνατή η σύνδεση με εγκατάσταση TeamDesk στη διεύθυνση {domain}. Ελέγξτε τη διεύθυνση και βεβαιωθείτε ότι η εγκατάσταση είναι σε λειτουργία. Αν η εγκατάσταση υπογράφει το δικό της πιστοποιητικό, κάντε λήψη του από το {certificateUrl}, ελέγξτε ότι το αποτύπωμα SHA-256 ταιριάζει με αυτό που σας δίνει ο διαχειριστής της εγκατάστασης, εγκαταστήστε το σε αυτήν τη συσκευή και δοκιμάστε ξανά."
 
 #. Toast shown when joining a voice channel fails because the connection timed out or the transport dropped.
 #: src/features/voice/engine/media_engine_facade/shared.ts
@@ -12523,7 +12523,7 @@ msgstr "Δημιουργήθηκε: {0}"
 #. Role shown under the name Hampus Kraft, the founder of Fluxer, below his quote on the Plutonium page. Keep Fluxer unchanged. Only shown on fluxer.com.
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
 msgid "Creator of Fluxer"
-msgstr "Δημιουργός του Fluxer"
+msgstr "Δημιουργός του TeamDesk"
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/SharedDescriptors.ts
@@ -15168,7 +15168,7 @@ msgstr "Κάθε όνομα χρήστη ανήκει σε ένα άτομο. Α
 #. Description under the switch that adds the Operators' wall name to the yearly Operators list. A Fluxer release is a published version of the app. Operators are the people who have an Operator Pass, keep the word Operators in English.
 #: src/features/user/components/modals/tabs/operator_pass_tab/OperatorPassWallSettings.tsx
 msgid "Each yearly list of Operators that we publish goes into the notes of a Fluxer release and a file in its source code. Your wall name is only on it if you turn this on. If you ask us to remove it later, we take it out of future lists, the release notes and that file, but earlier versions of the source code and copies others made can't be recalled."
-msgstr "Κάθε ετήσια λίστα των Operators που δημοσιεύουμε μπαίνει στις σημειώσεις μιας έκδοσης του Fluxer και σε ένα αρχείο του πηγαίου κώδικά της. Το όνομά σας από τον τοίχο μπαίνει σε αυτήν μόνο αν το ενεργοποιήσετε. Αν αργότερα μας ζητήσετε να το αφαιρέσουμε, το βγάζουμε από τις μελλοντικές λίστες, τις σημειώσεις της έκδοσης και αυτό το αρχείο, αλλά οι παλαιότερες εκδόσεις του πηγαίου κώδικα και τα αντίγραφα που έφτιαξαν άλλοι δεν μπορούν να ανακληθούν."
+msgstr "Κάθε ετήσια λίστα των Operators που δημοσιεύουμε μπαίνει στις σημειώσεις μιας έκδοσης του TeamDesk και σε ένα αρχείο του πηγαίου κώδικά της. Το όνομά σας από τον τοίχο μπαίνει σε αυτήν μόνο αν το ενεργοποιήσετε. Αν αργότερα μας ζητήσετε να το αφαιρέσουμε, το βγάζουμε από τις μελλοντικές λίστες, τις σημειώσεις της έκδοσης και αυτό το αρχείο, αλλά οι παλαιότερες εκδόσεις του πηγαίου κώδικα και τα αντίγραφα που έφτιαξαν άλλοι δεν μπορούν να ανακληθούν."
 
 #. Heading of a slide in the Operator Pass checkout dialog about being invited to try new features before they are released. Plain, no hype. No trailing punctuation.
 #: src/features/premium/components/operator_pass/checkout/OperatorPassShowcaseSlides.ts
@@ -17638,87 +17638,87 @@ msgstr "Αποδέσμευση"
 #. Description of the shared usernames option in the setup wizard. Keep the example alex#4821 as it is.
 #: src/features/app/components/setup/SetupIdentitySteps.tsx
 msgid "Fluxer adds a random number to each username, like alex#4821, so many people can use the same name."
-msgstr "Το Fluxer προσθέτει έναν τυχαίο αριθμό σε κάθε όνομα χρήστη, όπως alex#4821, ώστε πολλοί να μπορούν να χρησιμοποιούν το ίδιο όνομα."
+msgstr "Το TeamDesk προσθέτει έναν τυχαίο αριθμό σε κάθε όνομα χρήστη, όπως alex#4821, ώστε πολλοί να μπορούν να χρησιμοποιούν το ίδιο όνομα."
 
 #. Problem shown in the quick CSS editor on a web address that the app is not allowed to load. Assets are files uploaded under "Assets".
 #: src/features/theme_settings/editor/CssLint.ts
 msgid "Fluxer blocked loading {url}. Upload it as an asset."
-msgstr "Το Fluxer μπλόκαρε τη φόρτωση του {url}. Μεταφορτώστε το ως στοιχείο."
+msgstr "Το TeamDesk μπλόκαρε τη φόρτωση του {url}. Μεταφορτώστε το ως στοιχείο."
 
 #. Problem shown in the quick CSS editor on an image address on a site the person has not trusted. Assets are files uploaded under "Assets". Trusting a site lets quick CSS and themes load images from it.
 #: src/features/theme_settings/editor/CssLint.ts
 msgid "Fluxer blocked loading {url}. Upload the file as an asset, or trust the site it's on."
-msgstr "Το Fluxer μπλόκαρε τη φόρτωση του {url}. Μεταφορτώστε το αρχείο ως στοιχείο ή ορίστε ως αξιόπιστο τον ιστότοπο όπου βρίσκεται."
+msgstr "Το TeamDesk μπλόκαρε τη φόρτωση του {url}. Μεταφορτώστε το αρχείο ως στοιχείο ή ορίστε ως αξιόπιστο τον ιστότοπο όπου βρίσκεται."
 
 #. Problem shown in the quick CSS editor on a reference to an uploaded theme asset that does not exist.
 #: src/features/theme_settings/editor/CssLint.ts
 msgid "Fluxer can't find the asset \"{name}\"."
-msgstr "Το Fluxer δεν βρίσκει το στοιχείο «{name}»."
+msgstr "Το TeamDesk δεν βρίσκει το στοιχείο «{name}»."
 
 #. Problem shown in the quick CSS editor on a reference to a file on the computer that Fluxer cannot read.
 #: src/features/theme_settings/editor/CssLint.ts
 msgid "Fluxer can't find the file \"{path}\"."
-msgstr "Το Fluxer δεν βρίσκει το αρχείο «{path}»."
+msgstr "Το TeamDesk δεν βρίσκει το αρχείο «{path}»."
 
 #. Shown for a watched theme folder in Settings > Themes when the folder was moved, deleted or disconnected.
 #: src/features/theme_settings/components/YourThemesSection.tsx
 msgid "Fluxer can't find this folder. It will load the themes again when the folder is back."
-msgstr "Το Fluxer δεν βρίσκει αυτόν τον φάκελο. Θα φορτώσει ξανά τα θέματα όταν ο φάκελος επιστρέψει."
+msgstr "Το TeamDesk δεν βρίσκει αυτόν τον φάκελο. Θα φορτώσει ξανά τα θέματα όταν ο φάκελος επιστρέψει."
 
 #. Shown for a watched theme folder in Settings > Themes when the desktop app no longer has permission to read it.
 #: src/features/theme_settings/components/YourThemesSection.tsx
 msgid "Fluxer can't open this folder. Import it again to keep watching it."
-msgstr "Το Fluxer δεν μπορεί να ανοίξει αυτόν τον φάκελο. Εισάγετέ τον ξανά για να συνεχίσετε την παρακολούθηση."
+msgstr "Το TeamDesk δεν μπορεί να ανοίξει αυτόν τον φάκελο. Εισάγετέ τον ξανά για να συνεχίσετε την παρακολούθηση."
 
 #. Error toast in "Your themes" when the chosen theme folder cannot be opened.
 #: src/features/theme_settings/components/YourThemesSection.tsx
 msgid "Fluxer can't read this folder."
-msgstr "Το Fluxer δεν μπορεί να διαβάσει αυτόν τον φάκελο."
+msgstr "Το TeamDesk δεν μπορεί να διαβάσει αυτόν τον φάκελο."
 
 #. Problem shown at the top of the quick CSS editor when the whole sheet was left out.
 #: src/features/theme_settings/editor/CssLint.ts
 msgid "Fluxer couldn't apply this CSS. Check it for a broken comment, string or bracket."
-msgstr "Το Fluxer δεν μπόρεσε να εφαρμόσει αυτό το CSS. Ελέγξτε το για σχόλιο, συμβολοσειρά ή αγκύλη που δεν έχει κλείσει σωστά."
+msgstr "Το TeamDesk δεν μπόρεσε να εφαρμόσει αυτό το CSS. Ελέγξτε το για σχόλιο, συμβολοσειρά ή αγκύλη που δεν έχει κλείσει σωστά."
 
 #. Alert when the SMTP check fails and the mail server sent no reply. host is the mail server address.
 #: src/features/app/components/setup/SetupEmailSteps.tsx
 msgid "Fluxer couldn't connect to {host}."
-msgstr "Το Fluxer δεν μπόρεσε να συνδεθεί στο {host}."
+msgstr "Το TeamDesk δεν μπόρεσε να συνδεθεί στο {host}."
 
 #. Alert when the SMTP check fails. host is the mail server address and error is its reply.
 #: src/features/app/components/setup/SetupEmailSteps.tsx
 msgid "Fluxer couldn't connect to {host}. The server said: \"{error}\""
-msgstr "Το Fluxer δεν μπόρεσε να συνδεθεί στο {host}. Ο διακομιστής απάντησε: «{error}»"
+msgstr "Το TeamDesk δεν μπόρεσε να συνδεθεί στο {host}. Ο διακομιστής απάντησε: «{error}»"
 
 #. Status shown in the desktop app when it stopped checking the browser sign-in because the instance could not be reached. instanceName is the server name, such as Fluxer. "Try again" is the label of the button below and must match its translation.
 #: src/features/auth/flow/auth_login_core/AuthLoginBrowserStep.tsx
 msgid "Fluxer couldn't connect to {instanceName} to check whether your browser approved this sign-in. Check your connection, then select \"Try again\"."
-msgstr "Το Fluxer δεν μπόρεσε να συνδεθεί με το {instanceName} για να ελέγξει αν το πρόγραμμα περιήγησής σας ενέκρινε αυτήν τη σύνδεση. Ελέγξτε τη σύνδεσή σας και επιλέξτε «Δοκιμάστε ξανά»."
+msgstr "Το TeamDesk δεν μπόρεσε να συνδεθεί με το {instanceName} για να ελέγξει αν το πρόγραμμα περιήγησής σας ενέκρινε αυτήν τη σύνδεση. Ελέγξτε τη σύνδεσή σας και επιλέξτε «Δοκιμάστε ξανά»."
 
 #. Error shown in the desktop app when a passkey prompt starts but no security key is connected to the computer.
 #: src/features/auth/utils/PasskeyErrorMessages.ts
 msgid "Fluxer couldn't find a security key on this computer. Connect your security key and try again, or open Fluxer in your web browser and use your passkey there."
-msgstr "Το Fluxer δεν βρήκε κλειδί ασφαλείας σε αυτόν τον υπολογιστή. Συνδέστε το κλειδί ασφαλείας σας και δοκιμάστε ξανά ή ανοίξτε το Fluxer στο πρόγραμμα περιήγησής σας και χρησιμοποιήστε εκεί το κλειδί πρόσβασής σας."
+msgstr "Το TeamDesk δεν βρήκε κλειδί ασφαλείας σε αυτόν τον υπολογιστή. Συνδέστε το κλειδί ασφαλείας σας και δοκιμάστε ξανά ή ανοίξτε το TeamDesk στο πρόγραμμα περιήγησής σας και χρησιμοποιήστε εκεί το κλειδί πρόσβασής σας."
 
 #. Quote from the founder of Fluxer on the Plutonium page, shown above his photo and name. Keep Fluxer Platform AB unchanged. Only shown on fluxer.com.
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
 msgid "Fluxer is made by Fluxer Platform AB, a small independent company in Sweden. We have no venture capital, and we won't take any. Fluxer is paid for by the people who use it and choose to support it."
-msgstr "Το Fluxer το φτιάχνει η Fluxer Platform AB, μια μικρή ανεξάρτητη εταιρεία στη Σουηδία. Δεν έχουμε επιχειρηματικά κεφάλαια και δεν θα δεχτούμε. Το Fluxer το πληρώνουν οι άνθρωποι που το χρησιμοποιούν και επιλέγουν να το υποστηρίξουν."
+msgstr "Το TeamDesk το φτιάχνει η TeamDesk Platform AB, μια μικρή ανεξάρτητη εταιρεία στη Σουηδία. Δεν έχουμε επιχειρηματικά κεφάλαια και δεν θα δεχτούμε. Το TeamDesk το πληρώνουν οι άνθρωποι που το χρησιμοποιούν και επιλέγουν να το υποστηρίξουν."
 
 #. Name of the section in the Operator Pass settings tab about the Fluxer Labs community. Fluxer Labs is the name of a community, keep it as is.
 #: src/features/premium/utils/PremiumMessageDescriptors.ts
 msgid "Fluxer Labs"
-msgstr "Fluxer Labs"
+msgstr "TeamDesk Labs"
 
 #. Status shown when browser sign-in status polling gives up after repeated failures.
 #: src/features/auth/flow/auth_login_core/AuthLoginBrowserStep.tsx
 msgid "Fluxer stopped checking whether the browser approved this sign-in. It didn't lose your code."
-msgstr "Το Fluxer σταμάτησε να ελέγχει αν το πρόγραμμα περιήγησης ενέκρινε αυτήν τη σύνδεση. Δεν έχασε τον κωδικό σας."
+msgstr "Το TeamDesk σταμάτησε να ελέγχει αν το πρόγραμμα περιήγησης ενέκρινε αυτήν τη σύνδεση. Δεν έχασε τον κωδικό σας."
 
 #. Shown in the modal that applies a shared theme when the theme points at files the app will not load.
 #: src/features/theme/components/modals/ThemeAcceptModal.tsx
 msgid "Fluxer won't load {count, plural, one {# file} other {# files}} that this theme links to on other sites."
-msgstr "Αυτό το θέμα παραπέμπει σε {count, plural, one {# αρχείο} other {# αρχεία}} σε άλλους ιστότοπους, που το Fluxer δεν θα φορτώσει."
+msgstr "Αυτό το θέμα παραπέμπει σε {count, plural, one {# αρχείο} other {# αρχεία}} σε άλλους ιστότοπους, που το TeamDesk δεν θα φορτώσει."
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/AccessibilitySections.ts
@@ -20090,7 +20090,7 @@ msgstr "Εάν κάποιος σας ζήτησε να επικολλήσετε 
 #. Hint in the desktop app while it waits for the browser, for people with more than one Fluxer app installed. "Signing in on another device?" is the label of the button below and must match its translation.
 #: src/features/auth/flow/auth_login_core/AuthLoginBrowserStep.tsx
 msgid "If the link opens a different Fluxer app, select \"Signing in on another device?\" and type the code in your browser instead."
-msgstr "Αν ο σύνδεσμος ανοίξει άλλη εφαρμογή Fluxer, επιλέξτε «Συνδέεστε σε άλλη συσκευή;» και πληκτρολογήστε τον κωδικό στο πρόγραμμα περιήγησής σας."
+msgstr "Αν ο σύνδεσμος ανοίξει άλλη εφαρμογή TeamDesk, επιλέξτε «Συνδέεστε σε άλλη συσκευή;» και πληκτρολογήστε τον κωδικό στο πρόγραμμα περιήγησής σας."
 
 #. Helper text under the Explain the problem field on the details step of the DSA report form.
 #: src/features/moderation/components/report/ReportStepDetails.tsx
@@ -20129,7 +20129,7 @@ msgstr "Αν έχετε διεύθυνση χρέωσης στη Βραζιλί�
 #. Help on the setup token screen, followed by a terminal command. rexctl is a name that must not be translated.
 #: src/features/app/components/setup/SetupTokenStep.tsx
 msgid "If you installed Fluxer with rexctl, it printed the token when it finished. Run this on your server to show it again."
-msgstr "Αν εγκαταστήσατε το Fluxer με το rexctl, εμφάνισε το διακριτικό όταν ολοκληρώθηκε η εγκατάσταση. Εκτελέστε αυτήν την εντολή στον διακομιστή σας για να το δείτε ξανά."
+msgstr "Αν εγκαταστήσατε το TeamDesk με το rexctl, εμφάνισε το διακριτικό όταν ολοκληρώθηκε η εγκατάσταση. Εκτελέστε αυτήν την εντολή στον διακομιστή σας για να το δείτε ξανά."
 
 #. What the app shows when no symbol is set, in the setup wizard.
 #: src/features/app/components/setup/SetupBrandingAssetField.tsx
@@ -20139,7 +20139,7 @@ msgstr "Αν το αφήσετε κενό, οι λίστες χρησιμοπο�
 #. What the app shows when no wordmark is set, in the setup wizard.
 #: src/features/app/components/setup/SetupBrandingAssetField.tsx
 msgid "If you leave it empty, the product name shows as plain text, or as the Fluxer wordmark while the product name is Fluxer."
-msgstr "Αν το αφήσετε κενό, το όνομα προϊόντος εμφανίζεται ως απλό κείμενο ή ως το λεκτικό λογότυπο του Fluxer όσο το όνομα προϊόντος είναι Fluxer."
+msgstr "Αν το αφήσετε κενό, το όνομα προϊόντος εμφανίζεται ως απλό κείμενο ή ως το λεκτικό λογότυπο του TeamDesk όσο το όνομα προϊόντος είναι TeamDesk."
 
 #. What the app shows when no sign-in background is set, in the setup wizard.
 #: src/features/app/components/setup/SetupBrandingAssetField.tsx
@@ -20149,7 +20149,7 @@ msgstr "Αν το αφήσετε κενό, η σελίδα σύνδεσης έχ
 #. What the app shows when no logo is set, in the setup wizard.
 #: src/features/app/components/setup/SetupBrandingAssetField.tsx
 msgid "If you leave it empty, the sign-in page uses your app icon or symbol. Without those, it shows the Fluxer logo while the product name is Fluxer, and no image for any other name."
-msgstr "Αν το αφήσετε κενό, η σελίδα σύνδεσης χρησιμοποιεί το εικονίδιο της εφαρμογής ή το σύμβολο. Χωρίς αυτά, εμφανίζει το λογότυπο του Fluxer όσο το όνομα προϊόντος είναι Fluxer, και καμία εικόνα για οποιοδήποτε άλλο όνομα."
+msgstr "Αν το αφήσετε κενό, η σελίδα σύνδεσης χρησιμοποιεί το εικονίδιο της εφαρμογής ή το σύμβολο. Χωρίς αυτά, εμφανίζει το λογότυπο του TeamDesk όσο το όνομα προϊόντος είναι TeamDesk, και καμία εικόνα για οποιοδήποτε άλλο όνομα."
 
 #. What the app shows when no dark mode favicon is set, in the setup wizard.
 #: src/features/app/components/setup/SetupBrandingAssetField.tsx
@@ -20159,12 +20159,12 @@ msgstr "Αν το αφήσετε κενό, η καρτέλα δείχνει το
 #. What the app shows when no favicon is set, in the setup wizard.
 #: src/features/app/components/setup/SetupBrandingAssetField.tsx
 msgid "If you leave it empty, the tab uses your app icon, or the Fluxer icon if that is empty too."
-msgstr "Αν το αφήσετε κενό, η καρτέλα χρησιμοποιεί το εικονίδιο της εφαρμογής ή το εικονίδιο του Fluxer αν είναι κι αυτό κενό."
+msgstr "Αν το αφήσετε κενό, η καρτέλα χρησιμοποιεί το εικονίδιο της εφαρμογής ή το εικονίδιο του TeamDesk αν είναι κι αυτό κενό."
 
 #. What the app shows when no app icon is set, in the setup wizard.
 #: src/features/app/components/setup/SetupBrandingAssetField.tsx
 msgid "If you leave it empty, those places show the Fluxer icon."
-msgstr "Αν το αφήσετε κενό, σε αυτά τα σημεία εμφανίζεται το εικονίδιο του Fluxer."
+msgstr "Αν το αφήσετε κενό, σε αυτά τα σημεία εμφανίζεται το εικονίδιο του TeamDesk."
 
 #. Line on the network blocked screen when the network is on a list of networks the instance does not accept. The link is the support email address.
 #: src/features/auth/flow/AccountRestrictionScreen.tsx
@@ -20174,7 +20174,7 @@ msgstr "Αν χρειάζεστε βοήθεια, στείλτε email στο <0
 #. Help on the setup token screen for someone who installed Fluxer without rexctl. FLUXER_SETUP_TOKEN and rexctl must not be translated.
 #: src/features/app/components/setup/SetupTokenStep.tsx
 msgid "If you run Fluxer without rexctl, set FLUXER_SETUP_TOKEN to a value of at least 32 characters that you choose, restart Fluxer, and enter that value here."
-msgstr "Αν τρέχετε το Fluxer χωρίς rexctl, ορίστε το FLUXER_SETUP_TOKEN σε μια τιμή τουλάχιστον 32 χαρακτήρων που θα επιλέξετε, επανεκκινήστε το Fluxer και εισαγάγετε αυτήν την τιμή εδώ."
+msgstr "Αν τρέχετε το TeamDesk χωρίς rexctl, ορίστε το FLUXER_SETUP_TOKEN σε μια τιμή τουλάχιστον 32 χαρακτήρων που θα επιλέξετε, επανεκκινήστε το TeamDesk και εισαγάγετε αυτήν την τιμή εδώ."
 
 #: src/features/user/components/modals/FluxerTagChangeModal.tsx
 msgid "If you save this username, your tag will reroll randomly when your {PREMIUM_PRODUCT_NAME} expires on <0>{premiumExpiresAtLabel}</0>, unless it renews."
@@ -20363,12 +20363,12 @@ msgstr "Οι εικόνες και τα βίντεο στα κανάλια 18+ �
 #. Note in the sensitive content settings for people whose media in 18+ channels is blurred by default. The Fluxer app is the app for iPhone, iPad or Android.
 #: src/features/user/components/modals/tabs/privacy_safety_tab/SensitiveContentTab.tsx
 msgid "Images and videos in 18+ channels start blurred, and you can click or tap any of them to show it. To skip the blur, share the age on your Apple or Google account once in the settings of the Fluxer app for iPhone, iPad or Android. This works when that age is 18 or older."
-msgstr "Οι εικόνες και τα βίντεο στα κανάλια 18+ εμφανίζονται αρχικά θολά, και μπορείτε να κάνετε κλικ ή να πατήσετε σε οποιοδήποτε για να εμφανιστεί. Για να μην εμφανίζονται θολά, κοινοποιήστε μία φορά την ηλικία του λογαριασμού σας Apple ή Google στις ρυθμίσεις της εφαρμογής Fluxer για iPhone, iPad ή Android. Αυτό λειτουργεί όταν η ηλικία αυτή είναι 18 ή περισσότερα έτη."
+msgstr "Οι εικόνες και τα βίντεο στα κανάλια 18+ εμφανίζονται αρχικά θολά, και μπορείτε να κάνετε κλικ ή να πατήσετε σε οποιοδήποτε για να εμφανιστεί. Για να μην εμφανίζονται θολά, κοινοποιήστε μία φορά την ηλικία του λογαριασμού σας Apple ή Google στις ρυθμίσεις της εφαρμογής TeamDesk για iPhone, iPad ή Android. Αυτό λειτουργεί όταν η ηλικία αυτή είναι 18 ή περισσότερα έτη."
 
 #. Note in the sensitive content settings for people whose media in 18+ channels is blurred by default. The Fluxer app is the app for iPhone, iPad or Android.
 #: src/features/user/components/modals/tabs/privacy_safety_tab/SensitiveContentTab.tsx
 msgid "Images and videos in 18+ channels start blurred, and you can click or tap any of them to show it. To skip the blur, share the age on your Apple or Google account once in the settings of the Fluxer app for iPhone, iPad or Android. This works when that age is 18 or older. <0>Learn more</0>"
-msgstr "Οι εικόνες και τα βίντεο στα κανάλια 18+ εμφανίζονται αρχικά θολά, και μπορείτε να κάνετε κλικ ή να πατήσετε σε οποιοδήποτε για να εμφανιστεί. Για να μην εμφανίζονται θολά, κοινοποιήστε μία φορά την ηλικία του λογαριασμού σας Apple ή Google στις ρυθμίσεις της εφαρμογής Fluxer για iPhone, iPad ή Android. Αυτό λειτουργεί όταν η ηλικία αυτή είναι 18 ή περισσότερα έτη. <0>Μάθετε περισσότερα</0>"
+msgstr "Οι εικόνες και τα βίντεο στα κανάλια 18+ εμφανίζονται αρχικά θολά, και μπορείτε να κάνετε κλικ ή να πατήσετε σε οποιοδήποτε για να εμφανιστεί. Για να μην εμφανίζονται θολά, κοινοποιήστε μία φορά την ηλικία του λογαριασμού σας Apple ή Google στις ρυθμίσεις της εφαρμογής TeamDesk για iPhone, iPad ή Android. Αυτό λειτουργεί όταν η ηλικία αυτή είναι 18 ή περισσότερα έτη. <0>Μάθετε περισσότερα</0>"
 
 #: src/features/messaging/components/alerts/AttachmentPermissionDeniedModal.tsx
 msgid "Images pasted from your clipboard are sent as attachments, and you don't have permission to attach files in this channel."
@@ -22261,7 +22261,7 @@ msgstr "Επιτρέπει στο «Πάτημα για ομιλία» και σ
 #. Helper text under the "Allow 18+ content on iPhone and iPad" switch. "Show" is the sensitive media option name and must match its translation.
 #: src/features/user/components/modals/tabs/privacy_safety_tab/SensitiveContentTab.tsx
 msgid "Lets you open communities and channels marked 18+ in the Fluxer app for iPhone and iPad, and choose \"Show\" for sensitive media there. You can only change this on the web or on desktop."
-msgstr "Σας επιτρέπει να ανοίγετε κοινότητες και κανάλια με σήμανση 18+ στην εφαρμογή Fluxer για iPhone και iPad και να επιλέγετε «Εμφάνιση» για τα ευαίσθητα πολυμέσα εκεί. Μπορείτε να το αλλάξετε μόνο στο web ή στην εφαρμογή για υπολογιστές."
+msgstr "Σας επιτρέπει να ανοίγετε κοινότητες και κανάλια με σήμανση 18+ στην εφαρμογή TeamDesk για iPhone και iPad και να επιλέγετε «Εμφάνιση» για τα ευαίσθητα πολυμέσα εκεί. Μπορείτε να το αλλάξετε μόνο στο web ή στην εφαρμογή για υπολογιστές."
 
 #: src/features/user/components/modals/tabs/account_security_tab/RecoveryKitSettings.tsx
 msgid "Lets you reset your password if you forget it."
@@ -24454,7 +24454,7 @@ msgstr "Μετακίνηση όλων των συσκευών σε…"
 #. Button in the quick CSS editor window that moves the editor back into a panel inside the app.
 #: src/features/theme_settings/components/QuickCssWorkspace.tsx
 msgid "Move back into Fluxer"
-msgstr "Επιστροφή στο Fluxer"
+msgstr "Επιστροφή στο TeamDesk"
 
 #. Label in the keybinds tab.
 #: src/features/user/components/modals/tabs/keybinds_tab/AssignableActionOptions.ts
@@ -26920,7 +26920,7 @@ msgstr "Μόνο οι επιλεγμένες"
 #. Warning in Settings > Themes and in the modal that applies a shared theme. Trusting a site lets quick CSS and themes load images from it, and CSS can make the browser load different images depending on what the app shows.
 #: src/features/theme_settings/utils/ThemeSettingsMessageDescriptors.ts
 msgid "Only trust sites you know. A site you trust can see your IP address, when you have Fluxer open and some of what's on your screen."
-msgstr "Να εμπιστεύεστε μόνο ιστότοπους που γνωρίζετε. Ένας ιστότοπος που εμπιστεύεστε μπορεί να δει τη διεύθυνση IP σας, πότε έχετε ανοιχτό το Fluxer και μέρος από όσα εμφανίζονται στην οθόνη σας."
+msgstr "Να εμπιστεύεστε μόνο ιστότοπους που γνωρίζετε. Ένας ιστότοπος που εμπιστεύεστε μπορεί να δει τη διεύθυνση IP σας, πότε έχετε ανοιχτό το TeamDesk και μέρος από όσα εμφανίζονται στην οθόνη σας."
 
 #. Body of the error modal shown when a non-Visionary user tries to rejoin a gated Plutonium community.
 #: src/features/app/components/dialogs/components/plutonium/hooks/useCommunityActions.tsx
@@ -27607,7 +27607,7 @@ msgstr "Όροι του Operator Pass"
 #. Alternative text of the screenshot on a slide in the Operator Pass checkout dialog, read out by screen readers. The screenshot shows a short chat in the #operators channel. Operators are the people who have an Operator Pass, keep the word Operators in English. Fluxer Labs is the name of the official community, keep it unchanged. #operators is the channel's literal name, keep it unchanged. Talking means chatting with each other, never asking for or giving support. No trailing punctuation.
 #: src/features/premium/components/operator_pass/checkout/OperatorPassShowcaseSlides.ts
 msgid "Operators and the Fluxer Team talking about self-hosting in the #operators channel of Fluxer Labs"
-msgstr "Οι Operators και η ομάδα του Fluxer συζητούν για αυτοφιλοξενία στο κανάλι #operators του Fluxer Labs"
+msgstr "Οι Operators και η ομάδα του TeamDesk συζητούν για αυτοφιλοξενία στο κανάλι #operators του TeamDesk Labs"
 
 #. Heading of the Operators' wall section in the Operator Pass settings tab. Operators' wall is the name of a section of the homepage.
 #: src/features/premium/utils/PremiumMessageDescriptors.ts
@@ -28416,7 +28416,7 @@ msgstr "Οι χρήστες εγγράφονται με τη διεύθυνση 
 #. Description of leaving the push relay off in the setup wizard.
 #: src/features/app/components/setup/SetupPolicySteps.tsx
 msgid "People using the Fluxer mobile apps won't get notifications from your instance. You can turn this on later in the admin panel."
-msgstr "Όσοι χρησιμοποιούν τις εφαρμογές Fluxer για κινητά δεν θα λαμβάνουν ειδοποιήσεις από την εγκατάστασή σας. Μπορείτε να το ενεργοποιήσετε αργότερα στον πίνακα διαχείρισης."
+msgstr "Όσοι χρησιμοποιούν τις εφαρμογές TeamDesk για κινητά δεν θα λαμβάνουν ειδοποιήσεις από την εγκατάστασή σας. Μπορείτε να το ενεργοποιήσετε αργότερα στον πίνακα διαχείρισης."
 
 #. Description under the "Anyone in my communities" privacy setup option.
 #: src/features/user/components/modals/PrivacySetupModal.tsx
@@ -32322,7 +32322,7 @@ msgstr "Εκτέλεση κατά τη σύνδεση"
 #. Help on the setup token screen of an instance in a container whose tool the app does not know, followed by a terminal command.
 #: src/features/app/components/setup/SetupTokenStep.tsx
 msgid "Run this in the Fluxer container to show the token."
-msgstr "Εκτελέστε αυτό στο κοντέινερ του Fluxer για να εμφανιστεί το διακριτικό."
+msgstr "Εκτελέστε αυτό στο κοντέινερ του TeamDesk για να εμφανιστεί το διακριτικό."
 
 #. Help on the setup token screen of an instance run with systemd, Docker or Podman, followed by a terminal command.
 #: src/features/app/components/setup/SetupTokenStep.tsx
@@ -33712,7 +33712,7 @@ msgstr "Στείλτε μηνύματα, εικόνες, GIF και emoji"
 #. Setup wizard title for the push relay consent.
 #: src/features/app/components/setup/SetupPolicySteps.tsx
 msgid "Send notifications to the Fluxer mobile apps?"
-msgstr "Αποστολή ειδοποιήσεων στις εφαρμογές Fluxer για κινητά;"
+msgstr "Αποστολή ειδοποιήσεων στις εφαρμογές TeamDesk για κινητά;"
 
 #. Button that confirms offering an Operator Pass to someone. They can then accept or decline it.
 #: src/features/premium/components/operator_pass/OperatorPassPassItOnModal.tsx
@@ -34138,7 +34138,7 @@ msgstr "Ορίζεται σε μηνύματα που μπορούν να εμφ
 #. Describes a CSS attribute in the "Reference" tab of the quick CSS editor.
 #: src/features/theme_settings/editor/AppSelectors.ts
 msgid "Set on messages that Fluxer sends, such as when someone joins."
-msgstr "Ορίζεται σε μηνύματα που στέλνει το Fluxer, π.χ. όταν κάποιος μπαίνει."
+msgstr "Ορίζεται σε μηνύματα που στέλνει το TeamDesk, π.χ. όταν κάποιος μπαίνει."
 
 #. Describes a CSS attribute in the "Reference" tab of the quick CSS editor.
 #: src/features/theme_settings/editor/AppSelectors.ts
@@ -35117,7 +35117,7 @@ msgstr "Εμφάνιση εικονιδίου στην περιοχή ειδοπ
 #. Settings search entry description. One-line summary of what the setting controls. Fluxer Sans is a font name and must not be translated.
 #: src/features/user/components/settings_utils/search_index/AdvancedSettingsIndex.ts
 msgid "Show text in Fluxer Sans, the previous default font, instead of the Windows system font"
-msgstr "Εμφάνιση κειμένου με γραμματοσειρά Fluxer Sans, την προηγούμενη προεπιλεγμένη γραμματοσειρά, αντί για τη γραμματοσειρά συστήματος των Windows"
+msgstr "Εμφάνιση κειμένου με γραμματοσειρά TeamDesk Sans, την προηγούμενη προεπιλεγμένη γραμματοσειρά, αντί για τη γραμματοσειρά συστήματος των Windows"
 
 #. Desktop setting description under the colored tray icon toggle on Windows and Linux.
 #: src/features/user/components/modals/tabs/DesktopSettingsTab.tsx
@@ -37341,7 +37341,7 @@ msgstr "Εναλλαγή λογαριασμών"
 #. Nagbar button that opens the setting for switching the app font back to Fluxer Sans. Fluxer Sans is a font name and must not be translated.
 #: src/features/app/components/layout/app_layout/nagbars/WindowsFontNagbar.tsx
 msgid "Switch back to Fluxer Sans"
-msgstr "Επιστροφή στη γραμματοσειρά Fluxer Sans"
+msgstr "Επιστροφή στη γραμματοσειρά TeamDesk Sans"
 
 #. Keyboard shortcut action label shown in the shortcuts list and keybind editor. Keep short, sentence case.
 #: src/features/input/state/input_keybind/shared.ts
@@ -37918,7 +37918,7 @@ msgstr "Το κείμενο αποδίδεται με εξομάλυνση σε 
 #. Nagbar message shown once to existing Windows users after the default app font changed to the Windows system font. Fluxer Sans is a font name and must not be translated.
 #: src/features/app/components/layout/app_layout/nagbars/WindowsFontNagbar.tsx
 msgid "Text on Windows now uses the system font. You can switch back to Fluxer Sans in settings."
-msgstr "Το κείμενο στα Windows χρησιμοποιεί πλέον τη γραμματοσειρά συστήματος. Μπορείτε να επιστρέψετε στη γραμματοσειρά Fluxer Sans από τις ρυθμίσεις."
+msgstr "Το κείμενο στα Windows χρησιμοποιεί πλέον τη γραμματοσειρά συστήματος. Μπορείτε να επιστρέψετε στη γραμματοσειρά TeamDesk Sans από τις ρυθμίσεις."
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/SharedDescriptors.ts
@@ -38130,7 +38130,7 @@ msgstr "Η εφαρμογή έκλεισε απροσδόκητα. Αναζητ�
 #. Text under the heading The Operator badge on a slide in the Operator Pass checkout dialog. The quoted example is the text on the badge, translate it the way the app shows it in your language. Operator badge is a name, keep Operator in English. Never add a word that says how long the badge lasts.
 #: src/features/premium/components/operator_pass/checkout/OperatorPassShowcaseSlides.ts
 msgid "The badge on your Fluxer profile shows when you got your pass, like \"Operator Pass since November 2026\". You can hide it, or just its date, in your settings at any time."
-msgstr "Το σήμα στο προφίλ σας στο Fluxer δείχνει πότε αποκτήσατε το πάσο σας, όπως «Operator Pass από τον Νοέμβριο του 2026». Μπορείτε να το αποκρύψετε, ή μόνο την ημερομηνία του, από τις ρυθμίσεις σας οποιαδήποτε στιγμή."
+msgstr "Το σήμα στο προφίλ σας στο TeamDesk δείχνει πότε αποκτήσατε το πάσο σας, όπως «Operator Pass από τον Νοέμβριο του 2026». Μπορείτε να το αποκρύψετε, ή μόνο την ημερομηνία του, από τις ρυθμίσεις σας οποιαδήποτε στιγμή."
 
 #. Activity log detail line under a lifted ban, for a temporary ban that had already ended on its own before it was lifted. A ban is the community ban, not the feature that blocks a user. {date} is when the ban ended, shown as a formatted date and time.
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogMemberMessages.ts
@@ -38210,12 +38210,12 @@ msgstr "Το αρχείο που προσπαθείτε να μεταφορτώ�
 #. Helper text under "Images and videos in 18+ channels show without the blur" in the sensitive content settings.
 #: src/features/user/components/modals/tabs/privacy_safety_tab/AgeRangeSection.tsx
 msgid "The Fluxer app sent us the age on your Apple or Google account, and it says you're an adult, so you don't have to click each image or video to show it. This doesn't change your date of birth."
-msgstr "Η εφαρμογή Fluxer μάς έστειλε την ηλικία που είναι καταχωρισμένη στον λογαριασμό σας Apple ή Google, και σύμφωνα με αυτήν είστε ενήλικας, οπότε δεν χρειάζεται να κάνετε κλικ σε κάθε εικόνα ή βίντεο για να εμφανιστεί. Αυτό δεν αλλάζει την ημερομηνία γέννησής σας."
+msgstr "Η εφαρμογή TeamDesk μάς έστειλε την ηλικία που είναι καταχωρισμένη στον λογαριασμό σας Apple ή Google, και σύμφωνα με αυτήν είστε ενήλικας, οπότε δεν χρειάζεται να κάνετε κλικ σε κάθε εικόνα ή βίντεο για να εμφανιστεί. Αυτό δεν αλλάζει την ημερομηνία γέννησής σας."
 
 #. Setup wizard body explaining the push relay.
 #: src/features/app/components/setup/SetupPolicySteps.tsx
 msgid "The Fluxer apps for iOS and Android get notifications through a push relay that Fluxer runs, which passes them to Apple and Google. To use it, you accept the push relay privacy notice."
-msgstr "Οι εφαρμογές Fluxer για iOS και Android λαμβάνουν ειδοποιήσεις μέσω ενός αναμεταδότη ειδοποιήσεων push που λειτουργεί το Fluxer και τις προωθεί στην Apple και στην Google. Για να τον χρησιμοποιήσετε, αποδέχεστε την ειδοποίηση απορρήτου του αναμεταδότη."
+msgstr "Οι εφαρμογές TeamDesk για iOS και Android λαμβάνουν ειδοποιήσεις μέσω ενός αναμεταδότη ειδοποιήσεων push που λειτουργεί το TeamDesk και τις προωθεί στην Apple και στην Google. Για να τον χρησιμοποιήσετε, αποδέχεστε την ειδοποίηση απορρήτου του αναμεταδότη."
 
 #: src/features/channel/components/modals/UnaddableRecipientsConfirmModal.tsx
 msgid "The following people can't be added to this group DM:"
@@ -38298,7 +38298,7 @@ msgstr "Η γλώσσα που μιλούν τα περισσότερα μέλη
 #. Where the logo branding image appears and the recommended format, in the setup wizard. size is a file size such as 10 MB.
 #: src/features/app/components/setup/SetupBrandingAssetField.tsx
 msgid "The large image next to the sign-in form, which is always dark. On a phone it only shows next to the name, when there is no wordmark and the product name is not Fluxer. Use a square or wide PNG or SVG in light colors with a transparent background, at least 256 pixels tall and up to {size}."
-msgstr "Η μεγάλη εικόνα δίπλα στη φόρμα σύνδεσης. Η φόρμα είναι πάντα σκούρα. Στο κινητό εμφανίζεται μόνο δίπλα στο όνομα, όταν δεν υπάρχει λεκτικό λογότυπο και το όνομα προϊόντος δεν είναι Fluxer. Χρησιμοποιήστε ένα τετράγωνο ή φαρδύ PNG ή SVG σε ανοιχτά χρώματα με διαφανές φόντο, ύψους τουλάχιστον 256 pixel και έως {size}."
+msgstr "Η μεγάλη εικόνα δίπλα στη φόρμα σύνδεσης. Η φόρμα είναι πάντα σκούρα. Στο κινητό εμφανίζεται μόνο δίπλα στο όνομα, όταν δεν υπάρχει λεκτικό λογότυπο και το όνομα προϊόντος δεν είναι TeamDesk. Χρησιμοποιήστε ένα τετράγωνο ή φαρδύ PNG ή SVG σε ανοιχτά χρώματα με διαφανές φόντο, ύψους τουλάχιστον 256 pixel και έως {size}."
 
 #. Error modal body shown when revoking an invite fails; warns the user that the link may still be live.
 #. Error modal body shown when revoking an invite fails; warns the user that the link may still be live.
@@ -38442,7 +38442,7 @@ msgstr "Η πηγή κοινής χρήσης οθόνης σταμάτησε ν
 #. Sentences after the privacy sentence in the Operator Pass checkout dialog that name the company selling the pass and how to reach it. Fluxer Platform AB is the company name and 559537-3993 its Swedish registration number, keep both as is. Haninge is the Swedish municipality where the company has its registered seat and stays as is. Translate registered seat with the legal term your language uses for the registered seat of a company. The address, phone number and email address are filled in and stay as is. Use the same word for seller as on a receipt.
 #: src/features/app/components/dialogs/components/PurchaseDisclaimer.tsx
 msgid "The seller is Fluxer Platform AB (reg. no. 559537-3993), a Swedish company with its registered seat in Haninge. Write to us at {OPERATOR_PASS_SELLER_ADDRESS}, call {OPERATOR_PASS_SELLER_PHONE} or email {SUPPORT_EMAIL}."
-msgstr "Πωλητής είναι η Fluxer Platform AB (αρ. μητρώου 559537-3993), σουηδική εταιρεία με καταστατική έδρα στο Haninge. Γράψτε μας στη διεύθυνση {OPERATOR_PASS_SELLER_ADDRESS}, καλέστε μας στο {OPERATOR_PASS_SELLER_PHONE} ή στείλτε μας email στο {SUPPORT_EMAIL}."
+msgstr "Πωλητής είναι η TeamDesk Platform AB (αρ. μητρώου 559537-3993), σουηδική εταιρεία με καταστατική έδρα στο Haninge. Γράψτε μας στη διεύθυνση {OPERATOR_PASS_SELLER_ADDRESS}, καλέστε μας στο {OPERATOR_PASS_SELLER_PHONE} ή στείλτε μας email στο {SUPPORT_EMAIL}."
 
 #. Setup wizard body explaining what the setup token is for.
 #: src/features/app/components/setup/SetupTokenStep.tsx
@@ -38457,7 +38457,7 @@ msgstr "Η σελίδα σύνδεσης σε πρόγραμμα περιήγη�
 #. Caption under the phone preview in the setup wizard branding step.
 #: src/features/app/components/setup/SetupBrandingPreview.tsx
 msgid "The sign-in page on a phone, in a mobile browser or the Fluxer mobile app."
-msgstr "Η σελίδα σύνδεσης σε κινητό, σε πρόγραμμα περιήγησης για κινητά ή στην εφαρμογή Fluxer για κινητά."
+msgstr "Η σελίδα σύνδεσης σε κινητό, σε πρόγραμμα περιήγησης για κινητά ή στην εφαρμογή TeamDesk για κινητά."
 
 #. Error shown in the desktop app when a browser sign-in request expires before it is approved in the browser.
 #: src/features/auth/flow/browser_handoff/BrowserHandoffDescriptors.ts
@@ -38752,7 +38752,7 @@ msgstr "Παρουσιάστηκε σφάλμα κατά τη φόρτωση τ�
 #. Shown above the list of CSS attributes in the "Reference" tab of the quick CSS editor.
 #: src/features/theme_settings/components/QuickCssReference.tsx
 msgid "These attributes don't change between Fluxer updates."
-msgstr "Αυτά τα χαρακτηριστικά δεν αλλάζουν μεταξύ ενημερώσεων του Fluxer."
+msgstr "Αυτά τα χαρακτηριστικά δεν αλλάζουν μεταξύ ενημερώσεων του TeamDesk."
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/MyProfileIndex.ts
@@ -38793,7 +38793,7 @@ msgstr "Τρίτα μέρη"
 #. Error in the import-template form when the desktop app loaded the template from the third-party platform named by {theOtherPlatform} but its contents were not in the expected shape.
 #: src/features/guild/components/modals/add_guild_modal/shared.ts
 msgid "This {theOtherPlatform} template couldn't be read. It may use a format Fluxer doesn't support yet."
-msgstr "Δεν ήταν δυνατή η ανάγνωση αυτού του προτύπου από το {theOtherPlatform}. Μπορεί να χρησιμοποιεί μια μορφή που το Fluxer δεν υποστηρίζει ακόμη."
+msgstr "Δεν ήταν δυνατή η ανάγνωση αυτού του προτύπου από το {theOtherPlatform}. Μπορεί να χρησιμοποιεί μια μορφή που το TeamDesk δεν υποστηρίζει ακόμη."
 
 #. Section title in Settings > Themes on the desktop app, for choosing whether the current account uses the theme shared by every account.
 #: src/features/user/components/settings_utils/section_registry/ThemesSections.ts
@@ -38893,7 +38893,7 @@ msgstr "Αυτό το πρόγραμμα περιήγησης δεν μπορε�
 #. Notice shown when the browser refuses to store app data and the app keeps it in memory for this tab.
 #: src/features/platform/hooks/useAppStorageDegradedNotice.ts
 msgid "This browser can't save Fluxer's data. You'll need to sign in again after you close it."
-msgstr "Αυτό το πρόγραμμα περιήγησης δεν μπορεί να αποθηκεύσει τα δεδομένα του Fluxer. Θα πρέπει να συνδεθείτε ξανά αφού το κλείσετε."
+msgstr "Αυτό το πρόγραμμα περιήγησης δεν μπορεί να αποθηκεύσει τα δεδομένα του TeamDesk. Θα πρέπει να συνδεθείτε ξανά αφού το κλείσετε."
 
 #. Console warning line explaining that the browser console is meant for developers.
 #: src/features/devtools/utils/SelfXssNotice.ts
@@ -39031,7 +39031,7 @@ msgstr "Αυτό το κανάλι θα είναι 18+, όπως η κοινότ
 #. Problem shown in the quick CSS editor on a generated class name. [data-flx] is CSS code and stays in English.
 #: src/features/theme_settings/editor/CssLint.ts
 msgid "This class name changes with every Fluxer update. Use a [data-flx] selector."
-msgstr "Αυτό το όνομα κλάσης αλλάζει σε κάθε ενημέρωση του Fluxer. Χρησιμοποιήστε έναν επιλογέα [data-flx]."
+msgstr "Αυτό το όνομα κλάσης αλλάζει σε κάθε ενημέρωση του TeamDesk. Χρησιμοποιήστε έναν επιλογέα [data-flx]."
 
 #. Developer tools debug menu label. Internal-only surface for developers; translators may keep this terse.
 #: src/features/channel/components/channel_header_components/developer_tools/ToolsMenu.tsx
@@ -39405,7 +39405,7 @@ msgstr "Αυτή η εγκατάσταση απαιτεί να συνδέεστ�
 #. Setup wizard explanation of why the sign-in method is fixed: the instance is older than username sign-in.
 #: src/features/app/components/setup/SetupWizardSteps.tsx
 msgid "This instance was upgraded from a version of Fluxer that used email sign-in, so it stays on email."
-msgstr "Αυτή η εγκατάσταση αναβαθμίστηκε από έκδοση του Fluxer που χρησιμοποιούσε σύνδεση με email, οπότε παραμένει στο email."
+msgstr "Αυτή η εγκατάσταση αναβαθμίστηκε από έκδοση του TeamDesk που χρησιμοποιούσε σύνδεση με email, οπότε παραμένει στο email."
 
 #. Helper text shown on an invite embed while streaming privacy is active.
 #: src/features/channel/components/InviteEmbed.tsx
@@ -39791,7 +39791,7 @@ msgstr "Αυτός ο σύνδεσμος επαναφοράς έχει λήξε�
 #. Body of the first setup wizard screen. An instance is one installation of Fluxer run by the person reading this.
 #: src/features/app/components/setup/SetupWizardSteps.tsx
 msgid "This sets up your instance, the copy of Fluxer you installed, and creates your account on it. It takes about five minutes. You can change most choices later in the admin panel, and a screen tells you when you can't."
-msgstr "Εδώ ρυθμίζετε την εγκατάστασή σας, δηλαδή το αντίγραφο του Fluxer που εγκαταστήσατε, και δημιουργείτε τον λογαριασμό σας σε αυτήν. Χρειάζεται περίπου πέντε λεπτά. Τις περισσότερες επιλογές μπορείτε να τις αλλάξετε αργότερα στον πίνακα διαχείρισης, και μια οθόνη θα σας ενημερώνει όταν δεν γίνεται."
+msgstr "Εδώ ρυθμίζετε την εγκατάστασή σας, δηλαδή το αντίγραφο του TeamDesk που εγκαταστήσατε, και δημιουργείτε τον λογαριασμό σας σε αυτήν. Χρειάζεται περίπου πέντε λεπτά. Τις περισσότερες επιλογές μπορείτε να τις αλλάξετε αργότερα στον πίνακα διαχείρισης, και μια οθόνη θα σας ενημερώνει όταν δεν γίνεται."
 
 #. Label in the accessibility tab. Preserve {linkPreviewExampleUrl}; it is inserted by code.
 #: src/features/user/components/modals/tabs/AccessibilityTab.tsx
@@ -42583,7 +42583,7 @@ msgstr "Χρησιμοποιήστε φίλτρα ή πληκτρολογήστ�
 #. Toggle label and settings search entry for showing app text in the Fluxer Sans font instead of the Windows system font. Fluxer Sans is a font name and must not be translated.
 #: src/features/user/components/settings_utils/section_registry/SharedDescriptors.ts
 msgid "Use Fluxer Sans on Windows"
-msgstr "Χρήση Fluxer Sans στα Windows"
+msgstr "Χρήση TeamDesk Sans στα Windows"
 
 #. Short label in the banner uploader. Keep it concise. Keep the tone plain and specific.
 #: src/features/user/utils/UserMessageDescriptors.ts
@@ -42654,7 +42654,7 @@ msgstr "Χρήση του θέματος της εφαρμογής για υπο
 #. Accessible label for the official Fluxer instance option.
 #: src/features/auth/flow/instance_selector/InstancePickerRows.tsx
 msgid "Use the official Fluxer instance"
-msgstr "Χρησιμοποιήστε την επίσημη εγκατάσταση του Fluxer"
+msgstr "Χρησιμοποιήστε την επίσημη εγκατάσταση του TeamDesk"
 
 #. Settings search entry description. One-line summary of what the settings search entry controls.
 #: src/features/user/components/settings_utils/search_index/DesktopSettingsIndex.ts
@@ -43953,12 +43953,12 @@ msgstr "Το xdg-desktop-portal του Wayland διαχειρίζεται τον
 #. Hint under the checkbox "Welcome me in #operators" in the dialog where a Visionary turns on the Operator Pass that comes with Visionary. Turn on your pass means the button in that dialog that switches the pass on, nothing is bought. Fluxer Labs is the name of a community on Fluxer, keep it as is. #operators is a channel there, keep it as is. Left or were removed from Fluxer Labs before means the person left the Fluxer Labs community, or was removed from it, at any time in the past.
 #: src/features/premium/components/operator_pass/OperatorPassLabsGreetingField.tsx
 msgid "We add you to Fluxer Labs when you turn on your pass, unless you left or were removed from Fluxer Labs before. With this on, we welcome you by name in #operators soon after."
-msgstr "Σας προσθέτουμε στο Fluxer Labs όταν ενεργοποιήσετε το πάσο σας, εκτός αν έχετε αποχωρήσει ή αφαιρεθεί από το Fluxer Labs στο παρελθόν. Με αυτή την επιλογή ενεργή, σας καλωσορίζουμε ονομαστικά στο #operators λίγο αργότερα."
+msgstr "Σας προσθέτουμε στο TeamDesk Labs όταν ενεργοποιήσετε το πάσο σας, εκτός αν έχετε αποχωρήσει ή αφαιρεθεί από το TeamDesk Labs στο παρελθόν. Με αυτή την επιλογή ενεργή, σας καλωσορίζουμε ονομαστικά στο #operators λίγο αργότερα."
 
 #. Hint under the checkbox or switch "Welcome me in #operators". Fluxer Labs is the name of a community on Fluxer, keep it as is. #operators is a channel there, keep it as is. Left or were removed from Fluxer Labs before means the person left the Fluxer Labs community, or was removed from it, at any time in the past.
 #: src/features/premium/components/operator_pass/OperatorPassLabsGreetingField.tsx
 msgid "We add you to Fluxer Labs when your pass is delivered, unless you left or were removed from Fluxer Labs before. With this on, we welcome you by name in #operators soon after."
-msgstr "Σας προσθέτουμε στο Fluxer Labs όταν παραδοθεί το πάσο σας, εκτός αν έχετε αποχωρήσει ή αφαιρεθεί από το Fluxer Labs στο παρελθόν. Με αυτή την επιλογή ενεργή, σας καλωσορίζουμε ονομαστικά στο #operators λίγο αργότερα."
+msgstr "Σας προσθέτουμε στο TeamDesk Labs όταν παραδοθεί το πάσο σας, εκτός αν έχετε αποχωρήσει ή αφαιρεθεί από το TeamDesk Labs στο παρελθόν. Με αυτή την επιλογή ενεργή, σας καλωσορίζουμε ονομαστικά στο #operators λίγο αργότερα."
 
 #. Error under the certificate name fields when the server turned a name down, for example because it looks like it comes from Fluxer or another brand, or because it has characters such as emoji that the certificate cannot print. Never say which rule matched.
 #: src/features/premium/components/operator_pass/OperatorPassCertificateNamesField.tsx
@@ -44077,7 +44077,7 @@ msgstr "Δεν καταφέραμε να αποθηκεύσουμε αυτό τ�
 #. Body of the dialog shown before removing the age that the Fluxer app for iPhone, iPad or Android sent from the Apple or Google account. App Attest is an Apple product name and stays in English.
 #: src/features/user/components/modals/tabs/privacy_safety_tab/AgeRangeSection.tsx
 msgid "We delete what your Apple or Google account shared, the time we got it and the App Attest keys for your Apple devices. Images and videos in 18+ channels may start blurred again, and you can still click one to show it. The Fluxer app may send the age again later if your Apple or Google account still shares it with Fluxer."
-msgstr "Διαγράφουμε ό,τι κοινοποίησε ο λογαριασμός σας Apple ή Google, την ώρα που το λάβαμε και τα κλειδιά App Attest για τις συσκευές Apple σας. Οι εικόνες και τα βίντεο στα κανάλια 18+ μπορεί να εμφανίζονται ξανά αρχικά θολά, και εξακολουθείτε να μπορείτε να κάνετε κλικ σε κάποιο για να εμφανιστεί. Η εφαρμογή Fluxer μπορεί να στείλει ξανά την ηλικία αργότερα, αν ο λογαριασμός σας Apple ή Google εξακολουθεί να την κοινοποιεί στο Fluxer."
+msgstr "Διαγράφουμε ό,τι κοινοποίησε ο λογαριασμός σας Apple ή Google, την ώρα που το λάβαμε και τα κλειδιά App Attest για τις συσκευές Apple σας. Οι εικόνες και τα βίντεο στα κανάλια 18+ μπορεί να εμφανίζονται ξανά αρχικά θολά, και εξακολουθείτε να μπορείτε να κάνετε κλικ σε κάποιο για να εμφανιστεί. Η εφαρμογή TeamDesk μπορεί να στείλει ξανά την ηλικία αργότερα, αν ο λογαριασμός σας Apple ή Google εξακολουθεί να την κοινοποιεί στο TeamDesk."
 
 #. Modal body for existing-subscription block. Directs the user to the billing portal and addresses the just-paid race case. Keep plain and reassuring.
 #: src/features/app/components/dialogs/components/plutonium/hooks/useCheckoutActions.tsx
@@ -44756,7 +44756,7 @@ msgstr "Γιατί"
 #. Link at the end of the Plutonium page section about the company. Opens a help article on the website.
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
 msgid "Why Fluxer has Plutonium"
-msgstr "Γιατί το Fluxer έχει Plutonium"
+msgstr "Γιατί το TeamDesk έχει Plutonium"
 
 #. Link after the date of birth text that opens the help article about why the app asks for a date of birth.
 #: src/features/auth/components/date_of_birth/DateOfBirthGate.tsx
@@ -45244,7 +45244,7 @@ msgstr "Μπορείτε να δώσετε ένα πάσο μόνο σε φίλ�
 #. Error when you try to pass an Operator Pass on to someone you are not friends with.
 #: src/features/premium/components/operator_pass/OperatorPassPassItOnModal.tsx
 msgid "You can only pass this on to one of your friends on Fluxer."
-msgstr "Μπορείτε να το δώσετε μόνο σε έναν από τους φίλους σας στο Fluxer."
+msgstr "Μπορείτε να το δώσετε μόνο σε έναν από τους φίλους σας στο TeamDesk."
 
 #. Footnote on the Plutonium page about custom username tags. Keep Mina#4821 and mina#4821 unchanged.
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts

@@ -490,6 +490,18 @@ export const DesktopSettingsView: React.FC<DesktopSettingsViewProps> = observer(
 										) : null}
 									</div>
 								) : null}
+								<div className={styles.legalLinks} data-flx="app.desktop-settings-view.source-links">
+									{/* AGPL-3.0 §13: source of this modified version */}
+									<a
+										href="https://github.com/Elnino1993/teamdesk-messenger"
+										target="_blank"
+										rel="noopener noreferrer"
+										className={styles.legalLink}
+										data-flx="app.desktop-settings-view.source-link"
+									>
+										Исходный код (AGPL-3.0)
+									</a>
+								</div>
 								<div className={styles.footerSpacer} data-flx="app.desktop-settings-view.footer-spacer" />
 							</div>
 						</SettingsModalSidebarFooter>

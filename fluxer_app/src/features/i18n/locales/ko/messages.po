@@ -17,7 +17,7 @@ msgstr ""
 #. Problem shown in the quick CSS editor on var() of a CSS variable that does not exist. {name} is the variable name without its leading dashes.
 #: src/features/theme_settings/editor/CssLint.ts
 msgid "--{name} isn't a Fluxer variable and isn't set anywhere in your CSS."
-msgstr "--{name}은(는) Fluxer 변수가 아니며 CSS 어디에도 설정되어 있지 않습니다."
+msgstr "--{name}은(는) TeamDesk 변수가 아니며 CSS 어디에도 설정되어 있지 않습니다."
 
 #. Description text in the messages tab.
 #: src/features/user/components/modals/tabs/appearance_tab/MessagesTab.tsx
@@ -1720,7 +1720,7 @@ msgstr "{displayName}님이 친구 요청을 보냈습니다"
 #. Instance selector error shown when the instance speaks a protocol generation this client does not know. Domain is interpolated.
 #: src/features/auth/flow/instance_selector/InstanceDiscoveryFailure.ts
 msgid "{domain} runs a newer version of Fluxer than this app. Update Fluxer, then try again."
-msgstr "{domain}에서 더 최신 버전의 Fluxer를 사용 중입니다. Fluxer를 업데이트한 후 다시 시도하세요."
+msgstr "{domain}에서 더 최신 버전의 TeamDesk를 사용 중입니다. TeamDesk를 업데이트한 후 다시 시도하세요."
 
 #. Profile timezone difference text. duration is a localized hours/minutes phrase for how far ahead the target user's local time is.
 #: src/features/user/components/popouts/UserProfileShared.tsx
@@ -2909,7 +2909,7 @@ msgstr "#operators"
 #. Heading of a slide in the Operator Pass checkout dialog about the #operators channel. #operators is the channel's literal name and Fluxer Labs is the name of the official community, keep both unchanged. No trailing punctuation.
 #: src/features/premium/components/operator_pass/checkout/OperatorPassShowcaseSlides.ts
 msgid "#operators in Fluxer Labs"
-msgstr "Fluxer Labs의 #operators"
+msgstr "TeamDesk Labs의 #operators"
 
 #. Badge on the forward modal preview thumbnail. count is the number of other attachments that the thumbnail does not show.
 #. Short count of badges that are not shown next to a name or on a profile, such as +3. Pressing it opens the full list. Keep it as short as possible.
@@ -7435,7 +7435,7 @@ msgstr "버튼"
 #. Help text under the theme color picker in the setup wizard branding step.
 #: src/features/app/components/setup/SetupBrandingFields.tsx
 msgid "Buttons and highlights across the app use this color, and phone browsers use it for their toolbar. Reset it to keep Fluxer's indigo."
-msgstr "앱 전체의 버튼과 강조 표시에 이 색상이 사용되며, 휴대폰 브라우저에서는 툴바 색상으로도 사용됩니다. 초기화하면 Fluxer의 인디고 색상이 유지됩니다."
+msgstr "앱 전체의 버튼과 강조 표시에 이 색상이 사용되며, 휴대폰 브라우저에서는 툴바 색상으로도 사용됩니다. 초기화하면 TeamDesk의 인디고 색상이 유지됩니다."
 
 #: src/features/user/components/modals/tabs/component_gallery_tab/ComponentGalleryTabButtonsTab.tsx
 msgid "Buttons can trigger context menus on click by passing the onClick event directly to openContextMenu."
@@ -8077,7 +8077,7 @@ msgstr "이모지 변경"
 #. Completion in the quick CSS editor that inserts a :root rule, where theme variables are set.
 #: src/features/theme_settings/editor/CssCompletions.ts
 msgid "Change Fluxer variables"
-msgstr "Fluxer 변수 변경"
+msgstr "TeamDesk 변수 변경"
 
 #. Generic action label that opens the friend-nickname edit flow.
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
@@ -11608,12 +11608,12 @@ msgstr "{names}님과 연결할 수 없습니다"
 #. Instance selector error shown when no Fluxer instance answered at the address. Domain is interpolated.
 #: src/features/auth/flow/instance_selector/InstanceDiscoveryFailure.ts
 msgid "Couldn't connect to a Fluxer instance at {domain}. Check the address and that the instance is online."
-msgstr "{domain}의 Fluxer 인스턴스에 연결할 수 없습니다. 주소가 맞는지, 인스턴스가 온라인 상태인지 확인하세요."
+msgstr "{domain}의 TeamDesk 인스턴스에 연결할 수 없습니다. 주소가 맞는지, 인스턴스가 온라인 상태인지 확인하세요."
 
 #. Instance selector error shown when no Fluxer instance answered at an IP address or a name that only works on a local network, where the instance often uses a certificate it signed itself. The certificate comes over plain HTTP, so the fingerprint check guards against a swapped file. Domain and certificate URL are interpolated.
 #: src/features/auth/flow/instance_selector/InstanceDiscoveryFailure.ts
 msgid "Couldn't connect to a Fluxer instance at {domain}. Check the address and that the instance is online. If the instance signs its own certificate, download it from {certificateUrl}, check that its SHA-256 fingerprint matches the one the instance's admin gives you, install it on this device, then try again."
-msgstr "{domain}의 Fluxer 인스턴스에 연결할 수 없습니다. 주소가 맞는지, 인스턴스가 온라인 상태인지 확인하세요. 인스턴스가 자체 서명 인증서를 사용한다면 {certificateUrl}에서 인증서를 다운로드하고, SHA-256 지문이 인스턴스 관리자가 알려 준 지문과 일치하는지 확인한 다음, 이 기기에 설치하고 다시 시도하세요."
+msgstr "{domain}의 TeamDesk 인스턴스에 연결할 수 없습니다. 주소가 맞는지, 인스턴스가 온라인 상태인지 확인하세요. 인스턴스가 자체 서명 인증서를 사용한다면 {certificateUrl}에서 인증서를 다운로드하고, SHA-256 지문이 인스턴스 관리자가 알려 준 지문과 일치하는지 확인한 다음, 이 기기에 설치하고 다시 시도하세요."
 
 #. Toast shown when joining a voice channel fails because the connection timed out or the transport dropped.
 #: src/features/voice/engine/media_engine_facade/shared.ts
@@ -12523,7 +12523,7 @@ msgstr "생성됨: {0}"
 #. Role shown under the name Hampus Kraft, the founder of Fluxer, below his quote on the Plutonium page. Keep Fluxer unchanged. Only shown on fluxer.com.
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
 msgid "Creator of Fluxer"
-msgstr "Fluxer 창시자"
+msgstr "TeamDesk 창시자"
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/SharedDescriptors.ts
@@ -15168,7 +15168,7 @@ msgstr "사용자 이름은 한 사람만 사용할 수 있습니다. 이미 사
 #. Description under the switch that adds the Operators' wall name to the yearly Operators list. A Fluxer release is a published version of the app. Operators are the people who have an Operator Pass, keep the word Operators in English.
 #: src/features/user/components/modals/tabs/operator_pass_tab/OperatorPassWallSettings.tsx
 msgid "Each yearly list of Operators that we publish goes into the notes of a Fluxer release and a file in its source code. Your wall name is only on it if you turn this on. If you ask us to remove it later, we take it out of future lists, the release notes and that file, but earlier versions of the source code and copies others made can't be recalled."
-msgstr "저희가 게시하는 연간 Operators 목록은 매번 Fluxer 릴리스 노트와 소스 코드의 파일에 들어갑니다. 이 옵션을 켜야만 벽에 표시된 이름이 목록에 포함됩니다. 나중에 삭제를 요청하시면 앞으로의 목록, 릴리스 노트, 해당 파일에서 이름을 빼지만, 소스 코드의 이전 버전과 다른 사람이 만든 사본은 회수할 수 없습니다."
+msgstr "저희가 게시하는 연간 Operators 목록은 매번 TeamDesk 릴리스 노트와 소스 코드의 파일에 들어갑니다. 이 옵션을 켜야만 벽에 표시된 이름이 목록에 포함됩니다. 나중에 삭제를 요청하시면 앞으로의 목록, 릴리스 노트, 해당 파일에서 이름을 빼지만, 소스 코드의 이전 버전과 다른 사람이 만든 사본은 회수할 수 없습니다."
 
 #. Heading of a slide in the Operator Pass checkout dialog about being invited to try new features before they are released. Plain, no hype. No trailing punctuation.
 #: src/features/premium/components/operator_pass/checkout/OperatorPassShowcaseSlides.ts
@@ -17638,87 +17638,87 @@ msgstr "띄우기"
 #. Description of the shared usernames option in the setup wizard. Keep the example alex#4821 as it is.
 #: src/features/app/components/setup/SetupIdentitySteps.tsx
 msgid "Fluxer adds a random number to each username, like alex#4821, so many people can use the same name."
-msgstr "Fluxer가 alex#4821처럼 사용자 이름마다 임의의 번호를 붙이므로 여러 사람이 같은 이름을 사용할 수 있습니다."
+msgstr "TeamDesk가 alex#4821처럼 사용자 이름마다 임의의 번호를 붙이므로 여러 사람이 같은 이름을 사용할 수 있습니다."
 
 #. Problem shown in the quick CSS editor on a web address that the app is not allowed to load. Assets are files uploaded under "Assets".
 #: src/features/theme_settings/editor/CssLint.ts
 msgid "Fluxer blocked loading {url}. Upload it as an asset."
-msgstr "Fluxer가 {url} 불러오기를 차단했습니다. 에셋으로 업로드하세요."
+msgstr "TeamDesk가 {url} 불러오기를 차단했습니다. 에셋으로 업로드하세요."
 
 #. Problem shown in the quick CSS editor on an image address on a site the person has not trusted. Assets are files uploaded under "Assets". Trusting a site lets quick CSS and themes load images from it.
 #: src/features/theme_settings/editor/CssLint.ts
 msgid "Fluxer blocked loading {url}. Upload the file as an asset, or trust the site it's on."
-msgstr "Fluxer가 {url} 불러오기를 차단했습니다. 파일을 에셋으로 업로드하거나 파일이 있는 사이트를 신뢰하세요."
+msgstr "TeamDesk가 {url} 불러오기를 차단했습니다. 파일을 에셋으로 업로드하거나 파일이 있는 사이트를 신뢰하세요."
 
 #. Problem shown in the quick CSS editor on a reference to an uploaded theme asset that does not exist.
 #: src/features/theme_settings/editor/CssLint.ts
 msgid "Fluxer can't find the asset \"{name}\"."
-msgstr "Fluxer에서 에셋 \"{name}\"을(를) 찾을 수 없습니다."
+msgstr "TeamDesk에서 에셋 \"{name}\"을(를) 찾을 수 없습니다."
 
 #. Problem shown in the quick CSS editor on a reference to a file on the computer that Fluxer cannot read.
 #: src/features/theme_settings/editor/CssLint.ts
 msgid "Fluxer can't find the file \"{path}\"."
-msgstr "Fluxer에서 파일 \"{path}\"을(를) 찾을 수 없습니다."
+msgstr "TeamDesk에서 파일 \"{path}\"을(를) 찾을 수 없습니다."
 
 #. Shown for a watched theme folder in Settings > Themes when the folder was moved, deleted or disconnected.
 #: src/features/theme_settings/components/YourThemesSection.tsx
 msgid "Fluxer can't find this folder. It will load the themes again when the folder is back."
-msgstr "Fluxer에서 이 폴더를 찾을 수 없습니다. 폴더가 다시 생기면 테마를 다시 불러옵니다."
+msgstr "TeamDesk에서 이 폴더를 찾을 수 없습니다. 폴더가 다시 생기면 테마를 다시 불러옵니다."
 
 #. Shown for a watched theme folder in Settings > Themes when the desktop app no longer has permission to read it.
 #: src/features/theme_settings/components/YourThemesSection.tsx
 msgid "Fluxer can't open this folder. Import it again to keep watching it."
-msgstr "Fluxer에서 이 폴더를 열 수 없습니다. 계속 감시하려면 다시 가져오세요."
+msgstr "TeamDesk에서 이 폴더를 열 수 없습니다. 계속 감시하려면 다시 가져오세요."
 
 #. Error toast in "Your themes" when the chosen theme folder cannot be opened.
 #: src/features/theme_settings/components/YourThemesSection.tsx
 msgid "Fluxer can't read this folder."
-msgstr "Fluxer가 이 폴더를 읽을 수 없습니다."
+msgstr "TeamDesk가 이 폴더를 읽을 수 없습니다."
 
 #. Problem shown at the top of the quick CSS editor when the whole sheet was left out.
 #: src/features/theme_settings/editor/CssLint.ts
 msgid "Fluxer couldn't apply this CSS. Check it for a broken comment, string or bracket."
-msgstr "Fluxer에서 이 CSS를 적용하지 못했습니다. 주석, 문자열, 괄호가 깨지지 않았는지 확인하세요."
+msgstr "TeamDesk에서 이 CSS를 적용하지 못했습니다. 주석, 문자열, 괄호가 깨지지 않았는지 확인하세요."
 
 #. Alert when the SMTP check fails and the mail server sent no reply. host is the mail server address.
 #: src/features/app/components/setup/SetupEmailSteps.tsx
 msgid "Fluxer couldn't connect to {host}."
-msgstr "Fluxer가 {host}에 연결하지 못했습니다."
+msgstr "TeamDesk가 {host}에 연결하지 못했습니다."
 
 #. Alert when the SMTP check fails. host is the mail server address and error is its reply.
 #: src/features/app/components/setup/SetupEmailSteps.tsx
 msgid "Fluxer couldn't connect to {host}. The server said: \"{error}\""
-msgstr "Fluxer가 {host}에 연결하지 못했습니다. 서버 응답: \"{error}\""
+msgstr "TeamDesk가 {host}에 연결하지 못했습니다. 서버 응답: \"{error}\""
 
 #. Status shown in the desktop app when it stopped checking the browser sign-in because the instance could not be reached. instanceName is the server name, such as Fluxer. "Try again" is the label of the button below and must match its translation.
 #: src/features/auth/flow/auth_login_core/AuthLoginBrowserStep.tsx
 msgid "Fluxer couldn't connect to {instanceName} to check whether your browser approved this sign-in. Check your connection, then select \"Try again\"."
-msgstr "Fluxer가 {instanceName}에 연결하지 못해 브라우저에서 이 로그인을 승인했는지 확인할 수 없습니다. 연결을 확인한 다음 \"다시 시도\"를 선택하세요."
+msgstr "TeamDesk가 {instanceName}에 연결하지 못해 브라우저에서 이 로그인을 승인했는지 확인할 수 없습니다. 연결을 확인한 다음 \"다시 시도\"를 선택하세요."
 
 #. Error shown in the desktop app when a passkey prompt starts but no security key is connected to the computer.
 #: src/features/auth/utils/PasskeyErrorMessages.ts
 msgid "Fluxer couldn't find a security key on this computer. Connect your security key and try again, or open Fluxer in your web browser and use your passkey there."
-msgstr "Fluxer가 이 컴퓨터에서 보안 키를 찾지 못했습니다. 보안 키를 연결한 후 다시 시도하거나, 웹 브라우저에서 Fluxer를 열고 그곳에서 패스키를 사용하세요."
+msgstr "TeamDesk가 이 컴퓨터에서 보안 키를 찾지 못했습니다. 보안 키를 연결한 후 다시 시도하거나, 웹 브라우저에서 TeamDesk를 열고 그곳에서 패스키를 사용하세요."
 
 #. Quote from the founder of Fluxer on the Plutonium page, shown above his photo and name. Keep Fluxer Platform AB unchanged. Only shown on fluxer.com.
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
 msgid "Fluxer is made by Fluxer Platform AB, a small independent company in Sweden. We have no venture capital, and we won't take any. Fluxer is paid for by the people who use it and choose to support it."
-msgstr "Fluxer는 스웨덴의 작은 독립 회사인 Fluxer Platform AB가 만듭니다. 벤처 캐피털 투자는 받지 않았고 앞으로도 받지 않을 것입니다. Fluxer는 사용하고 후원을 선택한 사람들의 돈으로 운영됩니다."
+msgstr "TeamDesk는 스웨덴의 작은 독립 회사인 TeamDesk Platform AB가 만듭니다. 벤처 캐피털 투자는 받지 않았고 앞으로도 받지 않을 것입니다. TeamDesk는 사용하고 후원을 선택한 사람들의 돈으로 운영됩니다."
 
 #. Name of the section in the Operator Pass settings tab about the Fluxer Labs community. Fluxer Labs is the name of a community, keep it as is.
 #: src/features/premium/utils/PremiumMessageDescriptors.ts
 msgid "Fluxer Labs"
-msgstr "Fluxer Labs"
+msgstr "TeamDesk Labs"
 
 #. Status shown when browser sign-in status polling gives up after repeated failures.
 #: src/features/auth/flow/auth_login_core/AuthLoginBrowserStep.tsx
 msgid "Fluxer stopped checking whether the browser approved this sign-in. It didn't lose your code."
-msgstr "Fluxer가 브라우저에서 이 로그인을 승인했는지 확인하는 작업을 중단했습니다. 코드는 그대로 유지됩니다."
+msgstr "TeamDesk가 브라우저에서 이 로그인을 승인했는지 확인하는 작업을 중단했습니다. 코드는 그대로 유지됩니다."
 
 #. Shown in the modal that applies a shared theme when the theme points at files the app will not load.
 #: src/features/theme/components/modals/ThemeAcceptModal.tsx
 msgid "Fluxer won't load {count, plural, one {# file} other {# files}} that this theme links to on other sites."
-msgstr "Fluxer는 이 테마가 다른 사이트에서 링크하는 파일 {count, plural, other {#개}}를 불러오지 않습니다."
+msgstr "TeamDesk는 이 테마가 다른 사이트에서 링크하는 파일 {count, plural, other {#개}}를 불러오지 않습니다."
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/AccessibilitySections.ts
@@ -20090,7 +20090,7 @@ msgstr "누군가 여기에 무언가를 붙여넣으라고 했다면, 이는 {p
 #. Hint in the desktop app while it waits for the browser, for people with more than one Fluxer app installed. "Signing in on another device?" is the label of the button below and must match its translation.
 #: src/features/auth/flow/auth_login_core/AuthLoginBrowserStep.tsx
 msgid "If the link opens a different Fluxer app, select \"Signing in on another device?\" and type the code in your browser instead."
-msgstr "링크가 다른 Fluxer 앱을 열면 \"다른 기기에서 로그인 중이신가요?\"를 선택하고 브라우저에 코드를 입력하세요."
+msgstr "링크가 다른 TeamDesk 앱을 열면 \"다른 기기에서 로그인 중이신가요?\"를 선택하고 브라우저에 코드를 입력하세요."
 
 #. Helper text under the Explain the problem field on the details step of the DSA report form.
 #: src/features/moderation/components/report/ReportStepDetails.tsx
@@ -20129,7 +20129,7 @@ msgstr "청구지 주소가 브라질에 있거나 브라질 헤알로 결제하
 #. Help on the setup token screen, followed by a terminal command. rexctl is a name that must not be translated.
 #: src/features/app/components/setup/SetupTokenStep.tsx
 msgid "If you installed Fluxer with rexctl, it printed the token when it finished. Run this on your server to show it again."
-msgstr "Fluxer를 rexctl로 설치했다면, 설치 완료 시 토큰이 출력되었습니다. 서버에서 다음 명령어를 실행하여 다시 표시하세요."
+msgstr "TeamDesk를 rexctl로 설치했다면, 설치 완료 시 토큰이 출력되었습니다. 서버에서 다음 명령어를 실행하여 다시 표시하세요."
 
 #. What the app shows when no symbol is set, in the setup wizard.
 #: src/features/app/components/setup/SetupBrandingAssetField.tsx
@@ -20139,7 +20139,7 @@ msgstr "비워 두면 목록에 앱 아이콘이나 로고가 표시되고, 둘 
 #. What the app shows when no wordmark is set, in the setup wizard.
 #: src/features/app/components/setup/SetupBrandingAssetField.tsx
 msgid "If you leave it empty, the product name shows as plain text, or as the Fluxer wordmark while the product name is Fluxer."
-msgstr "비워 두면 제품 이름이 일반 텍스트로 표시되며, 제품 이름이 Fluxer인 동안에는 Fluxer 워드마크가 표시됩니다."
+msgstr "비워 두면 제품 이름이 일반 텍스트로 표시되며, 제품 이름이 TeamDesk인 동안에는 TeamDesk 워드마크가 표시됩니다."
 
 #. What the app shows when no sign-in background is set, in the setup wizard.
 #: src/features/app/components/setup/SetupBrandingAssetField.tsx
@@ -20149,7 +20149,7 @@ msgstr "비워 두면 로그인 페이지에 별이 있는 어두운 배경이 �
 #. What the app shows when no logo is set, in the setup wizard.
 #: src/features/app/components/setup/SetupBrandingAssetField.tsx
 msgid "If you leave it empty, the sign-in page uses your app icon or symbol. Without those, it shows the Fluxer logo while the product name is Fluxer, and no image for any other name."
-msgstr "비워 두면 로그인 페이지에 앱 아이콘이나 심볼이 표시됩니다. 둘 다 없으면 제품 이름이 Fluxer일 때는 Fluxer 로고가 표시되고, 다른 이름일 때는 이미지가 표시되지 않습니다."
+msgstr "비워 두면 로그인 페이지에 앱 아이콘이나 심볼이 표시됩니다. 둘 다 없으면 제품 이름이 TeamDesk일 때는 TeamDesk 로고가 표시되고, 다른 이름일 때는 이미지가 표시되지 않습니다."
 
 #. What the app shows when no dark mode favicon is set, in the setup wizard.
 #: src/features/app/components/setup/SetupBrandingAssetField.tsx
@@ -20159,12 +20159,12 @@ msgstr "비워 두면 탭에 라이트 테마와 다크 테마 모두 같은 파
 #. What the app shows when no favicon is set, in the setup wizard.
 #: src/features/app/components/setup/SetupBrandingAssetField.tsx
 msgid "If you leave it empty, the tab uses your app icon, or the Fluxer icon if that is empty too."
-msgstr "비워 두면 탭에 앱 아이콘이 표시되고, 앱 아이콘도 비어 있으면 Fluxer 아이콘이 표시됩니다."
+msgstr "비워 두면 탭에 앱 아이콘이 표시되고, 앱 아이콘도 비어 있으면 TeamDesk 아이콘이 표시됩니다."
 
 #. What the app shows when no app icon is set, in the setup wizard.
 #: src/features/app/components/setup/SetupBrandingAssetField.tsx
 msgid "If you leave it empty, those places show the Fluxer icon."
-msgstr "비워 두면 해당 위치에 Fluxer 아이콘이 표시됩니다."
+msgstr "비워 두면 해당 위치에 TeamDesk 아이콘이 표시됩니다."
 
 #. Line on the network blocked screen when the network is on a list of networks the instance does not accept. The link is the support email address.
 #: src/features/auth/flow/AccountRestrictionScreen.tsx
@@ -20174,7 +20174,7 @@ msgstr "도움이 필요하면 <0>{email}</0> 주소로 이메일을 보내 주�
 #. Help on the setup token screen for someone who installed Fluxer without rexctl. FLUXER_SETUP_TOKEN and rexctl must not be translated.
 #: src/features/app/components/setup/SetupTokenStep.tsx
 msgid "If you run Fluxer without rexctl, set FLUXER_SETUP_TOKEN to a value of at least 32 characters that you choose, restart Fluxer, and enter that value here."
-msgstr "rexctl 없이 Fluxer를 실행하는 경우, 직접 선택한 32자 이상의 값으로 FLUXER_SETUP_TOKEN을 설정하고 Fluxer를 다시 시작한 다음 여기에 해당 값을 입력하세요."
+msgstr "rexctl 없이 TeamDesk를 실행하는 경우, 직접 선택한 32자 이상의 값으로 FLUXER_SETUP_TOKEN을 설정하고 TeamDesk를 다시 시작한 다음 여기에 해당 값을 입력하세요."
 
 #: src/features/user/components/modals/FluxerTagChangeModal.tsx
 msgid "If you save this username, your tag will reroll randomly when your {PREMIUM_PRODUCT_NAME} expires on <0>{premiumExpiresAtLabel}</0>, unless it renews."
@@ -20363,12 +20363,12 @@ msgstr "18+ 채널의 이미지 및 동영상이 흐림 없이 표시됩니다"
 #. Note in the sensitive content settings for people whose media in 18+ channels is blurred by default. The Fluxer app is the app for iPhone, iPad or Android.
 #: src/features/user/components/modals/tabs/privacy_safety_tab/SensitiveContentTab.tsx
 msgid "Images and videos in 18+ channels start blurred, and you can click or tap any of them to show it. To skip the blur, share the age on your Apple or Google account once in the settings of the Fluxer app for iPhone, iPad or Android. This works when that age is 18 or older."
-msgstr "18+ 채널의 이미지 및 동영상은 처음에 흐리게 표시되며, 아무 항목이나 클릭하거나 탭하면 볼 수 있습니다. 흐림 없이 보려면 iPhone, iPad 또는 Android용 Fluxer 앱 설정에서 Apple 또는 Google 계정의 나이를 한 번 공유하세요. 해당 나이가 18세 이상이면 적용됩니다."
+msgstr "18+ 채널의 이미지 및 동영상은 처음에 흐리게 표시되며, 아무 항목이나 클릭하거나 탭하면 볼 수 있습니다. 흐림 없이 보려면 iPhone, iPad 또는 Android용 TeamDesk 앱 설정에서 Apple 또는 Google 계정의 나이를 한 번 공유하세요. 해당 나이가 18세 이상이면 적용됩니다."
 
 #. Note in the sensitive content settings for people whose media in 18+ channels is blurred by default. The Fluxer app is the app for iPhone, iPad or Android.
 #: src/features/user/components/modals/tabs/privacy_safety_tab/SensitiveContentTab.tsx
 msgid "Images and videos in 18+ channels start blurred, and you can click or tap any of them to show it. To skip the blur, share the age on your Apple or Google account once in the settings of the Fluxer app for iPhone, iPad or Android. This works when that age is 18 or older. <0>Learn more</0>"
-msgstr "18+ 채널의 이미지 및 동영상은 처음에 흐리게 표시되며, 아무 항목이나 클릭하거나 탭하면 볼 수 있습니다. 흐림 없이 보려면 iPhone, iPad 또는 Android용 Fluxer 앱 설정에서 Apple 또는 Google 계정의 나이를 한 번 공유하세요. 해당 나이가 18세 이상이면 적용됩니다. <0>자세히 알아보기</0>"
+msgstr "18+ 채널의 이미지 및 동영상은 처음에 흐리게 표시되며, 아무 항목이나 클릭하거나 탭하면 볼 수 있습니다. 흐림 없이 보려면 iPhone, iPad 또는 Android용 TeamDesk 앱 설정에서 Apple 또는 Google 계정의 나이를 한 번 공유하세요. 해당 나이가 18세 이상이면 적용됩니다. <0>자세히 알아보기</0>"
 
 #: src/features/messaging/components/alerts/AttachmentPermissionDeniedModal.tsx
 msgid "Images pasted from your clipboard are sent as attachments, and you don't have permission to attach files in this channel."
@@ -22261,7 +22261,7 @@ msgstr "다른 앱에서도 눌러서 말하기와 단축키가 작동하도록 
 #. Helper text under the "Allow 18+ content on iPhone and iPad" switch. "Show" is the sensitive media option name and must match its translation.
 #: src/features/user/components/modals/tabs/privacy_safety_tab/SensitiveContentTab.tsx
 msgid "Lets you open communities and channels marked 18+ in the Fluxer app for iPhone and iPad, and choose \"Show\" for sensitive media there. You can only change this on the web or on desktop."
-msgstr "iPhone 및 iPad용 Fluxer 앱에서 18+로 표시된 커뮤니티와 채널을 열 수 있고, 민감한 미디어에 \"표시\"를 선택할 수 있습니다. 이 설정은 웹이나 데스크톱에서만 변경할 수 있습니다."
+msgstr "iPhone 및 iPad용 TeamDesk 앱에서 18+로 표시된 커뮤니티와 채널을 열 수 있고, 민감한 미디어에 \"표시\"를 선택할 수 있습니다. 이 설정은 웹이나 데스크톱에서만 변경할 수 있습니다."
 
 #: src/features/user/components/modals/tabs/account_security_tab/RecoveryKitSettings.tsx
 msgid "Lets you reset your password if you forget it."
@@ -24454,7 +24454,7 @@ msgstr "모든 기기 이동…"
 #. Button in the quick CSS editor window that moves the editor back into a panel inside the app.
 #: src/features/theme_settings/components/QuickCssWorkspace.tsx
 msgid "Move back into Fluxer"
-msgstr "Fluxer로 다시 옮기기"
+msgstr "TeamDesk로 다시 옮기기"
 
 #. Label in the keybinds tab.
 #: src/features/user/components/modals/tabs/keybinds_tab/AssignableActionOptions.ts
@@ -26920,7 +26920,7 @@ msgstr "선택한 항목만"
 #. Warning in Settings > Themes and in the modal that applies a shared theme. Trusting a site lets quick CSS and themes load images from it, and CSS can make the browser load different images depending on what the app shows.
 #: src/features/theme_settings/utils/ThemeSettingsMessageDescriptors.ts
 msgid "Only trust sites you know. A site you trust can see your IP address, when you have Fluxer open and some of what's on your screen."
-msgstr "아는 사이트만 신뢰하세요. 신뢰한 사이트는 내 IP 주소, Fluxer를 열어 둔 시간, 화면에 보이는 내용 일부를 알 수 있습니다."
+msgstr "아는 사이트만 신뢰하세요. 신뢰한 사이트는 내 IP 주소, TeamDesk를 열어 둔 시간, 화면에 보이는 내용 일부를 알 수 있습니다."
 
 #. Body of the error modal shown when a non-Visionary user tries to rejoin a gated Plutonium community.
 #: src/features/app/components/dialogs/components/plutonium/hooks/useCommunityActions.tsx
@@ -27607,7 +27607,7 @@ msgstr "Operator Pass 약관"
 #. Alternative text of the screenshot on a slide in the Operator Pass checkout dialog, read out by screen readers. The screenshot shows a short chat in the #operators channel. Operators are the people who have an Operator Pass, keep the word Operators in English. Fluxer Labs is the name of the official community, keep it unchanged. #operators is the channel's literal name, keep it unchanged. Talking means chatting with each other, never asking for or giving support. No trailing punctuation.
 #: src/features/premium/components/operator_pass/checkout/OperatorPassShowcaseSlides.ts
 msgid "Operators and the Fluxer Team talking about self-hosting in the #operators channel of Fluxer Labs"
-msgstr "Fluxer Labs의 #operators 채널에서 Operators와 Fluxer 팀이 자체 호스팅에 관해 이야기하는 모습"
+msgstr "TeamDesk Labs의 #operators 채널에서 Operators와 TeamDesk 팀이 자체 호스팅에 관해 이야기하는 모습"
 
 #. Heading of the Operators' wall section in the Operator Pass settings tab. Operators' wall is the name of a section of the homepage.
 #: src/features/premium/utils/PremiumMessageDescriptors.ts
@@ -28416,7 +28416,7 @@ msgstr "사용자는 이메일 주소로 가입합니다. 잊어버린 비밀번
 #. Description of leaving the push relay off in the setup wizard.
 #: src/features/app/components/setup/SetupPolicySteps.tsx
 msgid "People using the Fluxer mobile apps won't get notifications from your instance. You can turn this on later in the admin panel."
-msgstr "Fluxer 모바일 앱을 사용하는 사람은 이 인스턴스의 알림을 받지 못합니다. 나중에 관리자 패널에서 켤 수 있습니다."
+msgstr "TeamDesk 모바일 앱을 사용하는 사람은 이 인스턴스의 알림을 받지 못합니다. 나중에 관리자 패널에서 켤 수 있습니다."
 
 #. Description under the "Anyone in my communities" privacy setup option.
 #: src/features/user/components/modals/PrivacySetupModal.tsx
@@ -32322,7 +32322,7 @@ msgstr "로그인 시 실행"
 #. Help on the setup token screen of an instance in a container whose tool the app does not know, followed by a terminal command.
 #: src/features/app/components/setup/SetupTokenStep.tsx
 msgid "Run this in the Fluxer container to show the token."
-msgstr "토큰을 표시하려면 Fluxer 컨테이너에서 다음 명령을 실행하세요."
+msgstr "토큰을 표시하려면 TeamDesk 컨테이너에서 다음 명령을 실행하세요."
 
 #. Help on the setup token screen of an instance run with systemd, Docker or Podman, followed by a terminal command.
 #: src/features/app/components/setup/SetupTokenStep.tsx
@@ -33712,7 +33712,7 @@ msgstr "메시지, 이미지, GIF, 이모지를 보내세요"
 #. Setup wizard title for the push relay consent.
 #: src/features/app/components/setup/SetupPolicySteps.tsx
 msgid "Send notifications to the Fluxer mobile apps?"
-msgstr "Fluxer 모바일 앱으로 알림을 보낼까요?"
+msgstr "TeamDesk 모바일 앱으로 알림을 보낼까요?"
 
 #. Button that confirms offering an Operator Pass to someone. They can then accept or decline it.
 #: src/features/premium/components/operator_pass/OperatorPassPassItOnModal.tsx
@@ -34138,7 +34138,7 @@ msgstr "메시지 액션 바를 표시할 수 있는 메시지에 설정됨."
 #. Describes a CSS attribute in the "Reference" tab of the quick CSS editor.
 #: src/features/theme_settings/editor/AppSelectors.ts
 msgid "Set on messages that Fluxer sends, such as when someone joins."
-msgstr "누군가가 참여할 때 등 Fluxer가 보내는 메시지에 설정됨."
+msgstr "누군가가 참여할 때 등 TeamDesk가 보내는 메시지에 설정됨."
 
 #. Describes a CSS attribute in the "Reference" tab of the quick CSS editor.
 #: src/features/theme_settings/editor/AppSelectors.ts
@@ -35117,7 +35117,7 @@ msgstr "시스템 트레이 아이콘 표시"
 #. Settings search entry description. One-line summary of what the setting controls. Fluxer Sans is a font name and must not be translated.
 #: src/features/user/components/settings_utils/search_index/AdvancedSettingsIndex.ts
 msgid "Show text in Fluxer Sans, the previous default font, instead of the Windows system font"
-msgstr "Windows 시스템 글꼴 대신 이전 기본 글꼴인 Fluxer Sans로 텍스트 표시"
+msgstr "Windows 시스템 글꼴 대신 이전 기본 글꼴인 TeamDesk Sans로 텍스트 표시"
 
 #. Desktop setting description under the colored tray icon toggle on Windows and Linux.
 #: src/features/user/components/modals/tabs/DesktopSettingsTab.tsx
@@ -37341,7 +37341,7 @@ msgstr "계정 전환"
 #. Nagbar button that opens the setting for switching the app font back to Fluxer Sans. Fluxer Sans is a font name and must not be translated.
 #: src/features/app/components/layout/app_layout/nagbars/WindowsFontNagbar.tsx
 msgid "Switch back to Fluxer Sans"
-msgstr "Fluxer Sans로 돌아가기"
+msgstr "TeamDesk Sans로 돌아가기"
 
 #. Keyboard shortcut action label shown in the shortcuts list and keybind editor. Keep short, sentence case.
 #: src/features/input/state/input_keybind/shared.ts
@@ -37918,7 +37918,7 @@ msgstr "투명도가 활성화되면 ClearType 대신 회색조 안티앨리어�
 #. Nagbar message shown once to existing Windows users after the default app font changed to the Windows system font. Fluxer Sans is a font name and must not be translated.
 #: src/features/app/components/layout/app_layout/nagbars/WindowsFontNagbar.tsx
 msgid "Text on Windows now uses the system font. You can switch back to Fluxer Sans in settings."
-msgstr "이제 Windows의 텍스트가 시스템 글꼴을 사용합니다. 설정에서 Fluxer Sans로 다시 전환할 수 있습니다."
+msgstr "이제 Windows의 텍스트가 시스템 글꼴을 사용합니다. 설정에서 TeamDesk Sans로 다시 전환할 수 있습니다."
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/SharedDescriptors.ts
@@ -38130,7 +38130,7 @@ msgstr "앱이 비정상적으로 종료되었습니다. 이 문제를 해결할
 #. Text under the heading The Operator badge on a slide in the Operator Pass checkout dialog. The quoted example is the text on the badge, translate it the way the app shows it in your language. Operator badge is a name, keep Operator in English. Never add a word that says how long the badge lasts.
 #: src/features/premium/components/operator_pass/checkout/OperatorPassShowcaseSlides.ts
 msgid "The badge on your Fluxer profile shows when you got your pass, like \"Operator Pass since November 2026\". You can hide it, or just its date, in your settings at any time."
-msgstr "Fluxer 프로필의 배지에는 패스를 받은 시기가 \"2026년 11월부터 Operator Pass\"처럼 표시됩니다. 설정에서 언제든지 배지 전체 또는 날짜만 숨길 수 있습니다."
+msgstr "TeamDesk 프로필의 배지에는 패스를 받은 시기가 \"2026년 11월부터 Operator Pass\"처럼 표시됩니다. 설정에서 언제든지 배지 전체 또는 날짜만 숨길 수 있습니다."
 
 #. Activity log detail line under a lifted ban, for a temporary ban that had already ended on its own before it was lifted. A ban is the community ban, not the feature that blocks a user. {date} is when the ban ended, shown as a formatted date and time.
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogMemberMessages.ts
@@ -38210,12 +38210,12 @@ msgstr "업로드하려는 파일이 최대 크기 {maxSizeFormatted}을(를) �
 #. Helper text under "Images and videos in 18+ channels show without the blur" in the sensitive content settings.
 #: src/features/user/components/modals/tabs/privacy_safety_tab/AgeRangeSection.tsx
 msgid "The Fluxer app sent us the age on your Apple or Google account, and it says you're an adult, so you don't have to click each image or video to show it. This doesn't change your date of birth."
-msgstr "Fluxer 앱에서 Apple 또는 Google 계정에 등록된 연령을 전송했으며, 해당 연령에 따르면 회원님은 성인이므로 이미지나 동영상을 하나하나 클릭하지 않아도 볼 수 있습니다. 생년월일은 바뀌지 않습니다."
+msgstr "TeamDesk 앱에서 Apple 또는 Google 계정에 등록된 연령을 전송했으며, 해당 연령에 따르면 회원님은 성인이므로 이미지나 동영상을 하나하나 클릭하지 않아도 볼 수 있습니다. 생년월일은 바뀌지 않습니다."
 
 #. Setup wizard body explaining the push relay.
 #: src/features/app/components/setup/SetupPolicySteps.tsx
 msgid "The Fluxer apps for iOS and Android get notifications through a push relay that Fluxer runs, which passes them to Apple and Google. To use it, you accept the push relay privacy notice."
-msgstr "iOS 및 Android용 Fluxer 앱은 Fluxer가 운영하는 푸시 릴레이를 통해 알림을 받으며, 릴레이가 이를 Apple과 Google에 전달합니다. 사용하려면 푸시 릴레이 개인정보 고지에 동의해야 합니다."
+msgstr "iOS 및 Android용 TeamDesk 앱은 TeamDesk가 운영하는 푸시 릴레이를 통해 알림을 받으며, 릴레이가 이를 Apple과 Google에 전달합니다. 사용하려면 푸시 릴레이 개인정보 고지에 동의해야 합니다."
 
 #: src/features/channel/components/modals/UnaddableRecipientsConfirmModal.tsx
 msgid "The following people can't be added to this group DM:"
@@ -38298,7 +38298,7 @@ msgstr "커뮤니티 멤버 대부분이 사용하는 언어입니다. 둘러보
 #. Where the logo branding image appears and the recommended format, in the setup wizard. size is a file size such as 10 MB.
 #: src/features/app/components/setup/SetupBrandingAssetField.tsx
 msgid "The large image next to the sign-in form, which is always dark. On a phone it only shows next to the name, when there is no wordmark and the product name is not Fluxer. Use a square or wide PNG or SVG in light colors with a transparent background, at least 256 pixels tall and up to {size}."
-msgstr "항상 어두운 로그인 양식 옆에 표시되는 큰 이미지입니다. 휴대폰에서는 워드마크가 없고 제품 이름이 Fluxer가 아닐 때만 이름 옆에 표시됩니다. 배경이 투명하고 밝은 색상으로 된 정사각형 또는 가로로 긴 PNG 또는 SVG를 사용하세요. 높이는 256픽셀 이상, 크기는 최대 {size}까지 가능합니다."
+msgstr "항상 어두운 로그인 양식 옆에 표시되는 큰 이미지입니다. 휴대폰에서는 워드마크가 없고 제품 이름이 TeamDesk가 아닐 때만 이름 옆에 표시됩니다. 배경이 투명하고 밝은 색상으로 된 정사각형 또는 가로로 긴 PNG 또는 SVG를 사용하세요. 높이는 256픽셀 이상, 크기는 최대 {size}까지 가능합니다."
 
 #. Error modal body shown when revoking an invite fails; warns the user that the link may still be live.
 #. Error modal body shown when revoking an invite fails; warns the user that the link may still be live.
@@ -38442,7 +38442,7 @@ msgstr "화면 공유 소스가 더 이상 비디오를 보내지 않아 화면 
 #. Sentences after the privacy sentence in the Operator Pass checkout dialog that name the company selling the pass and how to reach it. Fluxer Platform AB is the company name and 559537-3993 its Swedish registration number, keep both as is. Haninge is the Swedish municipality where the company has its registered seat and stays as is. Translate registered seat with the legal term your language uses for the registered seat of a company. The address, phone number and email address are filled in and stay as is. Use the same word for seller as on a receipt.
 #: src/features/app/components/dialogs/components/PurchaseDisclaimer.tsx
 msgid "The seller is Fluxer Platform AB (reg. no. 559537-3993), a Swedish company with its registered seat in Haninge. Write to us at {OPERATOR_PASS_SELLER_ADDRESS}, call {OPERATOR_PASS_SELLER_PHONE} or email {SUPPORT_EMAIL}."
-msgstr "판매자는 본점 소재지가 Haninge인 스웨덴 회사 Fluxer Platform AB(등록번호 559537-3993)입니다. 문의는 우편({OPERATOR_PASS_SELLER_ADDRESS}), 전화({OPERATOR_PASS_SELLER_PHONE}) 또는 이메일({SUPPORT_EMAIL})로 해 주세요."
+msgstr "판매자는 본점 소재지가 Haninge인 스웨덴 회사 TeamDesk Platform AB(등록번호 559537-3993)입니다. 문의는 우편({OPERATOR_PASS_SELLER_ADDRESS}), 전화({OPERATOR_PASS_SELLER_PHONE}) 또는 이메일({SUPPORT_EMAIL})로 해 주세요."
 
 #. Setup wizard body explaining what the setup token is for.
 #: src/features/app/components/setup/SetupTokenStep.tsx
@@ -38457,7 +38457,7 @@ msgstr "컴퓨터 브라우저에서 보이는 로그인 페이지입니다. 데
 #. Caption under the phone preview in the setup wizard branding step.
 #: src/features/app/components/setup/SetupBrandingPreview.tsx
 msgid "The sign-in page on a phone, in a mobile browser or the Fluxer mobile app."
-msgstr "휴대폰의 모바일 브라우저 또는 Fluxer 모바일 앱에서 보이는 로그인 페이지입니다."
+msgstr "휴대폰의 모바일 브라우저 또는 TeamDesk 모바일 앱에서 보이는 로그인 페이지입니다."
 
 #. Error shown in the desktop app when a browser sign-in request expires before it is approved in the browser.
 #: src/features/auth/flow/browser_handoff/BrowserHandoffDescriptors.ts
@@ -38752,7 +38752,7 @@ msgstr "웹훅을 불러오는 중 오류가 발생했습니다. 다시 시도�
 #. Shown above the list of CSS attributes in the "Reference" tab of the quick CSS editor.
 #: src/features/theme_settings/components/QuickCssReference.tsx
 msgid "These attributes don't change between Fluxer updates."
-msgstr "이 속성은 Fluxer를 업데이트해도 바뀌지 않습니다."
+msgstr "이 속성은 TeamDesk를 업데이트해도 바뀌지 않습니다."
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/MyProfileIndex.ts
@@ -38793,7 +38793,7 @@ msgstr "타사"
 #. Error in the import-template form when the desktop app loaded the template from the third-party platform named by {theOtherPlatform} but its contents were not in the expected shape.
 #: src/features/guild/components/modals/add_guild_modal/shared.ts
 msgid "This {theOtherPlatform} template couldn't be read. It may use a format Fluxer doesn't support yet."
-msgstr "이 {theOtherPlatform} 템플릿을 읽을 수 없습니다. Fluxer에서 아직 지원하지 않는 형식일 수 있습니다."
+msgstr "이 {theOtherPlatform} 템플릿을 읽을 수 없습니다. TeamDesk에서 아직 지원하지 않는 형식일 수 있습니다."
 
 #. Section title in Settings > Themes on the desktop app, for choosing whether the current account uses the theme shared by every account.
 #: src/features/user/components/settings_utils/section_registry/ThemesSections.ts
@@ -38893,7 +38893,7 @@ msgstr "이 브라우저에서는 애니메이션 {avifFormatLabel} 파일을 �
 #. Notice shown when the browser refuses to store app data and the app keeps it in memory for this tab.
 #: src/features/platform/hooks/useAppStorageDegradedNotice.ts
 msgid "This browser can't save Fluxer's data. You'll need to sign in again after you close it."
-msgstr "이 브라우저에서는 Fluxer 데이터를 저장할 수 없습니다. 브라우저를 닫은 후에는 다시 로그인해야 합니다."
+msgstr "이 브라우저에서는 TeamDesk 데이터를 저장할 수 없습니다. 브라우저를 닫은 후에는 다시 로그인해야 합니다."
 
 #. Console warning line explaining that the browser console is meant for developers.
 #: src/features/devtools/utils/SelfXssNotice.ts
@@ -39031,7 +39031,7 @@ msgstr "이 채널은 커뮤니티와 같이 18+가 돼요. 채널 설정에서 
 #. Problem shown in the quick CSS editor on a generated class name. [data-flx] is CSS code and stays in English.
 #: src/features/theme_settings/editor/CssLint.ts
 msgid "This class name changes with every Fluxer update. Use a [data-flx] selector."
-msgstr "이 클래스 이름은 Fluxer 업데이트마다 바뀝니다. [data-flx] 셀렉터를 사용하세요."
+msgstr "이 클래스 이름은 TeamDesk 업데이트마다 바뀝니다. [data-flx] 셀렉터를 사용하세요."
 
 #. Developer tools debug menu label. Internal-only surface for developers; translators may keep this terse.
 #: src/features/channel/components/channel_header_components/developer_tools/ToolsMenu.tsx
@@ -39405,7 +39405,7 @@ msgstr "이 인스턴스에서는 SSO 로그인을 사용해야 합니다."
 #. Setup wizard explanation of why the sign-in method is fixed: the instance is older than username sign-in.
 #: src/features/app/components/setup/SetupWizardSteps.tsx
 msgid "This instance was upgraded from a version of Fluxer that used email sign-in, so it stays on email."
-msgstr "이 인스턴스는 이메일 로그인을 사용하던 Fluxer 버전에서 업그레이드되어 이메일 방식을 유지합니다."
+msgstr "이 인스턴스는 이메일 로그인을 사용하던 TeamDesk 버전에서 업그레이드되어 이메일 방식을 유지합니다."
 
 #. Helper text shown on an invite embed while streaming privacy is active.
 #: src/features/channel/components/InviteEmbed.tsx
@@ -39791,7 +39791,7 @@ msgstr "이 비밀번호 재설정 링크는 만료되었습니다. 링크는 1�
 #. Body of the first setup wizard screen. An instance is one installation of Fluxer run by the person reading this.
 #: src/features/app/components/setup/SetupWizardSteps.tsx
 msgid "This sets up your instance, the copy of Fluxer you installed, and creates your account on it. It takes about five minutes. You can change most choices later in the admin panel, and a screen tells you when you can't."
-msgstr "설치한 Fluxer 사본인 인스턴스를 설정하고 그 안에 내 계정을 만듭니다. 5분 정도 걸립니다. 대부분의 선택은 나중에 관리자 패널에서 바꿀 수 있으며, 바꿀 수 없는 항목은 화면에서 알려 드립니다."
+msgstr "설치한 TeamDesk 사본인 인스턴스를 설정하고 그 안에 내 계정을 만듭니다. 5분 정도 걸립니다. 대부분의 선택은 나중에 관리자 패널에서 바꿀 수 있으며, 바꿀 수 없는 항목은 화면에서 알려 드립니다."
 
 #. Label in the accessibility tab. Preserve {linkPreviewExampleUrl}; it is inserted by code.
 #: src/features/user/components/modals/tabs/AccessibilityTab.tsx
@@ -42583,7 +42583,7 @@ msgstr "필터를 사용하거나 키워드를 입력하여 메시지를 찾아�
 #. Toggle label and settings search entry for showing app text in the Fluxer Sans font instead of the Windows system font. Fluxer Sans is a font name and must not be translated.
 #: src/features/user/components/settings_utils/section_registry/SharedDescriptors.ts
 msgid "Use Fluxer Sans on Windows"
-msgstr "Windows에서 Fluxer Sans 사용"
+msgstr "Windows에서 TeamDesk Sans 사용"
 
 #. Short label in the banner uploader. Keep it concise. Keep the tone plain and specific.
 #: src/features/user/utils/UserMessageDescriptors.ts
@@ -42654,7 +42654,7 @@ msgstr "이 계정에 데스크톱 앱 테마 사용"
 #. Accessible label for the official Fluxer instance option.
 #: src/features/auth/flow/instance_selector/InstancePickerRows.tsx
 msgid "Use the official Fluxer instance"
-msgstr "공식 Fluxer 인스턴스 사용"
+msgstr "공식 TeamDesk 인스턴스 사용"
 
 #. Settings search entry description. One-line summary of what the settings search entry controls.
 #: src/features/user/components/settings_utils/search_index/DesktopSettingsIndex.ts
@@ -43953,12 +43953,12 @@ msgstr "Wayland에서는 xdg-desktop-portal이 선택기를 제어하기 때문�
 #. Hint under the checkbox "Welcome me in #operators" in the dialog where a Visionary turns on the Operator Pass that comes with Visionary. Turn on your pass means the button in that dialog that switches the pass on, nothing is bought. Fluxer Labs is the name of a community on Fluxer, keep it as is. #operators is a channel there, keep it as is. Left or were removed from Fluxer Labs before means the person left the Fluxer Labs community, or was removed from it, at any time in the past.
 #: src/features/premium/components/operator_pass/OperatorPassLabsGreetingField.tsx
 msgid "We add you to Fluxer Labs when you turn on your pass, unless you left or were removed from Fluxer Labs before. With this on, we welcome you by name in #operators soon after."
-msgstr "패스를 켜면 Fluxer Labs에 추가됩니다. 단, 이전에 Fluxer Labs에서 나갔거나 내보내진 적이 있다면 추가되지 않습니다. 이 옵션을 켜 두면 곧이어 #operators에서 회원님의 이름을 불러 환영합니다."
+msgstr "패스를 켜면 TeamDesk Labs에 추가됩니다. 단, 이전에 TeamDesk Labs에서 나갔거나 내보내진 적이 있다면 추가되지 않습니다. 이 옵션을 켜 두면 곧이어 #operators에서 회원님의 이름을 불러 환영합니다."
 
 #. Hint under the checkbox or switch "Welcome me in #operators". Fluxer Labs is the name of a community on Fluxer, keep it as is. #operators is a channel there, keep it as is. Left or were removed from Fluxer Labs before means the person left the Fluxer Labs community, or was removed from it, at any time in the past.
 #: src/features/premium/components/operator_pass/OperatorPassLabsGreetingField.tsx
 msgid "We add you to Fluxer Labs when your pass is delivered, unless you left or were removed from Fluxer Labs before. With this on, we welcome you by name in #operators soon after."
-msgstr "패스가 전달되면 Fluxer Labs에 추가됩니다. 단, 이전에 Fluxer Labs에서 나갔거나 내보내진 적이 있다면 추가되지 않습니다. 이 옵션을 켜 두면 곧이어 #operators에서 회원님의 이름을 불러 환영합니다."
+msgstr "패스가 전달되면 TeamDesk Labs에 추가됩니다. 단, 이전에 TeamDesk Labs에서 나갔거나 내보내진 적이 있다면 추가되지 않습니다. 이 옵션을 켜 두면 곧이어 #operators에서 회원님의 이름을 불러 환영합니다."
 
 #. Error under the certificate name fields when the server turned a name down, for example because it looks like it comes from Fluxer or another brand, or because it has characters such as emoji that the certificate cannot print. Never say which rule matched.
 #: src/features/premium/components/operator_pass/OperatorPassCertificateNamesField.tsx
@@ -44077,7 +44077,7 @@ msgstr "테마를 저장하지 못했습니다."
 #. Body of the dialog shown before removing the age that the Fluxer app for iPhone, iPad or Android sent from the Apple or Google account. App Attest is an Apple product name and stays in English.
 #: src/features/user/components/modals/tabs/privacy_safety_tab/AgeRangeSection.tsx
 msgid "We delete what your Apple or Google account shared, the time we got it and the App Attest keys for your Apple devices. Images and videos in 18+ channels may start blurred again, and you can still click one to show it. The Fluxer app may send the age again later if your Apple or Google account still shares it with Fluxer."
-msgstr "Apple 또는 Google 계정이 공유한 정보, 이를 받은 시간, Apple 기기의 App Attest 키를 삭제합니다. 18+ 채널의 이미지 및 동영상이 다시 처음에 흐리게 표시될 수 있으며, 이 경우에도 클릭하면 볼 수 있습니다. Apple 또는 Google 계정이 계속 Fluxer와 연령을 공유하면 Fluxer 앱이 나중에 다시 연령을 전송할 수 있습니다."
+msgstr "Apple 또는 Google 계정이 공유한 정보, 이를 받은 시간, Apple 기기의 App Attest 키를 삭제합니다. 18+ 채널의 이미지 및 동영상이 다시 처음에 흐리게 표시될 수 있으며, 이 경우에도 클릭하면 볼 수 있습니다. Apple 또는 Google 계정이 계속 TeamDesk와 연령을 공유하면 TeamDesk 앱이 나중에 다시 연령을 전송할 수 있습니다."
 
 #. Modal body for existing-subscription block. Directs the user to the billing portal and addresses the just-paid race case. Keep plain and reassuring.
 #: src/features/app/components/dialogs/components/plutonium/hooks/useCheckoutActions.tsx
@@ -44756,7 +44756,7 @@ msgstr "사유"
 #. Link at the end of the Plutonium page section about the company. Opens a help article on the website.
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
 msgid "Why Fluxer has Plutonium"
-msgstr "Fluxer에 Plutonium이 있는 이유"
+msgstr "TeamDesk에 Plutonium이 있는 이유"
 
 #. Link after the date of birth text that opens the help article about why the app asks for a date of birth.
 #: src/features/auth/components/date_of_birth/DateOfBirthGate.tsx
@@ -45244,7 +45244,7 @@ msgstr "패스는 친구에게만 넘겨줄 수 있습니다. 먼저 이 사람�
 #. Error when you try to pass an Operator Pass on to someone you are not friends with.
 #: src/features/premium/components/operator_pass/OperatorPassPassItOnModal.tsx
 msgid "You can only pass this on to one of your friends on Fluxer."
-msgstr "Fluxer 친구에게만 전달할 수 있습니다."
+msgstr "TeamDesk 친구에게만 전달할 수 있습니다."
 
 #. Footnote on the Plutonium page about custom username tags. Keep Mina#4821 and mina#4821 unchanged.
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
