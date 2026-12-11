@@ -123,3 +123,44 @@ html[data-td-palette] [data-td-own] [data-flx^='channel.user-message.message-tex
 html[data-td-palette] [data-td-own] [data-flx^='channel.user-message.message-text'] :not(a):not(code) {
 	color: #fff;
 }
+
+/* ---------- 3. Chat list ---------- */
+html[data-td-palette] [data-flx^='channel.direct-message.dm-list-item.dm-item'][data-flx*='navigate-to'] {
+	border-radius: 12px;
+	margin: 1px 8px;
+	min-height: 58px;
+	padding-left: 8px;
+	padding-right: 8px;
+}
+/* the selected chat is filled with the accent, like Telegram */
+html[data-td-palette] [data-flx^='channel.direct-message.dm-list-item.dm-item'][data-flx*='navigate-to'][class*='dmItemSelected'] {
+	background: var(--td-accent) !important;
+}
+html[data-td-palette] [class*='dmItemSelected'] [data-flx^='channel.direct-message.dm-list-item'] {
+	color: #fff !important;
+}
+html[data-td-palette] [data-flx^='channel.direct-message.dm-list-item.dm-item-avatar-wrapper'] {
+	zoom: 1.25;
+}
+html[data-td-palette] [data-flx^='channel.direct-message.dm-list-item.dm-item-name'] {
+	font-size: 15px;
+	font-weight: 600;
+}
+
+/* ---------- 4. Composer and day dividers ---------- */
+html[data-td-palette] [data-flx^='channel.lexical-channel-textarea-content.render-section'] {
+	border-radius: 16px;
+}
+html[data-td-palette] [data-flx='channel.channel-message-stream.render-channel-stream.divider'] [data-flx^='channel.divider.line'] {
+	visibility: hidden;
+}
+html[data-td-palette] [data-flx='channel.channel-message-stream.render-channel-stream.divider'] [data-flx='channel.divider.text'] {
+	background: var(--td-p3);
+	color: var(--td-tx2);
+	border-radius: 999px;
+	padding: 3px 12px;
+	font-weight: 600;
+	font-size: 12.5px;
+	text-transform: none;
+	letter-spacing: 0;
+}
