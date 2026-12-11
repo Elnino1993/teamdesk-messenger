@@ -4,6 +4,7 @@ import {
 	type MessageBehaviorOverrides,
 	Message as MessageComponent,
 } from '@app/features/channel/components/ChannelMessage';
+import Authentication from '@app/features/auth/state/Authentication';
 import {UnreadDividerSlot} from '@app/features/channel/components/UnreadDividerSlot';
 import type {Channel} from '@app/features/channel/models/Channel';
 import type {Message} from '@app/features/messaging/models/MessagingMessage';
@@ -154,7 +155,13 @@ const MessageGroupBase: React.FC<MessageGroupProps> = observer((props) => {
 		],
 	);
 	return (
-		<div data-jump-sequence-id={jumpTicket} data-group-id={groupId} data-flx="channel.message-group.group">
+		<div
+			data-jump-sequence-id={jumpTicket}
+			data-group-id={groupId}
+			// TeamDesk: own messages render as right-aligned bubbles
+			data-td-own={messages[0]?.author.id != null && messages[0]?.author.id === Authentication.currentUserId ? 'true' : undefined}
+			data-flx="channel.message-group.group"
+		>
 			{renderedMessages}
 		</div>
 	);

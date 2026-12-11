@@ -11,5 +11,10 @@ import '@app/app/globals.css';
 import '@app/features/theme/styles/generated/color-system.css';
 import '@app/features/theme/styles/generated/message-layout.css';
 import '@app/features/theme/styles/preflight.css';
+import '@app/features/teamdesk/teamdesk.css';
+import {applyStoredPalette} from '@app/features/teamdesk/TeamDeskPalette';
+
+// TeamDesk: colour scheme before the first paint
+applyStoredPalette();
 
 void import(/* webpackMode: "eager" */ '@app/indexMain');

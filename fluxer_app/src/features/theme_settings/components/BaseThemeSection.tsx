@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import {SettingsSection} from '@app/features/app/components/dialogs/shared/SettingsSection';
+import {TeamDeskPaletteSection} from '@app/features/teamdesk/TeamDeskPaletteSection';
 import * as ThemeProfileCommands from '@app/features/theme/commands/ThemeProfileCommands';
 import AccountTheme from '@app/features/theme/state/AccountTheme';
 import ThemeEditTarget from '@app/features/theme/state/ThemeEditTarget';
@@ -51,6 +52,7 @@ export const BaseThemeSection: React.FC = observer(() => {
 				onChange={handleThemeChange}
 				data-flx="theme-settings.base-theme-section.theme-selector.theme-change"
 			/>
+			<TeamDeskPaletteSection />
 			{target === 'account' ? (
 				<Switch
 					label={i18n._(SYNC_THEME_ACROSS_DEVICES_DESCRIPTOR)}

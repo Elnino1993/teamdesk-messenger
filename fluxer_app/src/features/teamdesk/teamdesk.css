@@ -1,0 +1,125 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/*
+ * TeamDesk look for the Fluxer web app.
+ * 1. Five colour schemes, chosen in Settings > Themes (html[data-td-palette]).
+ * 2. Messages as bubbles: own messages right in the accent colour (group has data-td-own).
+ * Selectors use data-flx hooks, which stay stable across Fluxer's hashed class names.
+ */
+
+/* ---------- 1. Colour schemes ---------- */
+html[data-td-palette][data-td-palette='midnight'] {
+	--td-bg: #0b0c10; --td-p1: #111217; --td-p2: #16171d; --td-p3: #1c1e25; --td-p4: #22252e;
+	--td-tx: #eceef3; --td-tx2: #a6abb8; --td-tx3: #737988;
+	--td-accent: #2547f4; --td-accent-2: #1d3bd6; --td-accent-soft: #a8b9ff;
+}
+html[data-td-palette][data-td-palette='royal'] {
+	--td-bg: #0a1a44; --td-p1: #0d2052; --td-p2: #11285f; --td-p3: #14296a; --td-p4: #183275;
+	--td-tx: #eef2ff; --td-tx2: #b4c2ef; --td-tx3: #8193cc;
+	--td-accent: #3d6bff; --td-accent-2: #2d57e8; --td-accent-soft: #c1d0ff;
+}
+html[data-td-palette][data-td-palette='ink'] {
+	--td-bg: #0e1621; --td-p1: #111c29; --td-p2: #152230; --td-p3: #17222f; --td-p4: #1e2c3b;
+	--td-tx: #e9eef5; --td-tx2: #a3b2c4; --td-tx3: #71829a;
+	--td-accent: #1d4ed8; --td-accent-2: #1e40af; --td-accent-soft: #9cb8ff;
+}
+html[data-td-palette][data-td-palette='warm'] {
+	--td-bg: #141210; --td-p1: #1a1815; --td-p2: #1f1c19; --td-p3: #25221e; --td-p4: #2c2824;
+	--td-tx: #f1ede6; --td-tx2: #b3aca1; --td-tx3: #80796f;
+	--td-accent: #2c5cff; --td-accent-2: #1f48e0; --td-accent-soft: #a9bcff;
+}
+html[data-td-palette][data-td-palette='light'] {
+	--td-bg: #f3f5fa; --td-p1: #ffffff; --td-p2: #f7f8fc; --td-p3: #eef1f7; --td-p4: #ffffff;
+	--td-tx: #0e1530; --td-tx2: #4a5677; --td-tx3: #6b7796;
+	--td-accent: #1d4ed8; --td-accent-2: #1e40af; --td-accent-soft: #1d4ed8;
+}
+
+/* Map the scheme onto Fluxer's variables. Dark schemes only apply over the dark base theme,
+   the light scheme only over the light one, so a mismatched base never gets unreadable text. */
+html.theme-dark[data-td-palette]:not([data-td-palette='light']),
+html.theme-light[data-td-palette='light'] {
+	--background-primary: var(--td-bg);
+	--background-secondary: var(--td-p1);
+	--background-secondary-lighter: var(--td-p1);
+	--background-secondary-alt: var(--td-p2);
+	--background-tertiary: var(--td-p2);
+	--background-textarea: var(--td-p3);
+	--background-channel-header: var(--td-p1);
+	--background-header-primary: var(--td-p3);
+	--background-header-primary-hover: var(--td-p4);
+	--background-header-secondary: var(--td-p3);
+	--form-surface-background: var(--td-p3);
+	--text-primary: var(--td-tx);
+	--text-secondary: var(--td-tx);
+	--text-primary-muted: var(--td-tx2);
+	--brand-primary: var(--td-accent);
+	--brand-secondary: var(--td-accent-2);
+	--accent-primary: var(--td-accent);
+	--button-primary-fill: var(--td-accent);
+	--button-primary-active-fill: var(--td-accent-2);
+	--text-link: var(--td-accent-soft);
+	--markup-jump-link-text: var(--td-accent-soft);
+	--markup-interactive-hover-text: var(--td-accent-soft);
+	--markup-mention-border: color-mix(in srgb, var(--td-accent) 40%, transparent);
+	--markup-everyone-border: color-mix(in srgb, var(--td-accent) 40%, transparent);
+	--border-color-focus: color-mix(in srgb, var(--td-accent) 60%, transparent);
+	--td-bubble-in: var(--td-p4);
+	--td-bubble-out: var(--td-accent);
+}
+html.theme-dark[data-td-palette]:not([data-td-palette='light']) {
+	--border-color: rgb(255 255 255 / 0.08);
+	--border-color-hover: rgb(255 255 255 / 0.14);
+	--background-modifier-hover: rgb(255 255 255 / 0.04);
+	--background-modifier-selected: rgb(255 255 255 / 0.08);
+	--surface-interactive-hover-bg: rgb(255 255 255 / 0.04);
+	--surface-interactive-selected-bg: color-mix(in srgb, var(--td-accent) 22%, transparent);
+	--surface-interactive-selected-color: #fff;
+}
+html.theme-light[data-td-palette='light'] {
+	--border-color: rgb(15 31 74 / 0.1);
+	--border-color-hover: rgb(15 31 74 / 0.18);
+	--surface-interactive-selected-bg: color-mix(in srgb, var(--td-accent) 12%, transparent);
+	--surface-interactive-selected-color: var(--td-tx);
+}
+
+/* ---------- 2. Messages as bubbles ---------- */
+html[data-td-palette] [data-flx^='channel.user-message.message-content'] {
+	width: fit-content;
+	max-width: min(70%, 680px);
+	background: var(--td-bubble-in);
+	border-radius: 16px;
+	padding: 6px 12px 7px;
+}
+html.theme-light[data-td-palette='light'] [data-flx^='channel.user-message.message-content'] {
+	box-shadow: 0 1px 2px rgb(15 31 74 / 0.08);
+}
+/* own messages: right side, accent colour, no repeated avatar or name */
+html[data-td-palette] [data-td-own] [data-flx='channel.message.article.alt-click'] {
+	grid-template-columns: 16px 0 0 1fr;
+}
+html[data-td-palette] [data-td-own] [data-flx='channel.message-avatar.avatar'],
+html[data-td-palette] [data-td-own] [data-flx^='channel.user-message.message-author-row'] {
+	display: none;
+}
+html[data-td-palette] [data-td-own] [data-flx^='channel.user-message.message-content'] {
+	margin-left: auto;
+	background: var(--td-bubble-out);
+	--text-primary: #fff;
+	--text-secondary: #fff;
+	--text-link: #dbe5ff;
+	color: #fff;
+}
+html[data-td-palette] [data-td-own] [data-flx^='channel.user-message.message-author-info'] {
+	display: none;
+}
+/* attachments, embeds and reactions of own messages follow the bubble to the right */
+html[data-td-palette] [data-td-own] [data-flx^='channel.user-message.container'] {
+	justify-self: end;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+}
+/* message text in own bubbles is always white, whatever colour the base theme gives it */
+html[data-td-palette] [data-td-own] [data-flx^='channel.user-message.message-text'],
+html[data-td-palette] [data-td-own] [data-flx^='channel.user-message.message-text'] :not(a):not(code) {
+	color: #fff;
+}
