@@ -193,6 +193,9 @@ function resolveGuildListScrollerNode(scroller: ScrollerHandle | null): HTMLElem
 	return scroller.getViewportElement();
 }
 
+// TeamDesk: no community discovery and no desktop download in this messenger
+const teamDeskHidesSidebarButton = (): boolean => true;
+
 type GuildNavigationRow =
 	| (NavigationRow & {readonly kind: 'fluxer'})
 	| (NavigationRow & {readonly kind: 'favorites'})
@@ -339,7 +342,7 @@ function createGuildNavigationRows({
 		}
 	}
 	// TeamDesk: team messenger, no public community discovery
-	if (false && visibility.discoveryVisible) {
+	if (!teamDeskHidesSidebarButton() && visibility.discoveryVisible) {
 		rows.push({
 			kind: 'discovery',
 			key: 'discovery',
@@ -356,7 +359,7 @@ function createGuildNavigationRows({
 		});
 	}
 	// TeamDesk: no own desktop client yet, so the download row is off
-	if (false && visibility.downloadVisible) {
+	if (!teamDeskHidesSidebarButton() && visibility.downloadVisible) {
 		rows.push({
 			kind: 'download',
 			key: 'download',
