@@ -1,0 +1,24 @@
+.list { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+.chip {
+	display: flex; align-items: center; gap: 10px; min-width: 0; max-width: 460px;
+	padding: 7px 10px; border-radius: 10px; text-decoration: none; color: inherit;
+	background: rgb(0 0 0 / 0.22); font-size: 13.5px;
+	transition: background-color 0.15s ease-out;
+}
+.chip:hover { background: rgb(0 0 0 / 0.32); text-decoration: none; }
+:global(html.theme-light) .chip { background: rgb(15 31 74 / 0.06); }
+:global(html.theme-light) .chip:hover { background: rgb(15 31 74 / 0.1); }
+.key { font-family: var(--font-mono, ui-monospace, monospace); font-size: 12px; opacity: 0.85; flex: none; }
+.title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.status {
+	flex: none; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+	background: rgb(128 128 128 / 0.2);
+}
+.status[data-status='IN_PROGRESS'] { background: rgb(74 107 255 / 0.22); color: #a8b9ff; }
+.status[data-status='REVIEW'], .status[data-status='QA'] { background: rgb(245 194 107 / 0.18); color: #f5c26b; }
+.status[data-status='DONE'] { background: rgb(63 191 127 / 0.18); color: #6fd6a3; }
+.status[data-status='BLOCKED'] { background: rgb(229 72 77 / 0.2); color: #ff8a8e; }
+:global(html.theme-light) .status[data-status='IN_PROGRESS'] { color: #1d4ed8; }
+:global(html.theme-light) .status[data-status='REVIEW'], :global(html.theme-light) .status[data-status='QA'] { color: #8a5a00; }
+:global(html.theme-light) .status[data-status='DONE'] { color: #1f7a4a; }
+:global(html.theme-light) .status[data-status='BLOCKED'] { color: #b42318; }

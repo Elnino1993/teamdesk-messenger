@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import {TeamDeskPinnedBar} from '@app/features/teamdesk/TeamDeskPinnedBar';
 import {
 	AccountGateBarrier,
 	AccountLimitedBarrier,
@@ -770,15 +771,18 @@ export const GuildChannelView = observer(({channelId, guildId}: GuildChannelView
 	const scaffold = (
 		<ChannelViewScaffold
 			header={
-				<ChannelHeader
-					channel={channel}
-					showMembersToggle={true}
-					showPins={true}
-					onSearchSubmit={handleSearchSubmit}
-					onSearchClose={handleSearchClose}
-					isSearchResultsOpen={isSearchActive}
-					data-flx="channel.channel-view.guild-channel-view.channel-header--3"
-				/>
+				<>
+					<ChannelHeader
+						channel={channel}
+						showMembersToggle={true}
+						showPins={true}
+						onSearchSubmit={handleSearchSubmit}
+						onSearchClose={handleSearchClose}
+						isSearchResultsOpen={isSearchActive}
+						data-flx="channel.channel-view.guild-channel-view.channel-header--3"
+					/>
+					<TeamDeskPinnedBar channel={channel} />
+				</>
 			}
 			chatArea={
 				<ChannelChatLayout

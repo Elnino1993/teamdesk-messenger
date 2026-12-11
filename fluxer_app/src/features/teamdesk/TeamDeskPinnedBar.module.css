@@ -1,0 +1,12 @@
+.bar {
+	display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0;
+	padding: 8px 18px; border: 0; border-bottom: 1px solid var(--border-color);
+	background: var(--background-secondary); color: var(--text-primary-muted);
+	font: inherit; font-size: 13px; text-align: left; cursor: pointer;
+	transition: background-color 0.15s ease-out;
+}
+.bar:hover { background: var(--background-modifier-hover); }
+.bar:focus-visible { outline: 2px solid var(--border-color-focus); outline-offset: -2px; }
+.icon { width: 15px; height: 15px; flex: none; color: var(--text-link); }
+.label { flex: none; font-weight: 600; color: var(--text-link); }
+.text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-primary); }

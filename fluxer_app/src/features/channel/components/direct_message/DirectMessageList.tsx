@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import {countDmChannels, filterDmChannels, TeamDeskDmFilters, type TeamDeskDmFilter} from '@app/features/teamdesk/TeamDeskDmFilters';
 import {Routes} from '@app/app/Routes';
 import {ConfirmModal} from '@app/features/app/components/dialogs/ConfirmModal';
 import {LongPressable} from '@app/features/app/components/LongPressable';
@@ -249,7 +250,10 @@ export const DMList = observer(() => {
 		[requestPurgePersonalNotes],
 	);
 	const directMessagesDisabled = RuntimeConfig.directMessagesDisabled;
-	const filteredDmChannels = directMessagesDisabled ? [] : getSortedDmChannels(dmChannels, currentUserId);
+	// TeamDesk: inbox filters above the chat list
+	const [tdFilter, setTdFilter] = useState<TeamDeskDmFilter>('all');
+	const sortedDmChannels = directMessagesDisabled ? [] : getSortedDmChannels(dmChannels, currentUserId);
+	const filteredDmChannels = filterDmChannels(sortedDmChannels, tdFilter);
 	const dmListNavigationRef = useRovingFocusList<HTMLDivElement>({
 		focusableSelector: '[data-dm-list-focus-item="true"]',
 
@@ -674,6 +678,12 @@ export const DMList = observer(() => {
 							<div
 								className={styles.dmSectionSeparator}
 								data-flx="channel.direct-message.dm-list.dm-section-separator"
+							/>
+							<TeamDeskDmFilters
+								value={tdFilter}
+								onChange={setTdFilter}
+								unreadCount={countDmChannels(sortedDmChannels, 'unread')}
+								mentionCount={countDmChannels(sortedDmChannels, 'mentions')}
 							/>
 							<div className={styles.dmSectionHeader} data-flx="channel.direct-message.dm-list.dm-section-header">
 								<div

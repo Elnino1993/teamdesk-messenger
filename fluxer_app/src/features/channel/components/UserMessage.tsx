@@ -14,6 +14,7 @@ import {MessageTimeoutIndicator} from '@app/features/channel/components/MessageT
 import {MessageUsername} from '@app/features/channel/components/MessageUsername';
 import {useMessageViewContext} from '@app/features/channel/components/MessageViewContext';
 import {ReplyPreview} from '@app/features/channel/components/ReplyPreview';
+import {TeamDeskTaskChips} from '@app/features/teamdesk/TeamDeskTaskChips';
 import {TimestampWithTooltip} from '@app/features/channel/components/TimestampWithTooltip';
 import {createSystemMessage} from '@app/features/devtools/utils/CommandUtils';
 import Emoji from '@app/features/emoji/state/Emoji';
@@ -677,6 +678,7 @@ export const UserMessage = observer(() => {
 					>
 						{renderMessageContent()}
 					</div>
+					{!isEditing && <TeamDeskTaskChips content={message.content} />}
 				</div>
 			)}
 			{shouldGroup && (

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import {TeamDeskPinnedBar} from '@app/features/teamdesk/TeamDeskPinnedBar';
 import {
 	AccountGateBarrier,
 	AccountLimitedBarrier,
@@ -504,6 +505,7 @@ export const DMChannelView = observer(({channelId}: DMChannelViewProps) => {
 				onVoiceCallChromePinChange={setIsVoiceCallChromePinnedByHeader}
 				data-flx="channel.channel-view.dm-channel-view.channel-header"
 			/>
+			<TeamDeskPinnedBar channel={isSystemDm ? null : channel} />
 			{callSurface}
 		</div>
 	);
