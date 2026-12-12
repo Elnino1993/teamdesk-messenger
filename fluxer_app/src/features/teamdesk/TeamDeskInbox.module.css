@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: AGPL-3.0-or-later */
-.inbox { display: flex; flex-direction: column; height: 100%; min-height: 0; width: var(--layout-sidebar-width); min-width: 0; background: var(--background-secondary); }
+.inbox { display: flex; flex-direction: column; height: 100%; min-height: 0; width: 100%; min-width: 0; background: var(--background-secondary); }
 .inbox button { font: inherit; border: 0; cursor: pointer; }
 .inbox button:focus-visible { outline: 2px solid var(--brand-primary); outline-offset: 2px; }
 .workspace { display: flex; align-items: center; gap: 10px; padding: 14px 14px 10px; }

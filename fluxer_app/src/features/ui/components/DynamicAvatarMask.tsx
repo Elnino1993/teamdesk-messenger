@@ -144,11 +144,14 @@ export const DynamicAvatarMask = React.memo(function DynamicAvatarMask({
 				height={size}
 				data-flx="ui.base-avatar.dynamic-avatar-mask.mask"
 			>
-				<circle
+				<rect
 					fill="white"
-					cx={size / 2}
-					cy={size / 2}
-					r={size / 2}
+					x={0}
+					y={0}
+					width={size}
+					height={size}
+					rx={size * 0.32}
+					ry={size * 0.32}
 					data-flx="ui.base-avatar.dynamic-avatar-mask.base"
 				/>
 				{cutout}

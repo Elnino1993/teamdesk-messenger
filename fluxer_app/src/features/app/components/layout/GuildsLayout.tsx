@@ -194,6 +194,8 @@ function resolveGuildListScrollerNode(scroller: ScrollerHandle | null): HTMLElem
 }
 
 // TeamDesk: no community discovery and no desktop download in this messenger
+// TeamDesk: the single left column (TeamDeskInbox) replaces the community rail
+const SHOW_COMMUNITY_RAIL: boolean = false;
 const teamDeskHidesSidebarButton = (): boolean => true;
 
 type GuildNavigationRow =
@@ -2340,7 +2342,7 @@ export const GuildsLayout = observer(({children}: {children: React.ReactNode}) =
 					{nagbars}
 				</div>
 			)}
-			{!isVoiceCallFullscreenActive && mobileLayout.enabled && showGuildListOnMobile && (
+			{!isVoiceCallFullscreenActive && SHOW_COMMUNITY_RAIL && (!mobileLayout.enabled || showGuildListOnMobile) && (
 				<GuildList key="guild-list" inert={mobileUnderlayInert} data-flx="app.guilds-layout.guild-list" />
 			)}
 			<div

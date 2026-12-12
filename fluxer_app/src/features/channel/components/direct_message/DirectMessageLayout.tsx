@@ -5,7 +5,6 @@ import {MobileChatPane} from '@app/features/app/components/layout/MobileChatPage
 import RuntimeConfig from '@app/features/app/state/RuntimeConfig';
 import {DMChannelView} from '@app/features/channel/components/channel_view/DMChannelView';
 import styles from '@app/features/channel/components/direct_message/DirectMessageLayout.module.css';
-import {DMList} from '@app/features/channel/components/direct_message/DirectMessageList';
 import {DMFriendsView} from '@app/features/channel/components/direct_message/DMFriendsView';
 import {EmptyStateView} from '@app/features/channel/components/friends/EmptyStateView';
 import {DIRECT_MESSAGES_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors';
@@ -107,7 +106,7 @@ export const DMLayout = observer(({children}: DMLayoutProps) => {
 						data-jump-section="channels"
 						data-flx="channel.direct-message.dm-layout.dm-list-column"
 					>
-						<DMList data-flx="channel.direct-message.dm-layout.dm-list" />
+						<TeamDeskInbox />
 					</nav>
 					{channelId && (
 						<MobileChatPane data-flx="channel.direct-message.dm-layout.chat-pane">

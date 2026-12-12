@@ -15,6 +15,7 @@ import {compareChannels} from '@app/features/channel/utils/ChannelUtils';
 import {AddGuildModal} from '@app/features/guild/components/modals/AddGuildModal';
 import type {Guild} from '@app/features/guild/models/Guild';
 import Guilds from '@app/features/guild/state/Guilds';
+import Messages from '@app/features/messaging/state/MessagingMessages';
 import {getSortedDmChannels} from '@app/features/messaging/utils/DmChannelUtils';
 import * as NavigationCommands from '@app/features/navigation/commands/NavigationCommands';
 import * as RouterUtils from '@app/features/navigation/utils/RouterUtils';
@@ -34,6 +35,7 @@ import * as ModalCommands from '@app/features/ui/commands/ModalCommands';
 import {modal} from '@app/features/ui/commands/ModalCommands';
 import {Scroller} from '@app/features/ui/components/Scroller';
 import {KeybindHint} from '@app/features/ui/keybind_hint/KeybindHint';
+import * as UserCommands from '@app/features/user/commands/UserCommands';
 import {ME} from '@fluxer/constants/src/AppConstants';
 import {ChannelTypes, Permissions} from '@fluxer/constants/src/ChannelConstants';
 import {StatusTypes} from '@fluxer/constants/src/StatusConstants';
@@ -50,7 +52,7 @@ import {
 } from '@phosphor-icons/react';
 import {observer} from 'mobx-react-lite';
 import type React from 'react';
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 
 type InboxFilter = 'all' | 'mentions' | 'threads' | 'tasks';
 
@@ -155,6 +157,12 @@ export const TeamDeskInbox: React.FC = observer(() => {
 
 	const me = Authentication.currentUserId;
 	const dms = RuntimeConfig.directMessagesDisabled ? [] : getSortedDmChannels(Channels.dmChannels, me ?? undefined);
+	// chat rows show the latest message, so load it once for the chats in view
+	const previewKey = dms.slice(0, 100).map((channel) => channel.id).join(',');
+	useEffect(() => {
+		const missing = previewKey.split(',').filter((id) => id && !Messages.getCachedMessages(id)?.newest());
+		if (missing.length > 0) UserCommands.preloadDMMessages(missing).catch(() => {});
+	}, [previewKey]);
 	const selectedDmId = getDmRouteChannelId(pathname) ?? null;
 	const [, , routeGuildId, routeChannelId] = pathname.split('/');
 	const selectedChannelId = routeGuildId && routeGuildId !== ME ? (routeChannelId ?? null) : null;
@@ -166,7 +174,7 @@ export const TeamDeskInbox: React.FC = observer(() => {
 				(channel) =>
 					channel.type !== ChannelTypes.GUILD_CATEGORY && Permission.can(Permissions.VIEW_CHANNEL, channel),
 			)
-			.sort(compareChannels),
+			.sort((a, b) => Number(a.isVoiceLike()) - Number(b.isVoiceLike()) || compareChannels(a, b)),
 	}));
 	const channelRows = sections.flatMap(({guild, channels}) => channels.map((channel) => ({guild, channel})));
 	const isUnread = (channel: Channel) =>

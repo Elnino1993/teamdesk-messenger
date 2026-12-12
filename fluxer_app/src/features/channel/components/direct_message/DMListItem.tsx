@@ -250,7 +250,8 @@ const ResolvedDMListItem = observer(function ResolvedDMListItem({
 		const authorName = isCurrentUser
 			? i18n._(YOU_DESCRIPTOR)
 			: NicknameUtils.getNickname(lastMessage.author, null, channel.id);
-		const authorPrefix = `${i18n._(AUTHOR_PREFIX_DESCRIPTOR, {authorName})} `;
+		// TeamDesk: in a one-to-one chat the other person is obvious, only my own messages are marked
+		const authorPrefix = isGroupDM || isCurrentUser ? `${i18n._(AUTHOR_PREFIX_DESCRIPTOR, {authorName})} ` : '';
 		if (lastMessage.type !== MessageTypes.DEFAULT && lastMessage.type !== MessageTypes.REPLY) {
 			const systemText = SystemMessageUtils.stringify(lastMessage, i18n);
 			if (systemText) {
@@ -578,7 +579,7 @@ const ResolvedDMListItem = observer(function ResolvedDMListItem({
 								data-flx="channel.direct-message.dm-list-item.dm-item-custom-status--2"
 							/>
 						)}
-						{isGroupDM && (
+						{isGroupDM && !messagePreview && (
 							<span
 								className={clsx(styles.dmItemSubtext, styles.dmItemMembersSubtext)}
 								data-flx="channel.direct-message.dm-list-item.dm-item--2"
@@ -592,12 +593,17 @@ const ResolvedDMListItem = observer(function ResolvedDMListItem({
 								)}
 							</span>
 						)}
-						{!isGroupDM && messagePreview && (
+						{messagePreview && (
 							<span className={styles.dmItemSubtext} data-flx="channel.direct-message.dm-list-item.dm-item-subtext--2">
 								{messagePreview}
 							</span>
 						)}
 					</div>
+					{relativeTime && (
+						<span className={styles.dmItemTimestamp} data-flx="teamdesk.dm-item-time">
+							{relativeTime}
+						</span>
+					)}
 					<FocusRing offset={-2} data-flx="channel.direct-message.dm-list-item.focus-ring--3">
 						<button
 							type="button"

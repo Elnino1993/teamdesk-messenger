@@ -152,6 +152,11 @@ export function setAvatarNameLookup(lookup: (id: string) => string | undefined):
 	avatarNameLookup = lookup;
 }
 
+/** Name colour matching the person's default avatar, mixed with the text colour so it reads in every scheme. */
+export function getNameColor(id: string): string {
+	return `color-mix(in srgb, #${getDefaultAvatarPrimaryColor(id).toString(16).padStart(6, '0')} 45%, var(--text-primary))`;
+}
+
 export function getDefaultAvatarURL(id: string) {
 	const name = avatarNameLookup?.(id);
 	const initials = name ? initialsAvatarURL(name, getDefaultAvatarPrimaryColor(id)) : null;
@@ -233,7 +238,7 @@ export function getUserAvatarURL(
 	size: number = MEDIA_PROXY_AVATAR_SIZE_DEFAULT,
 ) {
 	if (!avatar) {
-		return getDefaultAvatarURLForIndex(getDefaultAvatarIndex(id));
+		return getDefaultAvatarURL(id);
 	}
 	const {hash, animated: shouldAnimate} = parseMediaHashForRequest(avatar, animated);
 	return buildWebpMediaUrl({
@@ -440,7 +445,7 @@ export function getGuildMemberAvatarURL({
 			animated: shouldAnimate,
 		});
 	}
-	return getDefaultAvatarURLForIndex(getDefaultAvatarIndex(userId));
+	return getDefaultAvatarURL(userId);
 }
 
 export function getGuildMemberDisplayAvatarURL({
@@ -522,7 +527,7 @@ export function getUserAvatarURLForInstance(
 	size: MediaProxyImageSize = MEDIA_PROXY_AVATAR_SIZE_DEFAULT,
 ) {
 	if (!avatar) {
-		return getDefaultAvatarURLForIndex(getDefaultAvatarIndex(id));
+		return getDefaultAvatarURL(id);
 	}
 	const {hash, animated: shouldAnimate} = parseMediaHashForRequest(avatar, animated);
 	return buildWebpMediaUrl({

@@ -2,6 +2,7 @@
 
 import type {Channel} from '@app/features/channel/models/Channel';
 import Guilds from '@app/features/guild/state/Guilds';
+import GuildMembers from '@app/features/member/state/GuildMembers';
 import Presence from '@app/features/presence/state/Presence';
 import {StatusTypes} from '@fluxer/constants/src/StatusConstants';
 import {observer} from 'mobx-react-lite';
@@ -20,7 +21,8 @@ export const TeamDeskHeaderSubtitle: React.FC<{channel: Channel}> = observer(({c
 	let text: string | null = null;
 	if (channel.guildId) {
 		const guild = Guilds.getGuild(channel.guildId);
-		text = guild ? members(guild.memberCount) : null;
+		const count = Math.max(guild?.memberCount ?? 0, GuildMembers.getMemberCount(channel.guildId));
+		text = count > 0 ? members(count) : null;
 	} else if (channel.recipientIds.length > 1) {
 		text = members(channel.recipientIds.length + 1);
 	} else if (channel.recipientIds[0]) {

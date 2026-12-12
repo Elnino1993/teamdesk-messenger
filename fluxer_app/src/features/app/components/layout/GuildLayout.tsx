@@ -5,7 +5,6 @@ import {ConfirmModal} from '@app/features/app/components/dialogs/ConfirmModal';
 import {UserSettingsModal} from '@app/features/app/components/dialogs/LoadableSettingsModals';
 import {TopNagbarContext} from '@app/features/app/components/layout/app_layout/TopNagbarContext';
 import styles from '@app/features/app/components/layout/GuildLayout.module.css';
-import {GuildNavbar} from '@app/features/app/components/layout/GuildNavbar';
 import {MobileChatPane} from '@app/features/app/components/layout/MobileChatPager';
 import {Nagbar} from '@app/features/app/components/layout/Nagbar';
 import {NagbarButton} from '@app/features/app/components/layout/NagbarButton';
@@ -581,7 +580,7 @@ export const GuildLayout = observer(({children}: {children: React.ReactNode}) =>
 								data-flx="app.guild-layout.mobile-navbar.guild-preview-nagbar"
 							/>
 						)}
-						<GuildNavbar guild={guild} data-flx="app.guild-layout.guild-navbar" />
+						<TeamDeskInbox />
 					</div>
 				)}
 				{channelId && (
