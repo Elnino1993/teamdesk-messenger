@@ -5,7 +5,7 @@ import styles from '@app/features/teamdesk/TeamDeskTaskChips.module.css';
 import type React from 'react';
 import {useEffect, useMemo, useState} from 'react';
 
-const STATUS_LABEL: Record<string, string> = {
+export const STATUS_LABEL: Record<string, string> = {
 	NEEDS_REVIEW: 'Ждёт разбора',
 	NEW: 'Новая',
 	IN_PROGRESS: 'В работе',

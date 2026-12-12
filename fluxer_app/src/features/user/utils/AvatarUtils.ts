@@ -25,6 +25,7 @@ import neutralAvatar3 from '@app/media/images/avatars/neutral/3.png';
 import neutralAvatar4 from '@app/media/images/avatars/neutral/4.png';
 import neutralAvatar5 from '@app/media/images/avatars/neutral/5.png';
 import {FLUXERBOT_ID} from '@fluxer/constants/src/AppConstants';
+import {initialsAvatarURL} from '@app/features/teamdesk/TeamDeskInitials';
 import {
 	MEDIA_PROXY_AVATAR_SIZE_DEFAULT,
 	MEDIA_PROXY_ICON_SIZE_DEFAULT,
@@ -145,7 +146,16 @@ export function getSystemUserBrandingColor(userId: string): string | null {
 	return RuntimeConfig.getSnapshotOrNull()?.appPublic.branding.theme_color ?? null;
 }
 
+// TeamDesk: people without a picture get their initials. The lookup is set at startup to avoid an import cycle.
+let avatarNameLookup: ((id: string) => string | undefined) | null = null;
+export function setAvatarNameLookup(lookup: (id: string) => string | undefined): void {
+	avatarNameLookup = lookup;
+}
+
 export function getDefaultAvatarURL(id: string) {
+	const name = avatarNameLookup?.(id);
+	const initials = name ? initialsAvatarURL(name, getDefaultAvatarPrimaryColor(id)) : null;
+	if (initials) return initials;
 	return getDefaultAvatarURLForIndex(getDefaultAvatarIndex(id));
 }
 

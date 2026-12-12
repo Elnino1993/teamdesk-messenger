@@ -57,6 +57,8 @@ import Popout from '@app/features/ui/state/Popout';
 import {UNFOCUSED_FULLY_INTERACTIVE_CLASS} from '@app/features/ui/utils/WindowFocusInteractionGuard';
 import {preloadUserSettingsModal} from '@app/features/user/commands/UserSettingsModalCommands';
 import UserSettings from '@app/features/user/state/UserSettings';
+import Users from '@app/features/user/state/Users';
+import {setAvatarNameLookup} from '@app/features/user/utils/AvatarUtils';
 import {VoiceLiveKitRoot} from '@app/features/voice/components/VoiceLiveKitRoot';
 import VoiceRuntime from '@app/features/voice/engine/VoiceRuntime';
 import {useNativeTitleBar} from '@app/features/window/hooks/useNativeTitleBar';
@@ -94,6 +96,9 @@ const logger = new Logger('App');
 interface AppWrapperProps {
 	children: ReactNode;
 }
+
+// TeamDesk: initials instead of the silhouette for people without a picture
+setAvatarNameLookup((id) => Users.getUser(id)?.displayName);
 
 export const AppWrapper = observer(({children}: AppWrapperProps) => {
 	const {i18n} = useLingui();

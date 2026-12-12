@@ -25,6 +25,7 @@ import ReadStates from '@app/features/read_state/state/ReadStates';
 import Relationships from '@app/features/relationship/state/Relationships';
 import QuickSwitcher from '@app/features/search/state/QuickSwitcher';
 import styles from '@app/features/teamdesk/TeamDeskInbox.module.css';
+import {TeamDeskMyTasks} from '@app/features/teamdesk/TeamDeskMyTasks';
 import {SidebarThreadList} from '@app/features/threads/components/SidebarThreadList';
 import ChannelThreads from '@app/features/threads/state/ChannelThreads';
 import {GuildContextMenu} from '@app/features/ui/action_menu/GuildContextMenu';
@@ -51,12 +52,13 @@ import {observer} from 'mobx-react-lite';
 import type React from 'react';
 import {useState} from 'react';
 
-type InboxFilter = 'all' | 'mentions' | 'threads';
+type InboxFilter = 'all' | 'mentions' | 'threads' | 'tasks';
 
 const FILTERS: ReadonlyArray<{value: InboxFilter; label: string}> = [
 	{value: 'all', label: 'Входящие'},
 	{value: 'mentions', label: 'Упоминания'},
 	{value: 'threads', label: 'Треды'},
+	{value: 'tasks', label: 'Задачи'},
 ];
 
 const COLLAPSED_KEY = 'td_inbox_collapsed';
@@ -180,7 +182,7 @@ export const TeamDeskInbox: React.FC = observer(() => {
 	const threadParents = channelRows.filter(
 		({channel}) => ChannelThreads.getSidebarThreads(channel.id, null).length > 0,
 	);
-	const badge: Record<InboxFilter, number> = {all: unreadIds.size, mentions: mentionTotal, threads: 0};
+	const badge: Record<InboxFilter, number> = {all: unreadIds.size, mentions: mentionTotal, threads: 0, tasks: 0};
 	const notesPath = me ? Routes.dmChannel(me) : null;
 
 	const shortcuts = [
@@ -254,7 +256,9 @@ export const TeamDeskInbox: React.FC = observer(() => {
 			</div>
 			<Scroller className={styles.scroller} key="teamdesk-inbox-scroller">
 				<div className={styles.content}>
-					{filter === 'threads' ? (
+					{filter === 'tasks' ? (
+						<TeamDeskMyTasks />
+					) : filter === 'threads' ? (
 						threadParents.length > 0 ? (
 							threadParents.map(({guild, channel}) => (
 								<ChannelRow key={channel.id} guild={guild} channel={channel} selectedId={selectedChannelId} />

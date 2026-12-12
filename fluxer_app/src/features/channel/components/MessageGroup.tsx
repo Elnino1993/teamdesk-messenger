@@ -158,8 +158,8 @@ const MessageGroupBase: React.FC<MessageGroupProps> = observer((props) => {
 		<div
 			data-jump-sequence-id={jumpTicket}
 			data-group-id={groupId}
-			// TeamDesk: own messages render as right-aligned bubbles
-			data-td-own={messages[0]?.author.id != null && messages[0]?.author.id === Authentication.currentUserId ? 'true' : undefined}
+			// TeamDesk: own messages render as right-aligned bubbles, threads stay flat
+			data-td-own={!channel.isThread() && messages[0]?.author.id != null && messages[0]?.author.id === Authentication.currentUserId ? 'true' : undefined}
 			data-flx="channel.message-group.group"
 		>
 			{renderedMessages}

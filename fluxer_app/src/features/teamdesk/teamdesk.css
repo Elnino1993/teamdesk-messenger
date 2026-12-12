@@ -289,3 +289,29 @@ html[data-td-palette] [data-flx='channel.textarea.textarea-buttons.textarea-butt
 html[data-td-palette] [data-flx='channel.textarea.textarea-buttons.textarea-button.submit--2']:disabled {
 	opacity: 0.45;
 }
+
+/* ---------- 9. Thread panel: flat messages like Slack, no bubbles ---------- */
+html[data-td-palette] [data-flx='threads.thread-side-panel.panel'] [data-flx^='channel.user-message.message-content'] {
+	max-width: 100%;
+	padding: 0;
+	border-radius: 0 !important;
+	background: none;
+	box-shadow: none !important;
+}
+html[data-td-palette] [data-flx='threads.thread-side-panel.panel'] [data-flx='channel.user-message.message-avatar--2'] {
+	align-self: start;
+}
+html[data-td-palette] [data-flx='threads.thread-side-panel.panel-header.title'] {
+	font-size: 15.5px;
+	font-weight: 700;
+}
+
+/* ---------- 10. Thread link under a message ---------- */
+html[data-td-palette] [data-flx='threads.message-thread-chip.chip.open'] {
+	background: none;
+	padding: 4px 2px;
+	margin-top: 0;
+}
+html[data-td-palette] [data-flx='threads.message-thread-chip.count'] {
+	color: var(--td-accent-soft);
+}
