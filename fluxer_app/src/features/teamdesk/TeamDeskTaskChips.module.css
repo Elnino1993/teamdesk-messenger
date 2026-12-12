@@ -1,4 +1,4 @@
-.list { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+.list { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; clear: both; }
 .chip {
 	display: flex; align-items: center; gap: 10px; min-width: 0; max-width: 460px;
 	padding: 7px 10px; border-radius: 10px; text-decoration: none; color: inherit;
@@ -8,8 +8,8 @@
 .chip:hover { background: rgb(0 0 0 / 0.32); text-decoration: none; }
 :global(html.theme-light) .chip { background: rgb(15 31 74 / 0.06); }
 :global(html.theme-light) .chip:hover { background: rgb(15 31 74 / 0.1); }
-.key { font-family: var(--font-mono, ui-monospace, monospace); font-size: 12px; opacity: 0.85; flex: none; }
-.title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.key.key { border: 0; padding: 0; background: none; color: var(--text-link); opacity: 1; font-family: var(--font-mono, ui-monospace, monospace); font-size: 12px; flex: none; }
+.title { flex: 1; min-width: 0; font-weight: 500; line-height: 1.35; }
 .status {
 	flex: none; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
 	background: rgb(128 128 128 / 0.2);

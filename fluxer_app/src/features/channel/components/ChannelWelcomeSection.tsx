@@ -7,6 +7,7 @@ import {GroupDMWelcomeSection} from '@app/features/channel/components/direct_mes
 import {PersonalNotesWelcomeSection} from '@app/features/channel/components/direct_message/PersonalNotesWelcomeSection';
 import type {Channel} from '@app/features/channel/models/Channel';
 import Guilds from '@app/features/guild/state/Guilds';
+import {getPostForum} from '@app/features/forum/utils/ForumChannelUtils';
 import {ThreadWelcomeSection} from '@app/features/threads/components/ThreadWelcomeSection';
 import Users from '@app/features/user/state/Users';
 import {ChannelTypes} from '@fluxer/constants/src/ChannelConstants';
@@ -44,6 +45,8 @@ export const ChannelWelcomeSection = observer(({channel}: ChannelWelcomeSectionP
 		);
 	}
 	if (channel.isThread()) {
+		// TeamDesk: a thread opens with its first message, the name is already in the panel header
+		if (getPostForum(channel) === undefined) return null;
 		return <ThreadWelcomeSection thread={channel} data-flx="channel.channel-welcome-section.thread-welcome-section" />;
 	}
 	const channelDisplayName = `#${channel.name ?? ''}`;

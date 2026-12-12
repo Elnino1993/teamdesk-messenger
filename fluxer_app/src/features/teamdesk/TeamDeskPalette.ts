@@ -2,6 +2,8 @@
 // TeamDesk: five colour schemes on top of Fluxer's dark/light base themes.
 // The choice is kept per device in localStorage and applied as html[data-td-palette].
 
+import {getProtectedLocalStorage} from '@app/features/platform/state/ProtectedWebStorage';
+
 export const TEAMDESK_PALETTES = ['midnight', 'royal', 'ink', 'warm', 'light'] as const;
 export type TeamDeskPalette = (typeof TEAMDESK_PALETTES)[number];
 
@@ -22,11 +24,17 @@ function isPalette(value: unknown): value is TeamDeskPalette {
 
 export function getStoredPalette(): TeamDeskPalette {
 	try {
-		const value = window.localStorage.getItem(STORAGE_KEY);
+		const value = getProtectedLocalStorage()?.getItem(STORAGE_KEY);
 		return isPalette(value) ? value : DEFAULT_PALETTE;
 	} catch {
 		return DEFAULT_PALETTE;
 	}
+}
+
+/** What is on screen now, which can differ from the saved choice when the base theme changed elsewhere. */
+export function getActivePalette(): TeamDeskPalette {
+	const value = document.documentElement.getAttribute('data-td-palette');
+	return isPalette(value) ? value : getStoredPalette();
 }
 
 export function applyPalette(palette: TeamDeskPalette): void {
@@ -35,13 +43,27 @@ export function applyPalette(palette: TeamDeskPalette): void {
 
 export function setPalette(palette: TeamDeskPalette): void {
 	try {
-		window.localStorage.setItem(STORAGE_KEY, palette);
+		getProtectedLocalStorage()?.setItem(STORAGE_KEY, palette);
 	} catch {
 		// storage blocked: still apply for this session
 	}
 	applyPalette(palette);
 }
 
+/** The scheme that fits the base theme: a dark scheme over the light theme would mix both. */
+function fitToBase(palette: TeamDeskPalette): TeamDeskPalette {
+	const {classList} = document.documentElement;
+	if (classList.contains('theme-light')) return 'light';
+	if (classList.contains('theme-dark') && palette === 'light') return DEFAULT_PALETTE;
+	return palette;
+}
+
+/** Applies the saved scheme and keeps it in step when the base theme changes (settings, sync, system). */
 export function applyStoredPalette(): void {
-	applyPalette(getStoredPalette());
+	const apply = () => {
+		const next = fitToBase(getStoredPalette());
+		if (document.documentElement.getAttribute('data-td-palette') !== next) applyPalette(next);
+	};
+	apply();
+	new MutationObserver(apply).observe(document.documentElement, {attributes: true, attributeFilter: ['class']});
 }

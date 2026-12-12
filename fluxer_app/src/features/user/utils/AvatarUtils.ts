@@ -152,9 +152,9 @@ export function setAvatarNameLookup(lookup: (id: string) => string | undefined):
 	avatarNameLookup = lookup;
 }
 
-/** Name colour matching the person's default avatar, mixed with the text colour so it reads in every scheme. */
+/** Name colour that goes with the person's default avatar; the shades live in teamdesk.css, per scheme. */
 export function getNameColor(id: string): string {
-	return `color-mix(in srgb, #${getDefaultAvatarPrimaryColor(id).toString(16).padStart(6, '0')} 45%, var(--text-primary))`;
+	return `var(--td-name-${getDefaultAvatarIndex(id)})`;
 }
 
 export function getDefaultAvatarURL(id: string) {

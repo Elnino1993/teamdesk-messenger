@@ -599,11 +599,10 @@ const ResolvedDMListItem = observer(function ResolvedDMListItem({
 							</span>
 						)}
 					</div>
-					{relativeTime && (
-						<span className={styles.dmItemTimestamp} data-flx="teamdesk.dm-item-time">
-							{relativeTime}
-						</span>
-					)}
+					<span className="td-row-side" data-flx="teamdesk.dm-item-time">
+						{relativeTime}
+						{ReadStates.hasUnread(channel.id) && !isMuted && <em>{ReadStates.getPrivateChannelUnreadCount(channel.id) || '•'}</em>}
+					</span>
 					<FocusRing offset={-2} data-flx="channel.direct-message.dm-list-item.focus-ring--3">
 						<button
 							type="button"

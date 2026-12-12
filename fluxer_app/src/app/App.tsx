@@ -287,7 +287,7 @@ export const App = observer((): React.ReactElement => {
 	useAppPlatformBridges();
 	return (
 		<AppI18nProvider i18n={i18n}>
-			<IconContext.Provider value={{color: 'currentColor', weight: 'fill'}}>
+			<IconContext.Provider value={{color: 'currentColor', weight: 'regular'}}>
 				<PremiumCheckoutReturnWatcher data-flx="app.app.premium-checkout-return-watcher" />
 				<DndContext data-flx="app.app.dnd-context">
 					<RouterProvider router={router}>

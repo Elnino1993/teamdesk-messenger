@@ -95,6 +95,7 @@ import Relationships from '@app/features/relationship/state/Relationships';
 import type {SearchSegment} from '@app/features/search/utils/SearchSegmentManager';
 import {remFromPx} from '@app/features/theme/layout/RemFromPx';
 import markupStyles from '@app/features/theme/styles/Markup.module.css';
+import {TeamDeskChannelCalls} from '@app/features/teamdesk/TeamDeskChannelCalls';
 import {TeamDeskHeaderSubtitle} from '@app/features/teamdesk/TeamDeskHeaderSubtitle';
 import {ThreadContextMenu} from '@app/features/threads/components/ThreadContextMenu';
 import {
@@ -1228,6 +1229,7 @@ export const ChannelHeader = observer(
 									</button>
 								</FocusRing>
 							)}
+							{channel && isGuildChannel && !isMobile && !channel.isVoiceLike() && <TeamDeskChannelCalls channel={channel} />}
 							{channel && showNotificationButton && (
 								<span
 									ref={overflowSlotRef('notifications')}

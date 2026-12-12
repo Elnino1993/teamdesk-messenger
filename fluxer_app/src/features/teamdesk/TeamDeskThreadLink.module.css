@@ -1,0 +1,9 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+.link { clear: both; display: flex; align-items: center; gap: 8px; margin-top: 6px; padding: 0; border: 0; background: none; font: inherit; font-size: 13px; font-weight: 600; color: var(--text-link); cursor: pointer; }
+.link:hover { text-decoration: underline; }
+.link:focus-visible { outline: 2px solid var(--brand-primary); outline-offset: 3px; border-radius: 4px; }
+.link small { font-size: 12px; font-weight: 500; color: var(--text-primary-muted); }
+.faces { display: flex; }
+.faces > * { margin-inline-end: -5px; }
+.faces:empty { display: none; }
+.faces > :last-child { margin-inline-end: 0; }

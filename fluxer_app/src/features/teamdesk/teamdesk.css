@@ -133,7 +133,7 @@ html[data-td-palette] [data-flx^='channel.direct-message.dm-list-item.dm-item'][
 	padding: 7px 8px;
 }
 html[data-td-palette] [data-flx^='channel.direct-message.dm-list-item.dm-item'][data-flx*='navigate-to'][class*='dmItemSelected'] {
-	background: var(--td-p4) !important;
+	background: var(--td-sel) !important;
 	box-shadow: inset 0 0 0 1px var(--border-color);
 }
 html[data-td-palette] [data-flx^='channel.direct-message.dm-list-item.dm-item-avatar-wrapper'] {
@@ -173,7 +173,7 @@ html[data-td-palette] [data-flx='app.guilds-layout.guilds-layout'] {
 }
 /* neutral selected row and no unread ticks on the edge: unread chats already sit on top */
 html[data-td-palette] [data-flx='teamdesk.inbox'] [data-flx='app.generic-channel-item.long-pressable.click'] {
-	--surface-interactive-selected-bg: var(--td-p4);
+	--surface-interactive-selected-bg: var(--td-sel);
 	--surface-interactive-selected-color: var(--td-tx);
 	border-radius: 9px;
 	margin-inline: 0;
@@ -183,12 +183,32 @@ html[data-td-palette] [data-flx='teamdesk.inbox'] [data-flx='app.generic-channel
 html[data-td-palette] [data-flx='teamdesk.inbox'] [data-flx*='unread-indicator'] {
 	display: none;
 }
-html[data-td-palette] [data-flx='teamdesk.dm-item-time'] {
-	align-self: flex-start;
+.td-row-side {
+	align-self: stretch;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 4px;
 	margin-inline-start: auto;
 	padding-top: 2px;
-	font-size: 11.5px;
 	flex: none;
+	font-size: 11.5px;
+	line-height: 1.3;
+	color: var(--td-tx3) !important;
+}
+.td-row-side > em {
+	min-width: 20px;
+	padding: 1px 7px;
+	border-radius: 999px;
+	background: var(--brand-primary);
+	color: #fff;
+	font-size: 11px;
+	font-style: normal;
+	font-weight: 700;
+	text-align: center;
+}
+.td-row-side > em.td-at {
+	background: #e5484d;
 }
 /* the close button takes the place of the time on hover, so the time can sit at the edge */
 html[data-td-palette] [data-flx='channel.direct-message.dm-list-item.dm-item-close-button.remove-channel'] {
@@ -323,7 +343,10 @@ html[data-td-palette] [data-flx='channel.textarea.textarea-buttons.textarea-butt
 	opacity: 0.45;
 }
 
-/* ---------- 9. Thread panel: flat messages like Slack, no bubbles ---------- */
+/* ---------- 9. Thread panel: flat messages like Slack, one-line reply field ---------- */
+.td-name-time {
+	display: none;
+}
 html[data-td-palette] [data-flx='threads.thread-side-panel.panel'] [data-flx^='channel.user-message.message-content'] {
 	max-width: 100%;
 	padding: 0;
@@ -331,22 +354,203 @@ html[data-td-palette] [data-flx='threads.thread-side-panel.panel'] [data-flx^='c
 	background: none;
 	box-shadow: none !important;
 }
-html[data-td-palette] [data-flx='threads.thread-side-panel.panel'] [data-flx='channel.user-message.message-avatar--2'] {
+html[data-td-palette] [data-flx='threads.thread-side-panel.panel'] .td-bubble-time {
+	display: none;
+}
+html[data-td-palette] [data-flx='threads.thread-side-panel.panel'] .td-name-time {
+	display: inline;
+	margin-inline-start: 6px;
+	font-size: 12px;
+	font-weight: 400;
+	color: var(--text-primary-muted);
+}
+html[data-td-palette] [data-flx='threads.thread-side-panel.panel'] [data-flx^='channel.message-username'] {
+	color: var(--td-tx) !important;
+	font-size: 14px;
+	font-weight: 600;
+}
+html[data-td-palette] [data-flx='threads.thread-side-panel.panel'] [data-flx='channel.user-message.message-text--2'] {
+	font-size: 14.5px;
+}
+html[data-td-palette] [data-flx='threads.thread-side-panel.panel'] [data-flx='channel.user-message.message-avatar--2'],
+html[data-td-palette] [data-flx='threads.thread-side-panel.panel'] [data-flx='channel.message-avatar.avatar'] {
 	align-self: start;
 }
 html[data-td-palette] [data-flx='threads.thread-side-panel.panel-header.title'] {
 	font-size: 15.5px;
 	font-weight: 700;
 }
-
-/* ---------- 10. Thread link under a message ---------- */
-html[data-td-palette] [data-flx='threads.message-thread-chip.chip.open'] {
-	background: none;
-	padding: 4px 2px;
-	margin-top: 0;
+html[data-td-palette] [data-flx='threads.thread-side-panel.panel-header.title'] small {
+	font-size: 12.5px;
+	font-weight: 400;
+	color: var(--text-primary-muted);
 }
-html[data-td-palette] [data-flx='threads.message-thread-chip.count'] {
+/* members, full view and pins move into the "more" menu, which lists every hidden slot */
+html[data-td-palette] [data-flx^='threads.thread-side-panel.panel-header.overflow-slot'],
+html[data-td-palette] [data-flx='channel.channel-header.overflow-slot.notifications'],
+html[data-td-palette] [data-flx='channel.channel-header.overflow-slot.pins'],
+html[data-td-palette] [data-flx='channel.channel-header.overflow-slot.favorites'] {
+	position: absolute;
+	inset-inline-end: 0;
+	visibility: hidden;
+	pointer-events: none;
+}
+html[data-td-palette] [data-flx='channel.channel-header.overflow-more'] {
+	display: flex;
+	order: 10;
+}
+html[data-td-palette] [data-flx='channel.channel-header.overflow-slot.members'] {
+	order: 1;
+}
+html[data-td-palette] [data-flx='channel.channel-header.overflow-slot.threads'] {
+	order: 2;
+}
+html[data-td-palette] [data-flx='channel.channel-header.message-search-focus-wrapper'] {
+	order: 3;
+}
+html[data-td-palette] [data-flx='channel.channel-header.inbox-button'] {
+	order: 4;
+}
+html[data-td-palette] [data-flx='threads.thread-side-panel.panel'] [data-flx='channel.lexical-channel-textarea-content.main-wrapper-dense'] {
+	grid-template-columns: auto minmax(0, 1fr) auto !important;
+	align-items: center;
+	padding: 4px 6px !important;
+}
+html[data-td-palette] [data-flx='threads.thread-side-panel.panel'] [data-flx='channel.lexical-channel-textarea-content.upload-button-column'] {
+	grid-column: 1 !important;
+	grid-row: 1 !important;
+}
+html[data-td-palette] [data-flx='threads.thread-side-panel.panel'] [data-flx='channel.lexical-channel-textarea-content.content-area-dense'] {
+	grid-column: 2 !important;
+	grid-row: 1 !important;
+	padding-inline: 0 !important;
+}
+html[data-td-palette] [data-flx='threads.thread-side-panel.panel'] [data-flx='channel.textarea.textarea-buttons.button-container-dense'] {
+	grid-column: 3 !important;
+	grid-row: 1 !important;
+}
+html[data-td-palette] [data-flx='threads.thread-side-panel.panel'] [data-flx='channel.textarea.textarea-buttons.textarea-button.submit--2'] {
+	width: 34px;
+	padding: 0;
+	justify-content: center;
+	background: none;
 	color: var(--td-accent-soft);
+}
+html[data-td-palette] [data-flx='threads.thread-side-panel.panel'] [data-flx='channel.textarea.textarea-buttons.textarea-button.submit--2']::after {
+	content: none;
+}
+
+/* ---------- 10. Wide margins around the conversation, small avatars, compact groups ---------- */
+html[data-td-palette][data-td-palette][data-td-palette] {
+	--font-sans-primary: 'Golos Text';
+}
+html[data-td-palette] {
+	--td-name-0: #a8b9ff;
+	--td-name-1: #8fd6b3;
+	--td-name-2: #e8b98a;
+	--td-name-3: #e59bd0;
+	--td-name-4: #8fc3ea;
+	--td-name-5: #d9c77a;
+}
+html.theme-light[data-td-palette] {
+	--td-name-0: #1d4ed8;
+	--td-name-1: #23765a;
+	--td-name-2: #8a5a2e;
+	--td-name-3: #9a3f7f;
+	--td-name-4: #2d6a94;
+	--td-name-5: #75651f;
+}
+html[data-td-palette] [data-flx='channel.message-avatar.avatar'] {
+	align-self: end;
+}
+html[data-td-palette] [data-flx='channel.channel-view.channel-view-scaffold.channel-grid'] {
+	--message-avatar-size: 32px;
+	--message-gutter: 8px;
+}
+@media (min-width: 1100px) {
+	html[data-td-palette] [data-flx='channel.channel-view.channel-view-scaffold.channel-grid'] {
+		--chat-horizontal-padding: 5%;
+	}
+	html[data-td-palette] [data-flx='channel.channel-view.channel-view-scaffold.channel-grid'] [data-flx='channel.lexical-channel-textarea-content.textarea-outer'] {
+		margin-inline: 5%;
+	}
+}
+html[data-td-palette] [data-flx='channel.user-message.message-content--2'] [data-flx='teamdesk.task-chips'],
+html[data-td-palette] [data-flx='channel.user-message.message-content--2'] [data-flx='channel.message-reactions.reactions-grid'] {
+	clear: both;
+}
+html[data-td-palette] [data-flx='channel.message-reactions.message-reaction-item.reaction-button.click'] {
+	border-radius: 999px;
+	border-color: transparent;
+	background: color-mix(in srgb, var(--td-tx) 9%, transparent);
+	font-size: 12.5px;
+}
+html[data-td-palette] [data-flx='channel.message-reactions.message-reaction-item.reaction-button.click'][aria-pressed='true'] {
+	background: var(--td-accent);
+}
+html[data-td-palette] [data-flx='channel.message-reactions.message-reaction-item.reaction-button.click'][aria-pressed='true'] * {
+	color: #fff !important;
+}
+html[data-td-palette] [data-td-own] [data-flx='channel.message-reactions.message-reaction-item.reaction-button.click'] {
+	background: rgb(255 255 255 / 0.2);
+	color: #fff;
+}
+html[data-td-palette] [data-td-voice] [data-flx^='app.channel-item.channel-item-icon'] {
+	color: #3fbf7f;
+}
+html[data-td-palette] [data-flx='app.user-area.user-area-inner.user-status'] {
+	color: #3fbf7f;
+}
+html.theme-light[data-td-palette] [data-flx='app.user-area.user-area-inner.user-status'],
+html.theme-light[data-td-palette] [data-td-voice] [data-flx^='app.channel-item.channel-item-icon'] {
+	color: #1f7a4a;
+}
+
+html[data-td-palette] {
+	--td-sel: var(--td-p4);
+}
+html[data-td-palette='light'] {
+	--td-sel: #e8ecf6;
+}
+/* the conversation sits on the page colour, the side columns on the panel colour */
+html[data-td-palette] [data-flx='channel.channel-view.channel-view-scaffold.content-grid'],
+html[data-td-palette] [data-flx='channel.channel-view.channel-view-scaffold.content-grid'] [data-flx='channel.messages.scroller'] {
+	background: var(--td-bg);
+}
+html[data-td-palette] [data-flx='channel.channel-view.channel-view-scaffold.content-grid'] [data-flx^='channel.channel-chat-layout'] {
+	background: transparent;
+}
+html[data-td-palette='light'] [data-flx='channel.lexical-channel-textarea-content.textarea-outer'] {
+	background: #fff;
+}
+html[data-td-palette] [data-flx='channel.channel-view.channel-view-scaffold.channel-grid'] {
+	--message-group-spacing: 6px !important;
+}
+/* search is an icon until it is used; the inbox lives in the left column */
+html[data-td-palette] [data-flx='channel.channel-header.message-search-focus-wrapper']:not(:focus-within):not([class*='Expanded']) {
+	width: var(--channel-header-action-size) !important;
+}
+html[data-td-palette] [data-flx='channel.channel-header.message-search-focus-wrapper']:not(:focus-within):not([class*='Expanded']) > :first-child {
+	position: absolute !important;
+	width: var(--channel-header-action-size) !important;
+	opacity: 0 !important;
+}
+html[data-td-palette] [data-flx='channel.channel-header.message-search-focus-wrapper']:not(:focus-within):not([class*='Expanded']) [data-flx='channel.channel-header.search-compact-button'] {
+	display: flex !important;
+}
+html[data-td-palette] [data-flx='channel.channel-header.header-right-section'] > [data-flx*='inbox'],
+html[data-td-palette] [data-flx='channel.channel-header.header-wrapper'] button[data-flx*='inbox'] {
+	display: none;
+}
+html[data-td-palette] [data-flx^='channel.direct-message.dm-list-item.dm-item-subtext'] {
+	font-size: 13px;
+}
+html[data-td-palette] [data-flx^='app.user-area.user-area-inner.user-status'],
+html[data-td-palette] [data-flx='app.user-area.user-area-inner.user-info-text'] [data-flx^='app.user-area.user-area-inner.default-state'] * {
+	color: #3fbf7f;
+}
+html.theme-light[data-td-palette] [data-flx='app.user-area.user-area-inner.user-info-text'] [data-flx^='app.user-area.user-area-inner.default-state'] * {
+	color: #1f7a4a;
 }
 
 /* ---------- 11. Room for the pinned strip under the header ---------- */

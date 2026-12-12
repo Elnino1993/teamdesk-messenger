@@ -40,6 +40,7 @@ import {canonicalizeMediaUrl, useSpoilerState} from '@app/features/messaging/uti
 import markupStyles from '@app/features/theme/styles/Markup.module.css';
 import messageStyles from '@app/features/theme/styles/Message.module.css';
 import * as ThemeUtils from '@app/features/theme/utils/ThemeUtils';
+import {TeamDeskThreadLink} from '@app/features/teamdesk/TeamDeskThreadLink';
 import {MessageThreadChip} from '@app/features/threads/components/MessageThreadChip';
 import ThreadGuilds from '@app/features/threads/state/ThreadGuilds';
 import {StickerInlineMenuItems} from '@app/features/ui/action_menu/items/StickerContextMenuItems';
@@ -582,7 +583,27 @@ const StickerItem = observer(({sticker, message, sourceChannel, handleDelete}: S
 		</ExpressionInfoPopout>
 	);
 });
-export const MessageAttachments = observer(() => {
+/** TeamDesk: reactions and the thread link that sit inside the bubble of a text message. */
+export const MessageBubbleFooter = observer(() => {
+	const {message, previewContext, onPopoutToggle, suppressMessageActions} = useMessageViewContext();
+	const isPreview = Boolean(previewContext);
+	const reactions = useMessageReactionsSnapshot(message.id);
+	return (
+		<>
+			{UserSettings.renderReactions && reactions.length > 0 && (
+				<MessageReactions
+					message={message}
+					isPreview={isPreview || Boolean(suppressMessageActions)}
+					onPopoutToggle={onPopoutToggle}
+					data-flx="channel.message-attachments.message-reactions"
+				/>
+			)}
+			{!isPreview && <TeamDeskThreadLink message={message} />}
+		</>
+	);
+});
+
+export const MessageAttachments = observer(({footerInBubble = false}: {footerInBubble?: boolean}) => {
 	const {channel, message, handleDelete, previewContext, onPopoutToggle, suppressMessageActions} =
 		useMessageViewContext();
 	const isPreview = Boolean(previewContext);
@@ -707,7 +728,7 @@ export const MessageAttachments = observer(() => {
 						/>
 					);
 				})}
-			{UserSettings.renderReactions && reactions.length > 0 && (
+			{!footerInBubble && UserSettings.renderReactions && reactions.length > 0 && (
 				<MessageReactions
 					message={message}
 					isPreview={reactionsIsPreview}
@@ -715,7 +736,7 @@ export const MessageAttachments = observer(() => {
 					data-flx="channel.message-attachments.message-reactions"
 				/>
 			)}
-			{!isPreview && ThreadGuilds.anyActive && (
+			{!footerInBubble && !isPreview && ThreadGuilds.anyActive && (
 				<MessageThreadChip message={message} data-flx="channel.message-attachments.message-thread-chip" />
 			)}
 		</>

@@ -15,6 +15,7 @@ import {
 } from '@app/features/channel/components/channel_header_components/HeaderOverflow';
 import {MemberListContainer} from '@app/features/channel/components/MemberListContainer';
 import type {Channel} from '@app/features/channel/models/Channel';
+import Channels from '@app/features/channel/state/Channels';
 import {getPostForum} from '@app/features/forum/utils/ForumChannelUtils';
 import {
 	BACK_DESCRIPTOR,
@@ -151,7 +152,7 @@ const PanelHeader = observer(({thread, title}: {thread?: Channel; title: string}
 					</button>
 				</FocusRing>
 			)}
-			{thread && (
+			{thread && post && (
 				<ChannelIcon
 					channel={thread}
 					className={styles.headerIcon}
@@ -159,7 +160,13 @@ const PanelHeader = observer(({thread, title}: {thread?: Channel; title: string}
 				/>
 			)}
 			<span className={styles.headerTitle} data-flx="threads.thread-side-panel.panel-header.title">
-				{title}
+				{thread && !post ? (
+					<>
+						Тред <small title={title}>· #{Channels.getChannel(thread.parentId ?? '')?.name ?? title}</small>
+					</>
+				) : (
+					title
+				)}
 			</span>
 			<div
 				className={clsx(styles.headerActions, !mobile && styles.headerActionsWithClose)}

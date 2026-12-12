@@ -55,7 +55,7 @@ import {
 import {StatusTypes} from '@fluxer/constants/src/StatusConstants';
 import {msg} from '@lingui/core/macro';
 import {useLingui} from '@lingui/react/macro';
-import {GearIcon, MicrophoneIcon, MicrophoneSlashIcon, SpeakerHighIcon, SpeakerSlashIcon} from '@phosphor-icons/react';
+import {GearIcon, HeadphonesIcon, MicrophoneIcon, MicrophoneSlashIcon, SpeakerSlashIcon} from '@phosphor-icons/react';
 import {clsx} from 'clsx';
 import {observer} from 'mobx-react-lite';
 import {useEffect, useRef, useState} from 'react';
@@ -398,13 +398,13 @@ const UserAreaInner = observer(
 									>
 										{effectiveMuted ? (
 											<MicrophoneSlashIcon
-												weight="fill"
+												weight="regular"
 												className={styles.controlIcon}
 												data-flx="app.user-area.user-area-inner.control-icon"
 											/>
 										) : (
 											<MicrophoneIcon
-												weight="fill"
+												weight="regular"
 												className={styles.controlIcon}
 												data-flx="app.user-area.user-area-inner.control-icon--2"
 											/>
@@ -452,7 +452,7 @@ const UserAreaInner = observer(
 												data-flx="app.user-area.user-area-inner.control-icon--3"
 											/>
 										) : (
-											<SpeakerHighIcon
+											<HeadphonesIcon
 												className={styles.controlIcon}
 												data-flx="app.user-area.user-area-inner.control-icon--4"
 											/>

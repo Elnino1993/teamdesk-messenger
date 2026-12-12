@@ -7,7 +7,7 @@ import {CompactAuthorPrefix, CompactMessageLayout} from '@app/features/channel/c
 import {CrosspostPublishNudge} from '@app/features/channel/components/CrosspostPublishNudge';
 import {EditingMessageInput} from '@app/features/channel/components/EditingMessageInput';
 import {isMediaOnlyEmbed} from '@app/features/channel/components/embeds/EmbedRenderUtils';
-import {MessageAttachments} from '@app/features/channel/components/MessageAttachments';
+import {MessageAttachments, MessageBubbleFooter} from '@app/features/channel/components/MessageAttachments';
 import {MessageAuthorInfo} from '@app/features/channel/components/MessageAuthorInfo';
 import {MessageAvatar} from '@app/features/channel/components/MessageAvatar';
 import {MessageTimeoutIndicator} from '@app/features/channel/components/MessageTimeoutIndicator';
@@ -541,6 +541,9 @@ export const UserMessage = observer(() => {
 						/>
 					)}
 				</span>
+				<time className="td-name-time" dateTime={message.timestamp.toISOString()} title={formattedDate}>
+					{DateUtils.getFormattedTime(message.timestamp)}
+				</time>
 				<TimestampWithTooltip
 					date={message.timestamp}
 					className={styles.messageTimestamp}
@@ -678,7 +681,6 @@ export const UserMessage = observer(() => {
 					>
 						{renderMessageContent()}
 					</div>
-					{!isEditing && <TeamDeskTaskChips content={message.content} />}
 					{!isEditing && (
 						<time
 							className="td-bubble-time"
@@ -689,6 +691,8 @@ export const UserMessage = observer(() => {
 							{DateUtils.getFormattedTime(message.timestamp)}
 						</time>
 					)}
+					{!isEditing && <TeamDeskTaskChips content={message.content} />}
+					{!isEditing && <MessageBubbleFooter />}
 				</div>
 			)}
 			{shouldGroup && (
@@ -738,7 +742,10 @@ export const UserMessage = observer(() => {
 							</span>
 						</TimestampWithTooltip>
 					))}
-				<MessageAttachments data-flx="channel.user-message.message-attachments--3" />
+				<MessageAttachments
+					footerInBubble={Boolean(message.content) && !shouldHideContent && !isEditing}
+					data-flx="channel.user-message.message-attachments--3"
+				/>
 				{message.content.length === 0 &&
 					!isEditing &&
 					(message.editedTimestamp || message.isEditing) &&

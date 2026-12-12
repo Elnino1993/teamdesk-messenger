@@ -34,12 +34,6 @@
 .sectionAction { width: 24px; height: 24px; border-radius: 7px; display: grid; place-items: center; background: none; color: inherit; }
 .sectionAction svg { width: 14px; height: 14px; }
 .sectionAction:hover { background: var(--background-modifier-hover); color: var(--text-primary); }
-.shortcuts { display: flex; gap: 4px; padding: 6px 4px 0; }
-.inbox .shortcut { font-size: 12.5px; }
-.shortcut { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 7px 6px; border-radius: 9px; background: none; color: var(--text-primary-muted); }
-.shortcut svg { width: 16px; height: 16px; flex: none; }
-.shortcut:hover { background: var(--background-modifier-hover); color: var(--text-primary); }
-.shortcutOn { background: var(--background-modifier-selected); color: var(--text-primary); }
 .empty { padding: 24px 12px; font-size: 13.5px; line-height: 1.5; color: var(--text-primary-muted); text-align: center; }
 .inbox .emptyAction { font-size: 14px; }
 .emptyAction { width: 100%; padding: 9px 10px; border-radius: 9px; text-align: start; background: none; color: var(--text-link); }
@@ -48,3 +42,20 @@
 .back { display: flex; align-items: center; gap: 8px; width: 100%; padding: 12px 16px; border: 0; background: none; cursor: pointer; font: inherit; font-size: 14px; color: var(--text-primary-muted); }
 .back:hover { color: var(--text-primary); background: var(--background-modifier-hover); }
 @media (max-width: 768px) { .shortcutKey { display: none; } }
+.workspaceButton { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; padding: 0; background: none; color: inherit; text-align: start; border-radius: 10px; }
+.logo { position: relative; }
+.dot { position: absolute; top: -2px; inset-inline-end: -2px; width: 9px; height: 9px; border-radius: 50%; background: #e5484d; }
+.row { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 10px; align-items: center; width: 100%; padding: 7px 8px; border-radius: 10px; background: none; color: var(--text-primary); text-align: start; }
+.row:hover { background: var(--background-modifier-hover); }
+.rowAvatar { width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; background: #7a6b2f; color: #fff; font-size: 14px; font-weight: 600; }
+.rowText { min-width: 0; }
+.rowText > b { display: block; font-size: 14.5px; font-weight: 600; line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rowText > span { display: block; margin-top: 1px; color: var(--text-primary); font-size: 13px; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rowText > span * { display: inline; white-space: nowrap; }
+.channel { position: relative; }
+.faces { position: absolute; top: 0; height: 33px; inset-inline-end: 10px; display: flex; align-items: center; pointer-events: none; }
+.faces > * { margin-inline-start: -6px; }
+.faces small { margin-inline-start: 4px; font-size: 11.5px; color: var(--text-primary-muted); }
+.channel:hover .faces { display: none; }
+:global(html.theme-light) .logo { background: #0e1530; }
+:global(html.theme-light) .logo i:not(:nth-child(5)) { background: #fff; }

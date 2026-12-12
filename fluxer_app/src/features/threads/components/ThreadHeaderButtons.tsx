@@ -10,6 +10,7 @@ import {ThreadBrowser, ThreadBrowserCreateButton} from '@app/features/threads/co
 import {buildThreadNotificationItems, reportThreadActionError} from '@app/features/threads/hooks/useThreadMenuData';
 import ThreadGuilds from '@app/features/threads/state/ThreadGuilds';
 import ThreadMemberships from '@app/features/threads/state/ThreadMemberships';
+import Navigation from '@app/features/navigation/state/Navigation';
 import * as D from '@app/features/threads/utils/ThreadMessageDescriptors';
 import {DataMenuRenderer} from '@app/features/ui/action_menu/DataMenuRenderer';
 import {BottomSheet} from '@app/features/ui/bottom_sheet/BottomSheet';
@@ -21,7 +22,7 @@ import MobileLayout from '@app/features/ui/state/MobileLayout';
 import {ChannelTypes} from '@fluxer/constants/src/ChannelConstants';
 import {TEXT_THREAD_PARENT_CHANNEL_TYPES} from '@fluxer/constants/src/ThreadConstants';
 import {useLingui} from '@lingui/react/macro';
-import {BellIcon, BellSlashIcon} from '@phosphor-icons/react';
+import {BellIcon, BellSlashIcon, ChatCircleTextIcon} from '@phosphor-icons/react';
 import {observer} from 'mobx-react-lite';
 import type React from 'react';
 import {useCallback, useState} from 'react';
@@ -95,9 +96,9 @@ export const ThreadsButton = observer(({channel}: {channel: Channel}) => {
 			data-flx="threads.threads-button.popout"
 		>
 			<ChannelHeaderIcon
-				icon={resolveChannelIcon({type: ChannelTypes.PUBLIC_THREAD})}
+				icon={ChatCircleTextIcon}
 				label={i18n._(D.THREADS_DESCRIPTOR)}
-				isSelected={isOpen}
+				isSelected={isOpen || Navigation.threadId != null}
 				aria-haspopup={true}
 				aria-expanded={isOpen}
 				data-flx="threads.threads-button.channel-header-icon"

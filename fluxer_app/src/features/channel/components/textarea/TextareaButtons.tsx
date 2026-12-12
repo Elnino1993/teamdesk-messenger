@@ -16,7 +16,7 @@ import {
 import {getReducedMotionProps, type MotionAnimation} from '@app/features/ui/utils/ReducedMotionAnimation';
 import {msg} from '@lingui/core/macro';
 import {useLingui} from '@lingui/react/macro';
-import {GifIcon, ImageSquareIcon, PaperPlaneRightIcon, SmileyIcon, StickerIcon} from '@phosphor-icons/react';
+import {GifIcon, ImageSquareIcon, PaperclipIcon, PaperPlaneRightIcon, SmileyIcon, StickerIcon} from '@phosphor-icons/react';
 import {clsx} from 'clsx';
 import {AnimatePresence, motion} from 'framer-motion';
 import React, {useMemo} from 'react';
@@ -60,6 +60,7 @@ interface TextareaButtonsProps {
 	invisibleExpressionPickerTriggerRef: React.RefObject<HTMLDivElement | null>;
 	onExpressionPickerToggle: (tab: ExpressionPickerTabType) => void;
 	onSubmit: () => void;
+	onAttachFile?: () => void;
 }
 
 export const TextareaButtons = React.forwardRef<HTMLDivElement, TextareaButtonsProps>(
@@ -88,6 +89,7 @@ export const TextareaButtons = React.forwardRef<HTMLDivElement, TextareaButtonsP
 			invisibleExpressionPickerTriggerRef,
 			onExpressionPickerToggle,
 			onSubmit,
+			onAttachFile,
 		},
 		ref,
 	) => {
@@ -130,6 +132,9 @@ export const TextareaButtons = React.forwardRef<HTMLDivElement, TextareaButtonsP
 				ref={ref}
 				data-flx="channel.textarea.textarea-buttons.button-container-dense"
 			>
+				{!isMobile && onAttachFile && (
+					<TextareaButton icon={PaperclipIcon} label="Прикрепить файл" onClick={onAttachFile} />
+				)}
 				{!isMobile && showAllButtons && (
 					<>
 						{showGifButton && (
@@ -171,7 +176,7 @@ export const TextareaButtons = React.forwardRef<HTMLDivElement, TextareaButtonsP
 					<TextareaButton
 						ref={isMobile ? undefined : expressionPickerTriggerRef}
 						icon={SmileyIcon}
-						iconProps={{weight: 'fill'}}
+						iconProps={{weight: isMobile ? 'fill' : 'regular'}}
 						label={i18n._(EMOJIS_DESCRIPTOR)}
 						isSelected={expressionPickerOpen && selectedTab === 'emojis'}
 						onClick={() => onExpressionPickerToggle('emojis')}
@@ -224,6 +229,13 @@ export const TextareaButtons = React.forwardRef<HTMLDivElement, TextareaButtonsP
 							)}
 						</AnimatePresence>
 					</div>
+				)}
+				{!isMobile && canRecordVoice && onAttachFile && !isEditingMessage && (
+					<VoiceMessageRecorder
+						channelId={channelId}
+						disabled={isSlowmodeActive}
+						tooltipAnchorRef={voiceTooltipAnchorRef}
+					/>
 				)}
 				{!isMobile && shouldShowDesktopSendButton && (
 					<>

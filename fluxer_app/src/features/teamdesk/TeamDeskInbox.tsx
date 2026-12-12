@@ -15,32 +15,41 @@ import {compareChannels} from '@app/features/channel/utils/ChannelUtils';
 import {AddGuildModal} from '@app/features/guild/components/modals/AddGuildModal';
 import type {Guild} from '@app/features/guild/models/Guild';
 import Guilds from '@app/features/guild/state/Guilds';
+import * as MessageCommands from '@app/features/messaging/commands/MessageCommands';
 import Messages from '@app/features/messaging/state/MessagingMessages';
 import {getSortedDmChannels} from '@app/features/messaging/utils/DmChannelUtils';
 import * as NavigationCommands from '@app/features/navigation/commands/NavigationCommands';
 import * as RouterUtils from '@app/features/navigation/utils/RouterUtils';
 import Permission from '@app/features/permissions/state/Permission';
 import {useLocation} from '@app/features/platform/components/router/RouterReact';
+import {getProtectedLocalStorage} from '@app/features/platform/state/ProtectedWebStorage';
 import Presence from '@app/features/presence/state/Presence';
 import ReadStates from '@app/features/read_state/state/ReadStates';
 import Relationships from '@app/features/relationship/state/Relationships';
 import QuickSwitcher from '@app/features/search/state/QuickSwitcher';
 import styles from '@app/features/teamdesk/TeamDeskInbox.module.css';
 import {TeamDeskMyTasks} from '@app/features/teamdesk/TeamDeskMyTasks';
+import {TeamDeskUnreadChannel} from '@app/features/teamdesk/TeamDeskUnreadChannel';
 import {SidebarThreadList} from '@app/features/threads/components/SidebarThreadList';
 import ChannelThreads from '@app/features/threads/state/ChannelThreads';
 import {GuildContextMenu} from '@app/features/ui/action_menu/GuildContextMenu';
+import {MenuGroup} from '@app/features/ui/action_menu/MenuGroup';
+import {MenuItem} from '@app/features/ui/action_menu/MenuItem';
 import * as ContextMenuCommands from '@app/features/ui/commands/ContextMenuCommands';
 import * as ModalCommands from '@app/features/ui/commands/ModalCommands';
 import {modal} from '@app/features/ui/commands/ModalCommands';
+import {Avatar} from '@app/features/ui/components/Avatar';
 import {Scroller} from '@app/features/ui/components/Scroller';
 import {KeybindHint} from '@app/features/ui/keybind_hint/KeybindHint';
 import * as UserCommands from '@app/features/user/commands/UserCommands';
+import Users from '@app/features/user/state/Users';
+import VoiceRuntime from '@app/features/voice/engine/VoiceRuntime';
 import {ME} from '@fluxer/constants/src/AppConstants';
 import {ChannelTypes, Permissions} from '@fluxer/constants/src/ChannelConstants';
 import {StatusTypes} from '@fluxer/constants/src/StatusConstants';
 import {RelationshipTypes} from '@fluxer/constants/src/UserConstants';
 import {
+	BookmarkSimpleIcon,
 	CaretDownIcon,
 	DotsThreeIcon,
 	MagnifyingGlassIcon,
@@ -67,7 +76,7 @@ const COLLAPSED_KEY = 'td_inbox_collapsed';
 
 function readCollapsed(): ReadonlyArray<string> {
 	try {
-		const value: unknown = JSON.parse(window.localStorage.getItem(COLLAPSED_KEY) ?? '[]');
+		const value: unknown = JSON.parse(getProtectedLocalStorage()?.getItem(COLLAPSED_KEY) ?? '[]');
 		return Array.isArray(value) ? value.filter((id): id is string => typeof id === 'string') : [];
 	} catch {
 		return [];
@@ -127,17 +136,37 @@ const SectionHeader: React.FC<{
 	</div>
 );
 
-const ChannelRow: React.FC<{guild: Guild; channel: Channel; selectedId: string | null; showThreads?: boolean}> = observer(
-	({guild, channel, selectedId, showThreads = true}) => (
-		<>
+/** Who is in the voice channel right now. */
+const VoiceFaces: React.FC<{guild: Guild; channel: Channel}> = observer(({guild, channel}) => {
+	const states = Object.values(VoiceRuntime.getAllVoiceStatesInChannel(guild.id, channel.id));
+	const ids = [...new Set(states.map((state) => state.user_id))];
+	if (ids.length === 0) return null;
+	return (
+		<span className={styles.faces}>
+			{ids.slice(0, 4).map((id) => {
+				const user = Users.getUser(id);
+				return user ? <Avatar key={id} user={user} size={20} /> : null;
+			})}
+			{ids.length > 4 && <small>+{ids.length - 4}</small>}
+		</span>
+	);
+});
+
+const ChannelRow: React.FC<{guild: Guild; channel: Channel; selectedId: string | null}> = observer(
+	({guild, channel, selectedId}) => (
+		<div className={styles.channel} data-td-voice={channel.isVoiceLike() || undefined}>
 			<ChannelItem
 				guild={guild}
 				channel={channel}
 				isDraggingAnything={false}
 				isSelectedByPath={selectedId === channel.id}
 			/>
-			{showThreads && <SidebarThreadList guildId={guild.id} parentId={channel.id} />}
-		</>
+			{channel.isVoiceLike() ? (
+				<VoiceFaces guild={guild} channel={channel} />
+			) : (
+				<SidebarThreadList guildId={guild.id} parentId={channel.id} />
+			)}
+		</div>
 	),
 );
 
@@ -149,7 +178,7 @@ export const TeamDeskInbox: React.FC = observer(() => {
 		const next = collapsed.includes(id) ? collapsed.filter((value) => value !== id) : [...collapsed, id];
 		setCollapsed(next);
 		try {
-			window.localStorage.setItem(COLLAPSED_KEY, JSON.stringify(next));
+			getProtectedLocalStorage()?.setItem(COLLAPSED_KEY, JSON.stringify(next));
 		} catch {
 			// storage blocked: the choice lasts until reload
 		}
@@ -182,6 +211,14 @@ export const TeamDeskInbox: React.FC = observer(() => {
 	// the open chat stays in its own section, so a row never jumps away while it is being read
 	const unreadDms = dms.filter((channel) => channel.id !== selectedDmId && isUnread(channel));
 	const unreadChannels = channelRows.filter(({channel}) => channel.id !== selectedChannelId && isUnread(channel));
+	const unreadKey = unreadChannels.map(({channel}) => channel.id).join(',');
+	useEffect(() => {
+		for (const id of unreadKey.split(',')) {
+			if (id && !Messages.getCachedMessages(id)?.newest()) {
+				MessageCommands.fetchMessages(id, null, null, 1).catch(() => {});
+			}
+		}
+	}, [unreadKey]);
 	const unreadIds = new Set([...unreadDms, ...unreadChannels.map((row) => row.channel)].map((channel) => channel.id));
 	const mentionTotal = [...dms, ...channelRows.map((row) => row.channel)].reduce(
 		(sum, channel) => sum + ReadStates.getMentionCount(channel.id),
@@ -191,29 +228,46 @@ export const TeamDeskInbox: React.FC = observer(() => {
 		({channel}) => ChannelThreads.getSidebarThreads(channel.id, null).length > 0,
 	);
 	const badge: Record<InboxFilter, number> = {all: unreadIds.size, mentions: mentionTotal, threads: 0, tasks: 0};
-	const notesPath = me ? Routes.dmChannel(me) : null;
 
-	const shortcuts = [
-		!RuntimeConfig.friendsDisabled && {
-			label: 'Друзья',
-			icon: <UsersThreeIcon />,
-			on: pathname === Routes.ME,
-			go: () => NavigationCommands.selectChannel(ME, null),
-		},
-		notesPath &&
-			RuntimeConfig.personalNotesEnabled && {
-				label: 'Заметки',
-				icon: <NotePencilIcon />,
-				on: pathname === notesPath,
-				go: () => NavigationCommands.selectChannel(ME, me),
-			},
-		{
-			label: 'Избранное',
-			icon: <StarIcon />,
-			on: pathname.startsWith(Routes.FAVORITES),
-			go: () => RouterUtils.transitionTo(Routes.FAVORITES),
-		},
-	].filter((item) => !!item);
+	const incoming = Relationships.getRelationships().filter(
+		(relation) => relation.type === RelationshipTypes.INCOMING_REQUEST,
+	).length;
+	const openWorkspaceMenu = (event: React.MouseEvent) =>
+		ContextMenuCommands.openFromEvent(event, ({onClose}) => {
+			const go = (action: () => void) => () => {
+				onClose();
+				action();
+			};
+			return (
+				<MenuGroup>
+					{!RuntimeConfig.friendsDisabled && (
+						<MenuItem
+							icon={<UsersThreeIcon size={18} />}
+							onClick={go(() => NavigationCommands.selectChannel(ME, null))}
+						>
+							{incoming > 0 ? `Друзья · новых заявок: ${incoming}` : 'Друзья'}
+						</MenuItem>
+					)}
+					{me && RuntimeConfig.personalNotesEnabled && (
+						<MenuItem icon={<NotePencilIcon size={18} />} onClick={go(() => NavigationCommands.selectChannel(ME, me))}>
+							Личные заметки
+						</MenuItem>
+					)}
+					<MenuItem icon={<StarIcon size={18} />} onClick={go(() => RouterUtils.transitionTo(Routes.FAVORITES))}>
+						Избранное
+					</MenuItem>
+					<MenuItem
+						icon={<BookmarkSimpleIcon size={18} />}
+						onClick={go(() => RouterUtils.transitionTo(Routes.BOOKMARKS))}
+					>
+						Сохранённые сообщения
+					</MenuItem>
+					<MenuItem icon={<PlusIcon size={18} />} onClick={go(addGuild)}>
+						Добавить пространство
+					</MenuItem>
+				</MenuGroup>
+			);
+		});
 
 	const openGuildMenu = (guild: Guild) => (event: React.MouseEvent) => {
 		event.preventDefault();
@@ -226,17 +280,26 @@ export const TeamDeskInbox: React.FC = observer(() => {
 	return (
 		<div className={styles.inbox} data-flx="teamdesk.inbox">
 			<header className={styles.workspace}>
-				<span className={styles.logo} aria-hidden="true">
-					<i />
-					<i />
-					<i />
-					<i />
-					<i />
-				</span>
-				<div className={styles.workspaceText}>
-					<b>{RuntimeConfig.productName}</b>
-					<small>{peopleOnline(countOnline(dms))}</small>
-				</div>
+				<button
+					type="button"
+					className={styles.workspaceButton}
+					aria-haspopup="menu"
+					title="Друзья, заметки, избранное"
+					onClick={openWorkspaceMenu}
+				>
+					<span className={styles.logo} aria-hidden="true">
+						<i />
+						<i />
+						<i />
+						<i />
+						<i />
+						{incoming > 0 && <span className={styles.dot} />}
+					</span>
+					<span className={styles.workspaceText}>
+						<b>{RuntimeConfig.productName}</b>
+						<small>{peopleOnline(countOnline(dms))}</small>
+					</span>
+				</button>
 				{RuntimeConfig.dmPickerAvailable && (
 					<button type="button" className={styles.compose} aria-label="Новое сообщение" onClick={openCreateDm}>
 						<PencilSimpleLineIcon />
@@ -285,13 +348,7 @@ export const TeamDeskInbox: React.FC = observer(() => {
 										<DMListItem key={channel.id} channel={channel} isSelected={false} />
 									))}
 									{unreadChannels.map(({guild, channel}) => (
-										<ChannelRow
-											key={channel.id}
-											guild={guild}
-											channel={channel}
-											selectedId={selectedChannelId}
-											showThreads={false}
-										/>
+										<TeamDeskUnreadChannel key={channel.id} guild={guild} channel={channel} />
 									))}
 								</>
 							)}
@@ -300,20 +357,6 @@ export const TeamDeskInbox: React.FC = observer(() => {
 							)}
 							{filter === 'all' && (
 								<>
-									<nav className={styles.shortcuts} aria-label="Быстрые разделы">
-										{shortcuts.map((item) => (
-											<button
-												key={item.label}
-												type="button"
-												className={item.on ? `${styles.shortcut} ${styles.shortcutOn}` : styles.shortcut}
-												aria-current={item.on ? 'page' : undefined}
-												onClick={item.go}
-											>
-												{item.icon}
-												{item.label}
-											</button>
-										))}
-									</nav>
 									{sections.length === 0 && (
 										<>
 											<SectionHeader label="Каналы" onAdd={addGuild} addLabel="Создать пространство с каналами" />

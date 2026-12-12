@@ -3,7 +3,7 @@
 import * as ThemeProfileCommands from '@app/features/theme/commands/ThemeProfileCommands';
 import ThemeEditTarget from '@app/features/theme/state/ThemeEditTarget';
 import {
-	getStoredPalette,
+	getActivePalette,
 	PALETTE_INFO,
 	setPalette,
 	TEAMDESK_PALETTES,
@@ -16,7 +16,7 @@ import {useState} from 'react';
 
 /** TeamDesk colour schemes: picks the palette and the matching dark/light base theme. */
 export const TeamDeskPaletteSection: React.FC = () => {
-	const [current, setCurrent] = useState<TeamDeskPalette>(getStoredPalette);
+	const [current, setCurrent] = useState<TeamDeskPalette>(getActivePalette);
 	const choose = (palette: TeamDeskPalette) => {
 		setCurrent(palette);
 		setPalette(palette);

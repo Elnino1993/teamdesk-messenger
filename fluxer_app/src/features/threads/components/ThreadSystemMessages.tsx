@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import {Divider} from '@app/features/channel/components/ChannelDivider';
 import {resolveChannelIcon} from '@app/features/channel/components/ChannelIcon';
 import {Message as MessageComponent} from '@app/features/channel/components/ChannelMessage';
 import {SearchResultMessageList} from '@app/features/channel/components/SearchResultMessageList';
@@ -16,6 +15,7 @@ import messageStyles from '@app/features/theme/styles/Message.module.css';
 import {openThreadFromEvent, preventShiftSelection} from '@app/features/threads/commands/ThreadNavigation';
 import styles from '@app/features/threads/components/ThreadSystemMessages.module.css';
 import ChannelThreads from '@app/features/threads/state/ChannelThreads';
+import {TeamDeskThreadSummary} from '@app/features/teamdesk/TeamDeskThreadSummary';
 import * as D from '@app/features/threads/utils/ThreadMessageDescriptors';
 import {ChannelTypes, MessagePreviewContext} from '@fluxer/constants/src/ChannelConstants';
 import {useLingui} from '@lingui/react/macro';
@@ -94,7 +94,7 @@ function getShownStarter(message: Message) {
 }
 
 export const ThreadStarterDivider = observer(({message}: {message: Message}) =>
-	getShownStarter(message) ? <Divider spacing={8} data-flx="threads.thread-starter-divider.divider" /> : null,
+	getShownStarter(message) ? <TeamDeskThreadSummary threadId={message.channelId} /> : null,
 );
 
 export const ThreadStarterMessage = observer(({message}: {message: Message}) => {

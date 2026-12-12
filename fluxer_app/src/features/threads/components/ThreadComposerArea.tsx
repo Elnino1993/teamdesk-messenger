@@ -71,7 +71,7 @@ export const ThreadComposerArea = observer(({thread}: {thread: Channel}) => {
 			)}
 			<ChannelTextarea
 				channel={thread}
-				placeholder={post ? i18n._(PostD.SEND_MESSAGE_IN_POST_DESCRIPTOR, {name: thread.name ?? ''}) : undefined}
+				placeholder={post ? i18n._(PostD.SEND_MESSAGE_IN_POST_DESCRIPTOR, {name: thread.name ?? ''}) : 'Ответить в треде…'}
 				data-flx="threads.thread-composer-area.channel-textarea"
 			/>
 		</>

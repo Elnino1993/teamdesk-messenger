@@ -692,9 +692,10 @@ class Accessibility {
 	mobileGifAutoPlayValue = false;
 	mobileAnimateEmojiValue = true;
 	autoSendKlipyGifs = true;
-	showGifButton = true;
-	showMemesButton = true;
-	showStickersButton = true;
+	// TeamDesk: GIFs, saved media and stickers are tabs of the emoji picker, the composer stays short
+	showGifButton = false;
+	showMemesButton = false;
+	showStickersButton = false;
 	showEmojiButton = true;
 	showMediaFavoriteButton = true;
 	showMediaDownloadButton = true;
