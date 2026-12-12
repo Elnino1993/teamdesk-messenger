@@ -83,7 +83,7 @@ function authenticatedRuntimeHasDiscovery(): boolean {
 
 const YouPage = createNamedLoadableComponent<AppRouteComponentProps>({
 	displayName: 'YouPage',
-	load: async () => (await import('@app/features/app/components/pages/YouPage')).YouPage,
+	load: async () => (await import('@app/features/teamdesk/pages/TeamDeskMobile')).MobileProfilePage,
 });
 const GuildMembersPage = createNamedLoadableComponent<AppRouteComponentProps>({
 	displayName: 'GuildMembersPage',
@@ -95,7 +95,7 @@ const BookmarksBottomSheet = createNamedLoadableComponent<AppRouteComponentProps
 });
 const NotificationsPage = createNamedLoadableComponent<AppRouteComponentProps>({
 	displayName: 'NotificationsPage',
-	load: async () => (await import('@app/features/notification/components/pages/NotificationsPage')).NotificationsPage,
+	load: async () => (await import('@app/features/teamdesk/pages/TeamDeskMobile')).MobileNotificationsPage,
 });
 const PlutoniumPageLayout = createNamedLoadableComponent<AppRouteComponentProps>({
 	displayName: 'PlutoniumPageLayout',

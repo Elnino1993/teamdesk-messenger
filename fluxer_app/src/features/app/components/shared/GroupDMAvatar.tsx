@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import * as ChannelUtils from '@app/features/channel/utils/ChannelUtils';
+import {initialsOf} from '@app/features/teamdesk/TeamDeskInitials';
 import i18n from '@app/app/I18n';
 import styles from '@app/features/app/components/shared/GroupDMAvatar.module.css';
 import {getStatusTypeLabel} from '@app/features/app/constants/AppConstants';
 import type {Channel} from '@app/features/channel/models/Channel';
-import {getGroupDMAccentColor} from '@app/features/channel/utils/GroupDMColorUtils';
 import Presence from '@app/features/presence/state/Presence';
 import TransientPresence from '@app/features/presence/state/TransientPresence';
 import {remFromPx} from '@app/features/theme/layout/RemFromPx';
@@ -17,7 +18,6 @@ import {
 	TYPING_DOT_SIZE_RATIO,
 } from '@app/features/ui/constants/TypingConstants';
 import {Tooltip} from '@app/features/ui/tooltip/Tooltip';
-import Users from '@app/features/user/state/Users';
 import * as AvatarUtils from '@app/features/user/utils/AvatarUtils';
 import type {MediaProxyImageSize} from '@fluxer/constants/src/MediaProxyImageSizes';
 import type {StatusType} from '@fluxer/constants/src/StatusConstants';
@@ -25,10 +25,9 @@ import {isOfflineStatus, StatusTypes} from '@fluxer/constants/src/StatusConstant
 import type {I18n} from '@lingui/core';
 import {msg} from '@lingui/core/macro';
 import {useLingui} from '@lingui/react/macro';
-import {UsersIcon} from '@phosphor-icons/react';
 import {observer} from 'mobx-react-lite';
 import type React from 'react';
-import {useId, useMemo} from 'react';
+import {useId, } from 'react';
 
 const STATUS_DESCRIPTOR = msg({message: '{effectiveStatusLabel} status'});
 const TYPING_STATUS_DESCRIPTOR = msg({message: 'Typing indicator, status: {effectiveStatusLabel}'});
@@ -220,59 +219,12 @@ interface GroupDMAvatarProps {
 	statusOverride?: StatusType | null;
 }
 
-interface AvatarPosition {
-	top: number;
-	left: number;
-	avatarSize: number;
-}
 
-function getAvatarPosition(count: number, index: number, size: number): AvatarPosition {
-	let top = 0;
-	let left = 0;
-	let avatarSize = size;
-	if (count === 2) {
-		const ratio = 0.7;
-		avatarSize = size * ratio;
-		const verticalInset = Math.min(size * 0.06, avatarSize * 0.18);
-		if (index === 0) {
-			top = verticalInset;
-			left = 0;
-		} else {
-			top = size - avatarSize - verticalInset;
-			left = size - avatarSize;
-		}
-		return {top, left, avatarSize};
-	}
-	if (count === 3) {
-		const ratio = 0.68;
-		avatarSize = size * ratio;
-		const verticalInset = Math.min(size * 0.04, avatarSize * 0.12);
-		const topRowTop = verticalInset;
-		const bottomRowTop = size - avatarSize - verticalInset;
-		const topLeft = 0;
-		const topRight = size - avatarSize;
-		const bottomCenter = (size - avatarSize) / 2;
-		if (index === 0) {
-			top = topRowTop;
-			left = topLeft;
-		} else if (index === 1) {
-			top = topRowTop;
-			left = topRight;
-		} else {
-			top = bottomRowTop;
-			left = bottomCenter;
-		}
-		return {top, left, avatarSize};
-	}
-	return {top: 0, left: 0, avatarSize: size};
-}
 
 export const GroupDMAvatar: React.FC<GroupDMAvatarProps> = observer(
 	({channel, size, isTyping = false, disableStatusIndicator = false, statusOverride}) => {
 		const {i18n} = useLingui();
-		const currentUser = Users.currentUser;
 		const iconUrl = AvatarUtils.getChannelIconURL({id: channel.id, icon: channel.icon});
-		const accentColor = useMemo(() => getGroupDMAccentColor(channel.id), [channel.id]);
 		const shouldShowStatusIndicator = !disableStatusIndicator;
 		const status = shouldShowStatusIndicator ? (statusOverride ?? computeGroupStatus(channel)) : null;
 		const statusForIndicator = status != null && !isOfflineStatus(status) ? status : null;
@@ -337,141 +289,25 @@ export const GroupDMAvatar: React.FC<GroupDMAvatarProps> = observer(
 				</div>
 			);
 		}
-		if (channel.recipientIds.length === 0) {
-			const shouldRenderStatusDot = shouldShowStatusIndicator && statusForIndicator != null;
-			const statusDot =
-				statusForIndicator != null && shouldRenderStatusDot
-					? renderGroupStatusDot(statusForIndicator, size, shouldShowTypingIndicator, i18n)
-					: null;
-			return (
-				<div
-					className={styles.defaultIconContainer}
-					style={{
-						width: remFromPx(size),
-						height: remFromPx(size),
-						backgroundColor: accentColor,
-					}}
-					data-flx="app.group-dm-avatar.default-icon-container"
-				>
-					<UsersIcon
-						weight="fill"
-						className={styles.defaultIcon}
-						style={{width: remFromPx(size * 0.5), height: remFromPx(size * 0.5)}}
-						data-flx="app.group-dm-avatar.default-icon"
-					/>
-					{statusDot}
-				</div>
-			);
-		}
-		const displayRecipientIds =
-			channel.recipientIds.length === 1 && currentUser
-				? [channel.recipientIds[0], currentUser.id]
-				: channel.recipientIds.slice(0, 3);
-		const count = displayRecipientIds.length;
-		const clusterSize = count === 3 ? Math.min(size, 32) : size;
-		const layout = getAvatarStatusLayout(clusterSize);
-		const shouldRenderStatusDot = shouldShowStatusIndicator && statusForIndicator != null;
-		const statusDot =
-			statusForIndicator != null && shouldRenderStatusDot
-				? renderGroupStatusDot(statusForIndicator, clusterSize, shouldShowTypingIndicator, i18n)
-				: null;
-		const avatarBorderSize = 2;
+		const name = ChannelUtils.getDMDisplayName(channel);
 		return (
-			<div
-				className={styles.multiAvatarContainer}
-				style={{width: remFromPx(clusterSize), height: remFromPx(clusterSize)}}
-				data-flx="app.group-dm-avatar.multi-avatar-container"
+			<span
+				style={{
+					display: 'grid',
+					placeItems: 'center',
+					flex: 'none',
+					width: remFromPx(size),
+					height: remFromPx(size),
+					borderRadius: remFromPx(Math.round(size * 0.32)),
+					background: '#8a5a2e',
+					color: '#fff',
+					fontSize: remFromPx(Math.round(size * 0.36)),
+					fontWeight: 600,
+				}}
+				aria-hidden="true"
 			>
-				<svg
-					viewBox={`0 0 ${clusterSize} ${clusterSize}`}
-					style={{position: 'absolute', inset: 0, overflow: 'visible'}}
-					aria-hidden
-					role="presentation"
-					data-flx="app.group-dm-avatar.presentation"
-				>
-					<defs data-flx="app.group-dm-avatar.defs--2">
-						{displayRecipientIds.map((userId, index) => {
-							const {top, left, avatarSize} = getAvatarPosition(count, index, clusterSize);
-							const avatarMaskId = `${groupMaskId}-avatar-${index}`;
-							const cx = left + avatarSize / 2;
-							const cy = top + avatarSize / 2;
-							const r = avatarSize / 2;
-							const cutouts: Array<React.ReactNode> = [];
-							for (let j = index + 1; j < displayRecipientIds.length; j++) {
-								const otherPos = getAvatarPosition(count, j, clusterSize);
-								const otherCx = otherPos.left + otherPos.avatarSize / 2;
-								const otherCy = otherPos.top + otherPos.avatarSize / 2;
-								const otherR = otherPos.avatarSize / 2 + avatarBorderSize;
-								cutouts.push(
-									<circle
-										key={`cutout-${j}`}
-										cx={otherCx}
-										cy={otherCy}
-										r={otherR}
-										fill="black"
-										data-flx="app.group-dm-avatar.circle--3"
-									/>,
-								);
-							}
-							const isBottomRight = (count === 2 && index === 1) || (count === 3 && index === 2);
-							if (shouldRenderStatusDot && isBottomRight && layout.supportsStatus) {
-								if (shouldShowTypingIndicator) {
-									cutouts.push(...renderTypingCutouts(layout));
-								} else if (layout.cutoutRadius > 0) {
-									cutouts.push(
-										<circle
-											key="status-cutout"
-											cx={layout.cutoutCx}
-											cy={layout.cutoutCy}
-											r={layout.cutoutRadius}
-											fill="black"
-											data-flx="app.group-dm-avatar.circle--4"
-										/>,
-									);
-								}
-							}
-							return (
-								<mask
-									key={userId}
-									id={avatarMaskId}
-									maskUnits="userSpaceOnUse"
-									x={0}
-									y={0}
-									width={clusterSize}
-									height={clusterSize}
-									data-flx="app.group-dm-avatar.mask--2"
-								>
-									<circle cx={cx} cy={cy} r={r} fill="white" data-flx="app.group-dm-avatar.circle--5" />
-									{cutouts}
-								</mask>
-							);
-						})}
-					</defs>
-					{displayRecipientIds.map((userId, index) => {
-						const user = Users.getUser(userId);
-						const {top, left, avatarSize} = getAvatarPosition(count, index, clusterSize);
-						const avatarMaskId = `${groupMaskId}-avatar-${index}`;
-						const avatarUrl = user
-							? AvatarUtils.getUserAvatarURL({id: user.id, avatar: user.avatar})
-							: AvatarUtils.getDefaultAvatarURL(userId);
-						return (
-							<image
-								key={userId}
-								href={avatarUrl}
-								x={left}
-								y={top}
-								width={avatarSize}
-								height={avatarSize}
-								mask={`url(#${avatarMaskId})`}
-								preserveAspectRatio="xMidYMid slice"
-								clipPath={`circle(${avatarSize / 2}px at ${avatarSize / 2}px ${avatarSize / 2}px)`}
-								data-flx="app.group-dm-avatar.image--2"
-							/>
-						);
-					})}
-				</svg>
-				{statusDot}
-			</div>
+				{initialsOf(name.replaceAll(',', ' '))}
+			</span>
 		);
 	},
 );

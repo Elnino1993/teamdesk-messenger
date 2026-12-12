@@ -12,7 +12,7 @@ import {observer} from 'mobx-react-lite';
 import type React from 'react';
 
 /** Text channels have no call of their own: the buttons join the space's first voice channel. */
-export const TeamDeskChannelCalls: React.FC<{channel: Channel}> = observer(({channel}) => {
+export const TeamDeskChannelCalls: React.FC<{channel: Channel; voiceOnly?: boolean}> = observer(({channel, voiceOnly}) => {
 	const guildId = channel.guildId;
 	if (!guildId) return null;
 	const voice = Channels.getGuildChannels(guildId)
@@ -28,7 +28,9 @@ export const TeamDeskChannelCalls: React.FC<{channel: Channel}> = observer(({cha
 	return (
 		<>
 			<ChannelHeaderIcon icon={PhoneIcon} label={`Созвон: ${voice.name ?? ''}`} isSelected={inside} onClick={join(false)} />
-			<ChannelHeaderIcon icon={VideoCameraIcon} label={`Созвон с видео: ${voice.name ?? ''}`} onClick={join(true)} />
+			{!voiceOnly && (
+				<ChannelHeaderIcon icon={VideoCameraIcon} label={`Созвон с видео: ${voice.name ?? ''}`} onClick={join(true)} />
+			)}
 		</>
 	);
 });

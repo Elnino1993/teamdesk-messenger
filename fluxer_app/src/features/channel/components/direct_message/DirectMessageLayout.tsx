@@ -5,12 +5,11 @@ import {MobileChatPane} from '@app/features/app/components/layout/MobileChatPage
 import RuntimeConfig from '@app/features/app/state/RuntimeConfig';
 import {DMChannelView} from '@app/features/channel/components/channel_view/DMChannelView';
 import styles from '@app/features/channel/components/direct_message/DirectMessageLayout.module.css';
-import {DMFriendsView} from '@app/features/channel/components/direct_message/DMFriendsView';
 import {EmptyStateView} from '@app/features/channel/components/friends/EmptyStateView';
 import {DIRECT_MESSAGES_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors';
 import {RecentMentionsPage} from '@app/features/messaging/components/pages/RecentMentionsPage';
-import {SavedMessagesPage} from '@app/features/messaging/components/pages/SavedMessagesPage';
 import {useLocation, useParams} from '@app/features/platform/components/router/RouterReact';
+import {FriendsPage, SavedPage} from '@app/features/teamdesk/pages/TeamDeskPages';
 import {TeamDeskInbox} from '@app/features/teamdesk/TeamDeskInbox';
 import MobileLayout from '@app/features/ui/state/MobileLayout';
 import Users from '@app/features/user/state/Users';
@@ -46,7 +45,7 @@ export const DMLayout = observer(({children}: DMLayoutProps) => {
 	const viewAccountKey = Users.viewAccountKey;
 	const renderContent = () => {
 		if (location.pathname === Routes.BOOKMARKS) {
-			return <SavedMessagesPage data-flx="channel.direct-message.dm-layout.render-content.saved-messages-page" />;
+			return <SavedPage />;
 		}
 		if (location.pathname === Routes.MENTIONS) {
 			return <RecentMentionsPage data-flx="channel.direct-message.dm-layout.render-content.recent-mentions-page" />;
@@ -72,7 +71,7 @@ export const DMLayout = observer(({children}: DMLayoutProps) => {
 			) : null;
 		}
 		return (
-			<DMFriendsView key={viewAccountKey} data-flx="channel.direct-message.dm-layout.render-content.dm-friends-view" />
+			<FriendsPage key={viewAccountKey} />
 		);
 	};
 	if (isVoiceCallFullscreenActive) {

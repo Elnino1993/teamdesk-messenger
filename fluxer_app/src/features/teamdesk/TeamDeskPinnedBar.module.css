@@ -10,3 +10,4 @@
 .icon { width: 15px; height: 15px; flex: none; color: var(--text-link); }
 .label { flex: none; font-weight: 600; color: var(--text-link); }
 .text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-primary); }
+.offline { padding: 7px; background: #f5c26b; color: #2b1d00; font-size: 13.5px; font-weight: 600; line-height: 1.35; text-align: center; }

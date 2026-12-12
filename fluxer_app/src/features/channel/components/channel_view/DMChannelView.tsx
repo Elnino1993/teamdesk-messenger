@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import {CallLayout} from '@app/features/teamdesk/calls/TeamDeskCall';
+import {GroupPanel} from '@app/features/teamdesk/pages/TeamDeskMobile';
 import {TeamDeskPinnedBar} from '@app/features/teamdesk/TeamDeskPinnedBar';
 import {
 	AccountGateBarrier,
@@ -10,9 +12,8 @@ import {
 import {ChannelChatLayout} from '@app/features/channel/components/ChannelChatLayout';
 import {ChannelHeader} from '@app/features/channel/components/ChannelHeader';
 import styles from '@app/features/channel/components/ChannelIndexPage.module.css';
-import {ChannelMembers} from '@app/features/channel/components/ChannelMembers';
 import {Messages} from '@app/features/channel/components/ChannelMessages';
-import {ChannelSearchResults} from '@app/features/channel/components/ChannelSearchResults';
+import {ChatSearchPanel} from '@app/features/teamdesk/search/TeamDeskSearch';
 import {ChannelTextarea} from '@app/features/channel/components/ChannelTextarea';
 import {ChannelCompactCallSurface} from '@app/features/channel/components/channel_view/ChannelCompactCallSurface';
 import {ChannelViewScaffold} from '@app/features/channel/components/channel_view/ChannelViewScaffold';
@@ -106,9 +107,6 @@ export const DMChannelView = observer(({channelId}: DMChannelViewProps) => {
 		isSearchActive,
 		handleSearchClose,
 		handleSearchSubmit,
-		searchRefreshKey,
-		activeSearchQuery,
-		activeSearchSegments,
 	} = searchState;
 	const {enabled: isMobileLayout} = MobileLayout;
 	const isSearchPanelVisible = isSearchActive && !isMobileLayout;
@@ -120,7 +118,8 @@ export const DMChannelView = observer(({channelId}: DMChannelViewProps) => {
 	const call = callHeaderState.call;
 	const isInCallVariant = callHeaderState.controlsVariant === 'inCall';
 	const showCompactVoiceView = isInCallVariant && callHeaderState.isDeviceInRoomForChannelCall;
-	const memberListDefaultHiddenForChannel = Boolean(isGroupDM && showCompactVoiceView);
+	// members stay hidden until asked for, as in the approved design
+	const memberListDefaultHiddenForChannel = isGroupDM;
 	const isMemberListVisible = useMemberListVisible({
 		channelId: currentChannelId,
 		defaultHiddenForChannel: memberListDefaultHiddenForChannel,
@@ -361,6 +360,7 @@ export const DMChannelView = observer(({channelId}: DMChannelViewProps) => {
 		/>
 	);
 	const channelGridClassName = clsx(
+		!isGroupDM && 'td-direct',
 		showCallBackground && styles.channelGridVoiceCallActive,
 		isCompactCallChatSuppressed && styles.channelGridVoiceCallExpanded,
 	);
@@ -548,22 +548,50 @@ export const DMChannelView = observer(({channelId}: DMChannelViewProps) => {
 			data-flx="channel.channel-view.dm-channel-view.channel-chat-layout"
 		/>
 	);
+	if (showCompactVoiceView && !isMobileLayout && !isCallPoppedOut) {
+		return (
+			<ChannelViewScaffold
+				className={clsx(styles.channelGridVoiceCallActive, styles.channelGridVoiceCallExpanded, styles.stageGrid)}
+				header={
+					<CallLayout
+						channel={channel}
+						surface={
+							<ChannelCompactCallSurface
+								channel={channel}
+								isExpanded={true}
+								onToggleExpanded={handleToggleCompactCallExpanded}
+								unreadCount={compactCallUnreadCount}
+								avatarFallback={
+									call && (
+										<CallParticipantsRow
+										call={call}
+										channel={channel}
+										participantAvatarEntries={participantAvatarEntries}
+										className={dmStyles.compactCallParticipantsRow}
+									/>
+									)
+								}
+								onFullscreenRequest={handleOpenVoiceCallFullscreenView}
+							/>
+						}
+						messages={channelMessages}
+						textarea={channelTextarea}
+					/>
+				}
+				chatArea={null}
+				chatAreaInert={true}
+			/>
+		);
+	}
 	let sidePanel: ReactNode;
 	if (isSearchPanelVisible) {
 		sidePanel = (
 			<div className={styles.searchPanel} data-flx="channel.channel-view.dm-channel-view.search-panel">
-				<ChannelSearchResults
-					channel={channel}
-					searchQuery={activeSearchQuery}
-					searchSegments={activeSearchSegments}
-					refreshKey={searchRefreshKey}
-					onClose={() => searchState.setIsSearchActive(false)}
-					data-flx="channel.channel-view.dm-channel-view.channel-search-results"
-				/>
+				<ChatSearchPanel key={channel.id} channel={channel} onClose={searchState.handleSearchClose} />
 			</div>
 		);
 	} else if (shouldRenderMemberList) {
-		sidePanel = <ChannelMembers channel={channel} data-flx="channel.channel-view.dm-channel-view.channel-members" />;
+		sidePanel = <GroupPanel channel={channel} />;
 	} else {
 		sidePanel = null;
 	}

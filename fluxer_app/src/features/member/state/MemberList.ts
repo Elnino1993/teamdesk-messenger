@@ -68,11 +68,8 @@ class MemberList {
 	}
 
 	isMembersVisible(options: MemberListVisibilityOptions = {}): boolean {
-		if (!this.isMembersOpen) {
-			return false;
-		}
 		if (!options.defaultHiddenForChannel) {
-			return true;
+			return this.isMembersOpen;
 		}
 		return this.isDefaultHiddenChannelMembersOpen(options.channelId);
 	}

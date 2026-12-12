@@ -1,10 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import {ChatStart, EmptyChannel} from '@app/features/teamdesk/dialogs/TeamDeskCards';
 import {ChannelIcon} from '@app/features/channel/components/ChannelIcon';
 import styles from '@app/features/channel/components/ChannelWelcomeSection.module.css';
-import {DMWelcomeSection} from '@app/features/channel/components/direct_message/DMWelcomeSection';
-import {GroupDMWelcomeSection} from '@app/features/channel/components/direct_message/GroupDMWelcomeSection';
-import {PersonalNotesWelcomeSection} from '@app/features/channel/components/direct_message/PersonalNotesWelcomeSection';
 import type {Channel} from '@app/features/channel/models/Channel';
 import Guilds from '@app/features/guild/state/Guilds';
 import {getPostForum} from '@app/features/forum/utils/ForumChannelUtils';
@@ -24,24 +22,17 @@ export const ChannelWelcomeSection = observer(({channel}: ChannelWelcomeSectionP
 	const recipient = Users.getUser(channel.recipientIds[0]);
 	if (channel.type === ChannelTypes.DM && recipient) {
 		return (
-			<DMWelcomeSection
-				userId={recipient.id}
-				channel={channel}
-				data-flx="channel.channel-welcome-section.dm-welcome-section"
-			/>
+			<ChatStart>Это начало переписки с {recipient.displayName}</ChatStart>
 		);
 	}
 	if (channel.type === ChannelTypes.DM_PERSONAL_NOTES && recipient) {
 		return (
-			<PersonalNotesWelcomeSection
-				userId={recipient.id}
-				data-flx="channel.channel-welcome-section.personal-notes-welcome-section"
-			/>
+			<ChatStart>Здесь можно писать заметки и хранить файлы. Их видите только вы.</ChatStart>
 		);
 	}
 	if (channel.type === ChannelTypes.GROUP_DM) {
 		return (
-			<GroupDMWelcomeSection channel={channel} data-flx="channel.channel-welcome-section.group-dm-welcome-section" />
+			<ChatStart>Это начало группы</ChatStart>
 		);
 	}
 	if (channel.isThread()) {
@@ -49,6 +40,8 @@ export const ChannelWelcomeSection = observer(({channel}: ChannelWelcomeSectionP
 		if (getPostForum(channel) === undefined) return null;
 		return <ThreadWelcomeSection thread={channel} data-flx="channel.channel-welcome-section.thread-welcome-section" />;
 	}
+	if (channel.isVoiceLike()) return null;
+	if (channel.type === ChannelTypes.GUILD_TEXT) return <EmptyChannel channel={channel} />;
 	const channelDisplayName = `#${channel.name ?? ''}`;
 	const visitor = Users.currentUser;
 	const visitHistoryLimited =

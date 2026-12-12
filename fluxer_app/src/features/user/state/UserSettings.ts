@@ -11,7 +11,6 @@ import {
 	selectEffectiveGifAutoPlay,
 } from '@app/features/accessibility/state/MotionPreferencesMachine';
 import {Endpoints} from '@app/features/app/constants/Endpoints';
-import RuntimeConfig from '@app/features/app/state/RuntimeConfig';
 import {isDateOfBirthStepOpen, whenDateOfBirthStepClosed} from '@app/features/auth/state/DateOfBirthStep';
 import {resolveRetryAfterMs} from '@app/features/messaging/utils/RetryAfterUtils';
 import {AccountScopedWork} from '@app/features/platform/state/AccountScopedWork';
@@ -24,7 +23,6 @@ import {failureCode} from '@app/features/platform/utils/ResponseInspection';
 import LocalPresence, {setLocalPresenceUserSettings} from '@app/features/presence/state/LocalPresence';
 import AccountTheme from '@app/features/theme/state/AccountTheme';
 import MobileLayout from '@app/features/ui/state/MobileLayout';
-import {PRIVACY_SETUP_VERSION} from '@app/features/user/constants/PrivacySetupConstants';
 import {
 	type CustomStatus,
 	normalizeCustomStatus,
@@ -542,13 +540,9 @@ class UserSettingsState {
 		return this.messageDisplayCompact;
 	}
 
+	/** TeamDesk: one plain choice on «Кто может писать» replaces the forced privacy review. */
 	isPrivacySetupPending(): boolean {
-		return (
-			!this.awaitingAccountSettings &&
-			this.privacySetupVersion !== null &&
-			this.privacySetupVersion < PRIVACY_SETUP_VERSION &&
-			!RuntimeConfig.directMessagesDisabled
-		);
+		return false;
 	}
 
 	getCustomStatus(): CustomStatus | null {

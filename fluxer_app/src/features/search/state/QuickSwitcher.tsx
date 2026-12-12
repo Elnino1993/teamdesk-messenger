@@ -92,7 +92,7 @@ function parsePrefix(query: string): ParsedPrefix {
 	return {mode, search: (mode == null ? query : query.slice(1)).trim(), variant: null};
 }
 
-type QuickSwitcherModalModule = typeof import('@app/features/search/components/quick_switcher/QuickSwitcherModal');
+type QuickSwitcherModalModule = typeof import('@app/features/teamdesk/search/SearchWindow');
 
 class QuickSwitcher {
 	private logger = new Logger('QuickSwitcher');
@@ -237,9 +237,7 @@ class QuickSwitcher {
 		this.scope = scope;
 		this.query = '';
 		this.prefixMode = null;
-		if (!MobileLayout.isMobileLayout()) {
-			void this.pushModal();
-		}
+		void this.pushModal();
 		this.watchAccountActivity();
 		try {
 			const {results, selectedIndex} = this.computeResultsForQuery('');
@@ -270,7 +268,7 @@ class QuickSwitcher {
 
 	private loadModal(): Promise<QuickSwitcherModalModule> {
 		this.modalPreloadPromise ??= loadLazyModule(
-			() => import('@app/features/search/components/quick_switcher/QuickSwitcherModal'),
+			() => import('@app/features/teamdesk/search/SearchWindow'),
 		).catch((error) => {
 			this.modalPreloadPromise = null;
 			throw error;
@@ -283,18 +281,18 @@ class QuickSwitcher {
 		try {
 			modalModule = await this.loadModal();
 		} catch (error) {
-			if (this.isOpen && !MobileLayout.isMobileLayout()) {
+			if (this.isOpen) {
 				this.logger.error('Quick switcher modal failed to load', error);
 				this.hide();
 			}
 			return;
 		}
-		if (!this.isOpen || MobileLayout.isMobileLayout()) {
+		if (!this.isOpen) {
 			return;
 		}
-		const {QuickSwitcherModal} = modalModule;
+		const {SearchWindow} = modalModule;
 		ModalCommands.pushWithKey(
-			modal(() => <QuickSwitcherModal data-flx="search.quick-switcher.quick-switcher-modal" />),
+			modal(() => <SearchWindow />),
 			QUICK_SWITCHER_OVERLAY_ID,
 		);
 	}
@@ -324,9 +322,7 @@ class QuickSwitcher {
 		}
 		this.isFetchingMembersInBackground = false;
 		this.memberSearchResults = [];
-		if (!MobileLayout.isMobileLayout()) {
-			ModalCommands.popWithKey(QUICK_SWITCHER_OVERLAY_ID);
-		}
+		ModalCommands.popWithKey(QUICK_SWITCHER_OVERLAY_ID);
 	}
 
 	private watchAccountActivity(): void {

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import Channels from '@app/features/channel/state/Channels';
 import type {Channel} from '@app/features/channel/models/Channel';
 import Guilds from '@app/features/guild/state/Guilds';
 import GuildMembers from '@app/features/member/state/GuildMembers';
@@ -19,7 +20,9 @@ function members(count: number): string {
 /** Second line of the chat header: who is here. */
 export const TeamDeskHeaderSubtitle: React.FC<{channel: Channel}> = observer(({channel}) => {
 	let text: string | null = null;
-	if (channel.guildId) {
+	if (channel.isThread()) {
+		text = `#${Channels.getChannel(channel.parentId ?? '')?.name ?? ''}`;
+	} else if (channel.guildId) {
 		const guild = Guilds.getGuild(channel.guildId);
 		const count = Math.max(guild?.memberCount ?? 0, GuildMembers.getMemberCount(channel.guildId));
 		text = count > 0 ? members(count) : null;

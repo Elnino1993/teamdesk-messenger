@@ -79,11 +79,11 @@ import {
 	CAMERA_BUFFERING_DESCRIPTOR,
 	CAMERA_HIDDEN_DESCRIPTOR,
 	CONNECTION_DESCRIPTOR,
-	DESKTOP_DEVICE_DESCRIPTOR,
+	
 	getSourceDataAttr,
 	isCameraSource,
 	logger,
-	MOBILE_DEVICE_DESCRIPTOR,
+	
 	MUTED_DESCRIPTOR,
 	PARTICIPANT_OPTIONS_FOR_DESCRIPTOR,
 	PREVIEW_PAUSED_TO_SAVE_RESOURCES_DESCRIPTOR,
@@ -157,10 +157,11 @@ import {msg, plural} from '@lingui/core/macro';
 import {useLingui} from '@lingui/react/macro';
 import {isTrackReference, useParticipantTile, VideoTrack} from '@livekit/components-react';
 import {
-	DesktopIcon,
-	DeviceMobileIcon,
+	
+	
 	DotsThreeIcon,
 	EyeIcon,
+	MicrophoneIcon,
 	MicrophoneSlashIcon,
 	MonitorIcon,
 	PauseIcon,
@@ -248,6 +249,8 @@ function hasMultipleConnectionsForCurrentUser(
 	}
 	return false;
 }
+
+const autoOpenedStreams = new Set<string>();
 
 const VoiceParticipantTileInner = observer(function VoiceParticipantTileInner({
 	trackRef,
@@ -791,6 +794,14 @@ const VoiceParticipantTileInner = observer(function VoiceParticipantTileInner({
 		},
 		[identity, startWatching],
 	);
+	// TeamDesk: a shared screen opens by itself, once. Whoever closes it is not asked again.
+	useEffect(() => {
+		if (!isScreenShare || isOwnScreenShare || isWatching || isInsideTilePopout) return;
+		if (VoiceCallLayout.pinnedParticipantIdentity !== null || isStageChannelId(MediaEngine.channelId)) return;
+		if (autoOpenedStreams.has(streamKey)) return;
+		autoOpenedStreams.add(streamKey);
+		handleWatch();
+	}, [handleWatch, isInsideTilePopout, isOwnScreenShare, isScreenShare, isWatching, streamKey]);
 	const handleTileClick = useCallback(() => {
 		if (isInsideTilePopout) return;
 		if (showWatchStreamOverlay) {
@@ -1466,28 +1477,8 @@ const VoiceParticipantTileInner = observer(function VoiceParticipantTileInner({
 											/>
 										</Tooltip>
 									)}
-									{!isStageChannelId(MediaEngine.channelId) && (
-										<Tooltip
-											text={
-												voiceState?.is_mobile ? i18n._(MOBILE_DEVICE_DESCRIPTOR) : i18n._(DESKTOP_DEVICE_DESCRIPTOR)
-											}
-											position="top"
-											data-flx="voice.voice-participant-tile.voice-participant-tile-inner.tooltip--4"
-										>
-											{voiceState?.is_mobile ? (
-												<DeviceMobileIcon
-													weight="bold"
-													className={styles.participantIconWhite}
-													data-flx="voice.voice-participant-tile.voice-participant-tile-inner.participant-icon-white"
-												/>
-											) : (
-												<DesktopIcon
-													weight="bold"
-													className={styles.participantIconWhite}
-													data-flx="voice.voice-participant-tile.voice-participant-tile-inner.participant-icon-white--2"
-												/>
-											)}
-										</Tooltip>
+									{!isStageChannelId(MediaEngine.channelId) && !isMuteStatusVisible && (
+										<MicrophoneIcon className={styles.participantIconWhite} aria-hidden={true} />
 									)}
 								</div>
 								<div
@@ -1504,6 +1495,7 @@ const VoiceParticipantTileInner = observer(function VoiceParticipantTileInner({
 											data-flx="voice.voice-participant-tile.voice-participant-tile-inner.participant-name-text"
 										>
 											{participantDisplayName}
+											{isLocalParticipant && !isStageTile && ' · вы'}
 										</span>
 									</Tooltip>
 									{connectionId && VoiceSettings.showVoiceConnectionId && !isStageChannelId(MediaEngine.channelId) && (

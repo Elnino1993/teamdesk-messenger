@@ -15,15 +15,15 @@ import {
 } from '@app/features/app/hooks/useSkeletonLayoutMemoryCapture';
 import RuntimeConfig from '@app/features/app/state/RuntimeConfig';
 import {ChannelDetailsBottomSheet} from '@app/features/channel/components/bottomsheets/ChannelDetailsBottomSheet';
-import {ChannelSearchBottomSheet} from '@app/features/channel/components/bottomsheets/ChannelSearchBottomSheet';
+import {ChatSearchPanel} from '@app/features/teamdesk/search/TeamDeskSearch';
 import styles from '@app/features/channel/components/ChannelHeader.module.css';
 import {CHANNEL_HEADER_DM_AVATAR_SIZE_PX} from '@app/features/channel/components/ChannelHeaderMetrics';
 import {ChannelIcon} from '@app/features/channel/components/ChannelIcon';
 import {UserTag} from '@app/features/channel/components/ChannelUserTag';
 import {
-	ADD_FRIENDS_TO_GROUP_DESCRIPTOR,
+	
 	CHANNEL_ACTIONS_DESCRIPTOR,
-	CREATE_GROUP_DM_DESCRIPTOR,
+	
 	EDIT_GROUP_DETAILS_DESCRIPTOR,
 	HIDE_MEMBERS_DESCRIPTOR,
 	MEMBERS_LIST_UNAVAILABLE_AT_THIS_SCREEN_WIDTH_DESCRIPTOR,
@@ -60,9 +60,7 @@ import {
 	StaffToolsButton,
 } from '@app/features/channel/components/channel_header_components/UtilityButtons';
 import {useChannelSearchState} from '@app/features/channel/components/channel_view/useChannelSearchState';
-import {MessageSearchBar} from '@app/features/channel/components/message_search_bar/MessageSearchBar';
 import {ChannelTopicModal} from '@app/features/channel/components/modals/ChannelTopicModal';
-import {CreateDMModal} from '@app/features/channel/components/modals/CreateDMModal';
 import {EditGroupModal} from '@app/features/channel/components/modals/EditGroupModal';
 import type {Channel} from '@app/features/channel/models/Channel';
 import {isGroupDmFull} from '@app/features/channel/utils/GroupDmUtils';
@@ -78,7 +76,6 @@ import {
 	REMOVE_FROM_FAVORITES_DESCRIPTOR,
 } from '@app/features/i18n/utils/CommonMessageDescriptors';
 import {isKeyboardActivationKey} from '@app/features/input/utils/KeyboardUtils';
-import type {LexicalSearchInputHandle} from '@app/features/lexical/search/LexicalSearchInput';
 import {useCanFitMemberList} from '@app/features/member/hooks/useMemberListVisible';
 import MemberList from '@app/features/member/state/MemberList';
 import * as FavoritesCommands from '@app/features/messaging/commands/FavoritesCommands';
@@ -90,7 +87,6 @@ import * as RouterUtils from '@app/features/navigation/utils/RouterUtils';
 import {goBackOr} from '@app/features/platform/components/router/NavigationAdapter';
 import {useLocation} from '@app/features/platform/components/router/RouterReact';
 import {ComponentBus} from '@app/features/platform/utils/ComponentBus';
-import {AddFriendsToGroupModal} from '@app/features/relationship/components/modals/AddFriendsToGroupModal';
 import Relationships from '@app/features/relationship/state/Relationships';
 import type {SearchSegment} from '@app/features/search/utils/SearchSegmentManager';
 import {remFromPx} from '@app/features/theme/layout/RemFromPx';
@@ -127,7 +123,7 @@ import {StatusAwareAvatar} from '@app/features/ui/components/StatusAwareAvatar';
 import FocusRing from '@app/features/ui/focus_ring/FocusRing';
 import {useContextMenuTrigger} from '@app/features/ui/hooks/useContextMenuTrigger';
 import {useTextOverflow} from '@app/features/ui/hooks/useTextOverflow';
-import {ArrowLeftIcon, CaretRightIcon} from '@app/features/ui/icons/DirectionalIcons';
+import {ArrowLeftIcon, } from '@app/features/ui/icons/DirectionalIcons';
 import ContextMenuState, {isContextMenuNodeTarget} from '@app/features/ui/state/ContextMenu';
 import MobileLayout from '@app/features/ui/state/MobileLayout';
 import PopoutState from '@app/features/ui/state/Popout';
@@ -150,12 +146,13 @@ import {
 	PencilIcon,
 	PhoneIcon,
 	StarIcon,
-	UserPlusIcon,
+	
 	UsersIcon,
 	VideoCameraIcon,
 } from '@phosphor-icons/react';
 import {clsx} from 'clsx';
 import {observer} from 'mobx-react-lite';
+import {createPortal} from 'react-dom';
 import type React from 'react';
 import {useCallback, useEffect, useRef, useState} from 'react';
 
@@ -187,32 +184,6 @@ const MORE_CLASSES = [
 	styles.more9,
 	styles.more10,
 ];
-const SEARCH_MEDIUM_CLASSES: Record<number, string> = {
-	2: styles.searchMedium2,
-	3: styles.searchMedium3,
-	4: styles.searchMedium4,
-	5: styles.searchMedium5,
-	6: styles.searchMedium6,
-	7: styles.searchMedium7,
-	8: styles.searchMedium8,
-	9: styles.searchMedium9,
-	10: styles.searchMedium10,
-	11: styles.searchMedium11,
-	12: styles.searchMedium12,
-};
-const SEARCH_FULL_CLASSES: Record<number, string> = {
-	5: styles.searchFull5,
-	6: styles.searchFull6,
-	7: styles.searchFull7,
-	8: styles.searchFull8,
-	9: styles.searchFull9,
-	10: styles.searchFull10,
-	11: styles.searchFull11,
-	12: styles.searchFull12,
-	13: styles.searchFull13,
-	14: styles.searchFull14,
-	15: styles.searchFull15,
-};
 
 interface ChannelHeaderProps {
 	channel?: Channel;
@@ -236,7 +207,6 @@ export const ChannelHeader = observer(
 		voiceCallHeaderSupplement = null,
 		showMembersToggle = false,
 		showPins = true,
-		onSearchSubmit,
 		onSearchClose,
 		isSearchResultsOpen,
 		forceVoiceCallStyle = false,
@@ -275,8 +245,8 @@ export const ChannelHeader = observer(
 			searchSegments,
 			isSearchActive,
 			handleSearchInputChange: updateSearchInput,
-			handleSearchSubmit: submitSearch,
 			handleSearchClose: closeSearch,
+			setIsSearchActive,
 		} = useChannelSearchState(channel);
 		const latestSearchQueryRef = useRef('');
 		const latestSearchSegmentsRef = useRef<Array<SearchSegment>>([]);
@@ -310,8 +280,14 @@ export const ChannelHeader = observer(
 				onVoiceCallChromePinChange?.(false);
 			};
 		}, [onVoiceCallChromePinChange]);
-		const searchInputRef = useRef<LexicalSearchInputHandle>(null);
 		const isSearchResultsVisible = isSearchResultsOpen ?? isSearchActive;
+		useEffect(
+			() =>
+				ComponentBus.subscribe('MESSAGE_SEARCH_OPEN', () => {
+					setIsSearchActive(true);
+				}),
+			[setIsSearchActive],
+		);
 		const dmNameRef = useRef<HTMLSpanElement>(null);
 		const groupDMNameRef = useRef<HTMLSpanElement>(null);
 		const guildChannelNameRef = useRef<HTMLSpanElement>(null);
@@ -334,22 +310,6 @@ export const ChannelHeader = observer(
 		const userProfileLabel = directMessageName
 			? i18n._(OPEN_PROFILE_FOR_DESCRIPTOR, {directMessageName})
 			: i18n._(OPEN_DIRECT_MESSAGE_PROFILE_DESCRIPTOR);
-		const handleSearchInputChange = useCallback(
-			(query: string, segments: Array<SearchSegment>) => {
-				updateSearchInput(query, segments);
-				latestSearchQueryRef.current = query;
-				latestSearchSegmentsRef.current = segments;
-			},
-			[updateSearchInput],
-		);
-		const handleSearchSubmit = useCallback(() => {
-			const query = latestSearchQueryRef.current;
-			if (onSearchSubmit) {
-				onSearchSubmit(query, latestSearchSegmentsRef.current);
-				return;
-			}
-			submitSearch(query, latestSearchSegmentsRef.current);
-		}, [onSearchSubmit, submitSearch]);
 		const handleSearchClose = useCallback(() => {
 			updateSearchInput('', []);
 			latestSearchQueryRef.current = '';
@@ -360,20 +320,6 @@ export const ChannelHeader = observer(
 			}
 			closeSearch();
 		}, [updateSearchInput, onSearchClose, closeSearch]);
-		const handleOpenCreateGroupDM = useCallback(() => {
-			if (!channel) return;
-			const initialRecipientIds = Array.from(channel.recipientIds);
-			const excludeChannelId = channel.type === ChannelTypes.GROUP_DM ? channel.id : undefined;
-			ModalCommands.push(
-				modal(() => (
-					<CreateDMModal
-						initialSelectedUserIds={initialRecipientIds}
-						duplicateExcludeChannelId={excludeChannelId}
-						data-flx="channel.channel-header.handle-open-create-group-dm.create-dm-modal"
-					/>
-				)),
-			);
-		}, [channel]);
 		const handleOpenEditGroup = useCallback(() => {
 			if (!channel) return;
 			ModalCommands.push(
@@ -381,17 +327,6 @@ export const ChannelHeader = observer(
 					<EditGroupModal
 						channelId={channel.id}
 						data-flx="channel.channel-header.handle-open-edit-group.edit-group-modal"
-					/>
-				)),
-			);
-		}, [channel]);
-		const handleOpenAddFriendsToGroup = useCallback(() => {
-			if (!channel) return;
-			ModalCommands.push(
-				modal(() => (
-					<AddFriendsToGroupModal
-						channelId={channel.id}
-						data-flx="channel.channel-header.handle-open-add-friends-to-group.add-friends-to-group-modal"
 					/>
 				)),
 			);
@@ -482,9 +417,6 @@ export const ChannelHeader = observer(
 				modal(() => <ChannelTopicModal channelId={channel.id} data-flx="channel.channel-header.channel-topic-modal" />),
 			);
 		}, [channel]);
-		const handleSearchClick = () => {
-			setSearchSheetOpen(true);
-		};
 		const handleContextMenu = useCallback(
 			(event: React.MouseEvent) => {
 				if (channel?.isThread()) {
@@ -715,95 +647,25 @@ export const ChannelHeader = observer(
 			headerTitle = leftContent;
 		} else if (channel) {
 			if (isMobile) {
-				let mobileTitle: React.ReactNode;
-				if (isDM && recipient) {
-					mobileTitle = (
-						<>
-							<StatusAwareAvatar
-								user={recipient}
-								size={CHANNEL_HEADER_DM_AVATAR_SIZE_PX}
-								showOffline={true}
-								data-flx="channel.channel-header.status-aware-avatar"
-							/>
-							<span className={styles.dmNameWrapper} data-flx="channel.channel-header.dm-name-wrapper">
-								<Tooltip
-									text={isDMNameOverflowing && directMessageName ? directMessageName : ''}
-									data-flx="channel.channel-header.tooltip"
-								>
-									<span ref={dmNameRef} className={styles.channelName} data-flx="channel.channel-header.channel-name">
-										{directMessageName}
-									</span>
-								</Tooltip>
-								{isBotDMRecipient && (
-									<UserTag
-										className={styles.userTag}
-										system={recipient.system}
-										data-flx="channel.channel-header.user-tag"
-									/>
-								)}
+				const mobileName = channel.isThread() ? 'Тред' : (directMessageName || groupDMName || channelName);
+				const mobileTitle = (
+					<>
+						{isDM && recipient && (
+							<StatusAwareAvatar user={recipient} size={CHANNEL_HEADER_DM_AVATAR_SIZE_PX} showOffline={true} />
+						)}
+						{isGroupDM && <GroupDMAvatar channel={channel} size={CHANNEL_HEADER_DM_AVATAR_SIZE_PX} />}
+						<span className="td-header-title">
+							<span className={styles.channelName} data-flx="channel.channel-header.channel-name--3">
+								{mobileName}
 							</span>
-							<CaretRightIcon
-								className={styles.caretRight}
-								weight="bold"
-								data-flx="channel.channel-header.caret-right"
-							/>
-						</>
-					);
-				} else if (isGroupDM) {
-					mobileTitle = (
-						<>
-							<GroupDMAvatar
-								channel={channel}
-								size={CHANNEL_HEADER_DM_AVATAR_SIZE_PX}
-								data-flx="channel.channel-header.group-dm-avatar"
-							/>
-							<Tooltip
-								text={isGroupDMNameOverflowing && groupDMName ? groupDMName : ''}
-								data-flx="channel.channel-header.tooltip--2"
-							>
-								<span
-									ref={groupDMNameRef}
-									className={styles.channelName}
-									data-flx="channel.channel-header.channel-name--2"
-								>
-									{groupDMName}
-								</span>
-							</Tooltip>
-							<CaretRightIcon
-								className={styles.caretRight}
-								weight="bold"
-								data-flx="channel.channel-header.caret-right--2"
-							/>
-						</>
-					);
-				} else {
-					mobileTitle = (
-						<>
-							<ChannelIcon
-								channel={channel}
-								className={styles.channelIcon}
-								data-flx="channel.channel-header.channel-icon"
-							/>
-							<Tooltip
-								text={isGuildChannelNameOverflowing && channelName ? channelName : ''}
-								data-flx="channel.channel-header.tooltip--3"
-							>
-								<span
-									ref={guildChannelNameRef}
-									className={styles.channelName}
-									data-flx="channel.channel-header.channel-name--3"
-								>
-									{channelName}
-								</span>
-							</Tooltip>
-							<CaretRightIcon
-								className={styles.caretRight}
-								weight="bold"
-								data-flx="channel.channel-header.caret-right--3"
-							/>
-						</>
-					);
-				}
+							{isPersonalNotes ? (
+								<small data-flx="teamdesk.header-subtitle">видите только вы</small>
+							) : (
+								<TeamDeskHeaderSubtitle channel={channel} />
+							)}
+						</span>
+					</>
+				);
 				headerTitle = (
 					<FocusRing offset={-2} data-flx="channel.channel-header.focus-ring--3">
 						<button
@@ -915,8 +777,9 @@ export const ChannelHeader = observer(
 						<ChannelIcon
 							channel={channel}
 							className={styles.channelIcon}
-							data-flx="channel.channel-header.channel-icon--2"
+							data-flx="channel.channel-header.channel-icon--3"
 						/>
+						<span className="td-header-title">
 						<Tooltip
 							text={isGuildChannelNameOverflowing && channelName ? channelName : ''}
 							data-flx="channel.channel-header.tooltip--7"
@@ -929,6 +792,8 @@ export const ChannelHeader = observer(
 								{channelName}
 							</span>
 						</Tooltip>
+						<small data-flx="teamdesk.header-subtitle">видите только вы</small>
+						</span>
 					</div>
 				);
 			} else {
@@ -1053,7 +918,6 @@ export const ChannelHeader = observer(
 		const overflowSlotRef = (slot: HeaderOverflowSlot) => (element: HTMLSpanElement | null) => {
 			overflowSlotRefs.current[slot] = element;
 		};
-		const searchExpanded = searchQuery.length > 0 || Boolean(isSearchResultsVisible);
 		const overflowItemLabel = (slot: HeaderOverflowSlot): string => {
 			switch (slot) {
 				case 'threads':
@@ -1151,32 +1015,6 @@ export const ChannelHeader = observer(
 									{voiceCallHeaderSupplement}
 								</div>
 							)}
-							{isMobile &&
-								channel &&
-								!isPersonalNotes &&
-								!channel.isThread() &&
-								!channel.isThreadOnly() &&
-								Accessibility.showFavorites && (
-									<FocusRing offset={-2} data-flx="channel.channel-header.focus-ring--7">
-										<button
-											type="button"
-											className={styles.iconButtonMobile}
-											aria-label={
-												isFavorited ? i18n._(REMOVE_FROM_FAVORITES_DESCRIPTOR) : i18n._(ADD_TO_FAVORITES_DESCRIPTOR)
-											}
-											aria-pressed={isFavorited}
-											onClick={handleToggleFavorite}
-											onContextMenu={handleFavoriteContextMenu}
-											data-flx="channel.channel-header.icon-button-mobile.toggle-favorite"
-										>
-											<StarIcon
-												className={styles.buttonIconMobile}
-												weight={isFavorited ? 'fill' : 'bold'}
-												data-flx="channel.channel-header.button-icon-mobile"
-											/>
-										</button>
-									</FocusRing>
-								)}
 							{isMobile && (isDM || isGroupDM) && !isPersonalNotes && (
 								<>
 									<FocusRing offset={-2} data-flx="channel.channel-header.focus-ring--8">
@@ -1209,25 +1047,20 @@ export const ChannelHeader = observer(
 									</FocusRing>
 								</>
 							)}
-							{isMobile && channel && (
-								<ThreadsButton channel={channel} data-flx="channel.channel-header.threads-button--mobile" />
+							{isMobile && channel && isGuildChannel && !channel.isVoiceLike() && !channel.isThread() && (
+								<TeamDeskChannelCalls channel={channel} voiceOnly />
 							)}
-							{isMobile && isGuildChannel && (
-								<FocusRing offset={-2} data-flx="channel.channel-header.focus-ring--10">
-									<button
-										type="button"
-										className={styles.iconButtonMobile}
-										aria-label={i18n._(SEARCH_DESCRIPTOR)}
-										onClick={handleSearchClick}
-										data-flx="channel.channel-header.icon-button-mobile.search-click"
-									>
-										<MagnifyingGlassIcon
-											className={styles.buttonIconMobile}
-											weight="bold"
-											data-flx="channel.channel-header.button-icon-mobile--4"
-										/>
-									</button>
-								</FocusRing>
+							{isMobile && channel && (
+								<button
+									type="button"
+									className={styles.iconButtonMobile}
+									aria-label="Ещё"
+									aria-haspopup="dialog"
+									onClick={handleChannelDetailsClick}
+									data-flx="channel.channel-header.icon-button-mobile.details"
+								>
+									<DotsThreeIcon className={styles.buttonIconMobile} weight="bold" />
+								</button>
 							)}
 							{channel && isGuildChannel && !isMobile && !channel.isVoiceLike() && <TeamDeskChannelCalls channel={channel} />}
 							{channel && showNotificationButton && (
@@ -1249,15 +1082,6 @@ export const ChannelHeader = observer(
 									)}
 								</span>
 							)}
-							{channel && overflowSlots.includes('threads') && (
-								<span
-									ref={overflowSlotRef('threads')}
-									className={overflowSlotClass('threads')}
-									data-flx="channel.channel-header.overflow-slot.threads"
-								>
-									<ThreadsButton channel={channel} data-flx="channel.channel-header.threads-button" />
-								</span>
-							)}
 							{channel && showCallButtons && (
 								<>
 									<VoiceCallButton channel={channel} data-flx="channel.channel-header.voice-call-button" />
@@ -1272,22 +1096,6 @@ export const ChannelHeader = observer(
 								>
 									<ChannelPinsButton channel={channel} data-flx="channel.channel-header.channel-pins-button" />
 								</span>
-							)}
-							{shouldShowCreateGroupButton && (
-								<ChannelHeaderIcon
-									icon={UserPlusIcon}
-									label={i18n._(CREATE_GROUP_DM_DESCRIPTOR)}
-									onClick={handleOpenCreateGroupDM}
-									data-flx="channel.channel-header.channel-header-icon.open-create-group-dm"
-								/>
-							)}
-							{shouldShowAddFriendsButton && (
-								<ChannelHeaderIcon
-									icon={UserPlusIcon}
-									label={i18n._(ADD_FRIENDS_TO_GROUP_DESCRIPTOR)}
-									onClick={handleOpenAddFriendsToGroup}
-									data-flx="channel.channel-header.channel-header-icon.open-add-friends-to-group"
-								/>
 							)}
 							{showFavoriteButton && (
 								<span
@@ -1340,54 +1148,23 @@ export const ChannelHeader = observer(
 									/>
 								</span>
 							)}
-							{showSearch && channel && (
-								<FocusRing
-									offset={-2}
-									within
-									focusWithinClassName={styles.messageSearchFocused}
-									data-flx="channel.channel-header.focus-ring--12"
+							{channel && overflowSlots.includes('threads') && (
+								<span
+									ref={overflowSlotRef('threads')}
+									className={overflowSlotClass('threads')}
+									data-flx="channel.channel-header.overflow-slot.threads"
 								>
-									<div
-										className={clsx(
-											styles.messageSearchFocusWrapper,
-											SEARCH_MEDIUM_CLASSES[overflowRank + 2],
-											SEARCH_FULL_CLASSES[overflowRank + 5],
-											searchExpanded && styles.messageSearchExpanded,
-										)}
-										data-flx="channel.channel-header.message-search-focus-wrapper"
-									>
-										<MessageSearchBar
-											channel={channel}
-											value={searchQuery}
-											onChange={handleSearchInputChange}
-											onSearch={handleSearchSubmit}
-											onClear={handleSearchClose}
-											isResultsOpen={Boolean(isSearchResultsVisible)}
-											onCloseResults={handleSearchClose}
-											inputRefExternal={searchInputRef}
-											highContrast={isVoiceHeaderActive}
-											data-flx="channel.channel-header.message-search-bar.search-input-change"
-										/>
-										<span
-											className={styles.searchCompactButton}
-											data-flx="channel.channel-header.search-compact-button"
-										>
-											<ChannelHeaderIcon
-												icon={MagnifyingGlassIcon}
-												iconWeight="bold"
-												label={i18n._(SEARCH_DESCRIPTOR)}
-												tabIndex={-1}
-												aria-hidden={true}
-												onMouseDown={(event) => {
-													event.preventDefault();
-													searchInputRef.current?.focus();
-												}}
-												onClick={() => searchInputRef.current?.focus()}
-												data-flx="channel.channel-header.channel-header-icon.search-compact"
-											/>
-										</span>
-									</div>
-								</FocusRing>
+									<ThreadsButton channel={channel} data-flx="channel.channel-header.threads-button" />
+								</span>
+							)}
+							{showSearch && channel && (
+								<ChannelHeaderIcon
+									icon={MagnifyingGlassIcon}
+									label={i18n._(SEARCH_DESCRIPTOR)}
+									isSelected={Boolean(isSearchResultsVisible)}
+									onClick={() => (isSearchResultsVisible ? handleSearchClose() : setIsSearchActive(true))}
+									data-flx="channel.channel-header.search"
+								/>
 							)}
 							{!isMobile && <UpdaterIcon data-flx="channel.channel-header.updater-icon" />}
 							{!isMobile && <StaffToolsButton data-flx="channel.channel-header.staff-tools-button" />}
@@ -1424,12 +1201,13 @@ export const ChannelHeader = observer(
 							initialTab={initialTab}
 							data-flx="channel.channel-header.channel-details-bottom-sheet"
 						/>
-						<ChannelSearchBottomSheet
-							isOpen={searchSheetOpen}
-							onClose={() => setSearchSheetOpen(false)}
-							channel={channel}
-							data-flx="channel.channel-header.channel-search-bottom-sheet"
-						/>
+						{searchSheetOpen &&
+							createPortal(
+								<div className="td-sheet">
+									<ChatSearchPanel channel={channel} onClose={() => setSearchSheetOpen(false)} />
+								</div>,
+								document.body,
+							)}
 					</>
 				)}
 			</>

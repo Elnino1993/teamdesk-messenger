@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // TeamDesk: one left column for everything (desktop). Unread on top, then channels, then direct chats.
 
+import MobileLayout from '@app/features/ui/state/MobileLayout';
+import {OfflineBar} from '@app/features/teamdesk/TeamDeskPinnedBar';
+import {TeamDeskMentionRows} from '@app/features/teamdesk/TeamDeskMentionRows';
 import {Routes} from '@app/app/Routes';
 import {ChannelItem} from '@app/features/app/components/layout/ChannelItem';
 import RuntimeConfig from '@app/features/app/state/RuntimeConfig';
@@ -29,8 +32,8 @@ import Relationships from '@app/features/relationship/state/Relationships';
 import QuickSwitcher from '@app/features/search/state/QuickSwitcher';
 import styles from '@app/features/teamdesk/TeamDeskInbox.module.css';
 import {TeamDeskMyTasks} from '@app/features/teamdesk/TeamDeskMyTasks';
+import {TeamDeskThreadRows} from '@app/features/teamdesk/TeamDeskThreadRows';
 import {TeamDeskUnreadChannel} from '@app/features/teamdesk/TeamDeskUnreadChannel';
-import {SidebarThreadList} from '@app/features/threads/components/SidebarThreadList';
 import ChannelThreads from '@app/features/threads/state/ChannelThreads';
 import {GuildContextMenu} from '@app/features/ui/action_menu/GuildContextMenu';
 import {MenuGroup} from '@app/features/ui/action_menu/MenuGroup';
@@ -106,6 +109,9 @@ function openCreateDm(): void {
 	ModalCommands.push(modal(() => <CreateDMModal />));
 }
 
+/** For the server every direct message is a mention, so those chats stay in «Входящие» only. */
+const mentionsOf = (channel: Channel): number => (channel.guildId ? ReadStates.getMentionCount(channel.id) : 0);
+
 const SectionHeader: React.FC<{
 	label: string;
 	collapsed?: boolean;
@@ -124,7 +130,7 @@ const SectionHeader: React.FC<{
 			<span className={styles.sectionLabel}>{label}</span>
 		)}
 		{onMenu && (
-			<button type="button" className={styles.sectionAction} aria-label={`Настройки: ${label}`} onClick={onMenu}>
+			<button type="button" className={`${styles.sectionAction} ${styles.quiet}`} aria-label={`Настройки: ${label}`} onClick={onMenu}>
 				<DotsThreeIcon weight="bold" />
 			</button>
 		)}
@@ -161,11 +167,7 @@ const ChannelRow: React.FC<{guild: Guild; channel: Channel; selectedId: string |
 				isDraggingAnything={false}
 				isSelectedByPath={selectedId === channel.id}
 			/>
-			{channel.isVoiceLike() ? (
-				<VoiceFaces guild={guild} channel={channel} />
-			) : (
-				<SidebarThreadList guildId={guild.id} parentId={channel.id} />
-			)}
+			{channel.isVoiceLike() && <VoiceFaces guild={guild} channel={channel} />}
 		</div>
 	),
 );
@@ -206,8 +208,7 @@ export const TeamDeskInbox: React.FC = observer(() => {
 			.sort((a, b) => Number(a.isVoiceLike()) - Number(b.isVoiceLike()) || compareChannels(a, b)),
 	}));
 	const channelRows = sections.flatMap(({guild, channels}) => channels.map((channel) => ({guild, channel})));
-	const isUnread = (channel: Channel) =>
-		filter === 'mentions' ? ReadStates.getMentionCount(channel.id) > 0 : ReadStates.hasUnread(channel.id);
+	const isUnread = (channel: Channel) => ReadStates.hasUnread(channel.id);
 	// the open chat stays in its own section, so a row never jumps away while it is being read
 	const unreadDms = dms.filter((channel) => channel.id !== selectedDmId && isUnread(channel));
 	const unreadChannels = channelRows.filter(({channel}) => channel.id !== selectedChannelId && isUnread(channel));
@@ -220,13 +221,8 @@ export const TeamDeskInbox: React.FC = observer(() => {
 		}
 	}, [unreadKey]);
 	const unreadIds = new Set([...unreadDms, ...unreadChannels.map((row) => row.channel)].map((channel) => channel.id));
-	const mentionTotal = [...dms, ...channelRows.map((row) => row.channel)].reduce(
-		(sum, channel) => sum + ReadStates.getMentionCount(channel.id),
-		0,
-	);
-	const threadParents = channelRows.filter(
-		({channel}) => ChannelThreads.getSidebarThreads(channel.id, null).length > 0,
-	);
+	const mentionTotal = channelRows.reduce((sum, {channel}) => sum + mentionsOf(channel), 0);
+	const myThreads = channelRows.flatMap(({channel}) => ChannelThreads.getSidebarThreads(channel.id, null));
 	const badge: Record<InboxFilter, number> = {all: unreadIds.size, mentions: mentionTotal, threads: 0, tasks: 0};
 
 	const incoming = Relationships.getRelationships().filter(
@@ -279,6 +275,7 @@ export const TeamDeskInbox: React.FC = observer(() => {
 
 	return (
 		<div className={styles.inbox} data-flx="teamdesk.inbox">
+			{MobileLayout.isMobileLayout() && <OfflineBar />}
 			<header className={styles.workspace}>
 				<button
 					type="button"
@@ -332,18 +329,24 @@ export const TeamDeskInbox: React.FC = observer(() => {
 					{filter === 'tasks' ? (
 						<TeamDeskMyTasks />
 					) : filter === 'threads' ? (
-						threadParents.length > 0 ? (
-							threadParents.map(({guild, channel}) => (
-								<ChannelRow key={channel.id} guild={guild} channel={channel} selectedId={selectedChannelId} />
-							))
+						myThreads.length > 0 ? (
+							<>
+								<SectionHeader label="Ваши треды" />
+								<TeamDeskThreadRows threads={myThreads} />
+							</>
 						) : (
 							<p className={styles.empty}>Здесь появятся треды, в которых вы участвуете</p>
 						)
+					) : filter === 'mentions' ? (
+						<>
+							<SectionHeader label="Вас упомянули" />
+							<TeamDeskMentionRows />
+						</>
 					) : (
 						<>
 							{unreadIds.size > 0 && (
 								<>
-									<SectionHeader label={filter === 'mentions' ? 'Вас упомянули' : 'Непрочитанные'} />
+									<SectionHeader label="Непрочитанные" />
 									{unreadDms.map((channel) => (
 										<DMListItem key={channel.id} channel={channel} isSelected={false} />
 									))}
@@ -352,10 +355,7 @@ export const TeamDeskInbox: React.FC = observer(() => {
 									))}
 								</>
 							)}
-							{filter === 'mentions' && unreadIds.size === 0 && (
-								<p className={styles.empty}>Новых упоминаний нет</p>
-							)}
-							{filter === 'all' && (
+							{(
 								<>
 									{sections.length === 0 && (
 										<>

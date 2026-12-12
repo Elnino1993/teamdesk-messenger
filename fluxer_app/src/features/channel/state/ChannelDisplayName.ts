@@ -64,6 +64,7 @@ class ChannelDisplayName {
 
 	setI18n(i18n: I18n): void {
 		this.i18n = i18n;
+		this.recomputeAll();
 		onLocaleChange(() => this.recomputeAll());
 	}
 
@@ -111,9 +112,6 @@ class ChannelDisplayName {
 	}
 
 	private computeGroupDMDisplayName(snapshot: ChannelSnapshot): string {
-		if (!this.i18n) {
-			throw new Error('ChannelDisplayName: i18n not initialized');
-		}
 		const currentUser = Users.getCurrentUser();
 		const currentUserId = currentUser?.id ?? null;
 		const otherIds = snapshot.recipientIds.filter((id) => id !== currentUserId);
@@ -121,30 +119,35 @@ class ChannelDisplayName {
 			if (currentUser) {
 				const resolvedName = this.getBaseName(currentUser, snapshot);
 				if (resolvedName && resolvedName.length > 0) {
-					const translatedGroupName = this.i18n._(S_GROUP_DESCRIPTOR, {resolvedName});
-					if (translatedGroupName.includes(resolvedName)) {
+					const translatedGroupName = this.i18n?._(S_GROUP_DESCRIPTOR, {resolvedName});
+					if (translatedGroupName?.includes(resolvedName)) {
 						return translatedGroupName;
 					}
 					return `${resolvedName}'s Group`;
 				}
 			}
-			return this.i18n._(UNNAMED_GROUP_DESCRIPTOR);
+			return this.unnamedGroup();
 		}
 		if (otherIds.length === 1) {
 			const displayName = this.getUserDisplayName(snapshot, otherIds[0]);
 			if (displayName) {
 				return displayName;
 			}
-			return this.i18n._(UNNAMED_GROUP_DESCRIPTOR);
+			return this.unnamedGroup();
 		}
 		if (otherIds.length <= 4) {
 			const names = [...otherIds]
 				.sort((a, b) => b.localeCompare(a))
 				.map((userId) => this.getUserDisplayName(snapshot, userId))
 				.filter((name): name is string => Boolean(name));
-			return names.length > 0 ? names.join(', ') : this.i18n._(UNNAMED_GROUP_DESCRIPTOR);
+			return names.length > 0 ? names.join(', ') : this.unnamedGroup();
 		}
-		return this.i18n._(UNNAMED_GROUP_DESCRIPTOR);
+		return this.unnamedGroup();
+	}
+
+	/** Right after signing in, chats can arrive before the language is ready; setI18n() renames them then. */
+	private unnamedGroup(): string {
+		return this.i18n?._(UNNAMED_GROUP_DESCRIPTOR) ?? '';
 	}
 
 	private getBaseName(user: User, snapshot: ChannelSnapshot): string {

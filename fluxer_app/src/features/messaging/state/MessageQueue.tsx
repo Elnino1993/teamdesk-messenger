@@ -1191,7 +1191,8 @@ class MessageQueue extends Queue<MessageQueuePayload, RestResponse<Message> | un
 			ModalCommands.push(
 				modal(() => <FileSizeTooLargeModal data-flx="messaging.message-queue.file-size-too-large-modal" />),
 			);
-		} else if (!isAbortError(error)) {
+		} else if (!isAbortError(error) && hasAttachments) {
+			// a plain message says so itself: «Не отправлено. Повторить · Удалить»
 			ModalCommands.push(
 				modal(() => (
 					<MessageSendFailedModal

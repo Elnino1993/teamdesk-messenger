@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import TeamDeskPrefs from '@app/features/teamdesk/TeamDeskPrefs';
 import {Endpoints} from '@app/features/app/constants/Endpoints';
 import Authentication from '@app/features/auth/state/Authentication';
 import {http} from '@app/features/platform/transport/RestTransport';
@@ -29,7 +30,7 @@ class RollingTypingSender {
 			previousValue: input.previousValue,
 			value: input.value,
 			isEditingMessageInComposer: input.isEditingMessageInComposer,
-			enabled: input.enabled && input.typingEnabled,
+			enabled: input.enabled && input.typingEnabled && TeamDeskPrefs.values.shareTyping,
 		});
 		if (decision === 'start') {
 			this.startTyping(input.channelId);

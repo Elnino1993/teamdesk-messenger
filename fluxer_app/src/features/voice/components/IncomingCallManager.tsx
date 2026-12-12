@@ -1,12 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import {IncomingCallCard} from '@app/features/teamdesk/dialogs/TeamDeskCards';
 import Authentication from '@app/features/auth/state/Authentication';
 import type {Channel} from '@app/features/channel/models/Channel';
 import Channels from '@app/features/channel/state/Channels';
 import {SoundType} from '@app/features/notification/utils/SoundUtils';
 import Sound from '@app/features/ui/state/Sound';
-import {getAppZoomViewportSize} from '@app/features/ui/utils/AppZoomUtils';
-import {isMobileExperienceEnabled} from '@app/features/ui/utils/MobileExperience';
 import type {User} from '@app/features/user/models/User';
 import Users from '@app/features/user/state/Users';
 import * as CallCommands from '@app/features/voice/commands/CallCommands';
@@ -16,9 +15,7 @@ import {
 	selectIncomingCallManagerModel,
 	transitionIncomingCallManagerSnapshot,
 } from '@app/features/voice/components/IncomingCallManagerStateMachine';
-import {resolveIncomingCallMode} from '@app/features/voice/components/IncomingCallPlacement';
 import {useIncomingCallPortalRoot} from '@app/features/voice/components/IncomingCallPortal';
-import {IncomingCallUI} from '@app/features/voice/components/IncomingCallUI';
 import VoiceRuntime, {useVoiceRuntimeVersion} from '@app/features/voice/engine/VoiceRuntime';
 import CallInitiator from '@app/features/voice/state/CallInitiator';
 import CallState from '@app/features/voice/state/CallState';
@@ -78,13 +75,6 @@ export const IncomingCallManager: React.FC = observer(function IncomingCallManag
 	const portalRoot = useIncomingCallPortalRoot();
 	const currentUserId = Authentication.currentUserId;
 	const [managerSnapshot, setManagerSnapshot] = useState(createIncomingCallManagerSnapshot);
-	const [viewport, setViewport] = useState(getAppZoomViewportSize);
-	useEffect(() => {
-		const handleResize = () => setViewport(getAppZoomViewportSize());
-		window.addEventListener('resize', handleResize);
-		return () => window.removeEventListener('resize', handleResize);
-	}, []);
-	const mode = resolveIncomingCallMode(viewport, isMobileExperienceEnabled());
 	const isInCurrentCall = useCallback(
 		(channelId: string) => VoiceRuntime.connected && VoiceRuntime.channelId === channelId,
 		[],
@@ -178,13 +168,6 @@ export const IncomingCallManager: React.FC = observer(function IncomingCallManag
 		}
 		CallCommands.rejectCall(channelId);
 	}, []);
-	const handleIgnore = useCallback((channelId: string) => {
-		if (MockIncomingCall.isMockCall(channelId)) {
-			MockIncomingCall.clearMockCall();
-			return;
-		}
-		CallCommands.ignoreCall(channelId);
-	}, []);
 	const activeModel = useMemo(() => {
 		const modelsById = new Map(popoutModels.map((m) => [m.channelId, m]));
 		const activeCallId = managerModel.callQueue.find((channelId) => modelsById.has(channelId));
@@ -207,16 +190,16 @@ export const IncomingCallManager: React.FC = observer(function IncomingCallManag
 			activeModel.mockInitiator ??
 			(activeModel.initiatorUserId ? (Users.getUser(activeModel.initiatorUserId) ?? null) : null);
 		card = (
-			<IncomingCallUI
+			<IncomingCallCard
 				key={channelId}
 				channel={activeChannel}
-				initiator={initiator}
+				caller={initiator}
 				video={isVideoCall(channelId, currentUserId)}
-				mode={mode}
-				onAccept={() => handleAccept(channelId)}
+				onAccept={(withVideo) => {
+					handleAccept(channelId);
+					if (withVideo) void VoiceRuntime.withEngine('join', (engine) => engine.setCameraEnabled(true));
+				}}
 				onDecline={() => handleDecline(channelId)}
-				onIgnore={() => handleIgnore(channelId)}
-				data-flx="voice.incoming-call-manager.incoming-call-ui"
 			/>
 		);
 	}

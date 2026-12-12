@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import TeamDeskPrefs from '@app/features/teamdesk/TeamDeskPrefs';
 import {Routes} from '@app/app/Routes';
 import ScreenReaderAnnouncements from '@app/features/accessibility/state/ScreenReaderAnnouncements';
 import RuntimeConfig from '@app/features/app/state/RuntimeConfig';
@@ -284,6 +285,8 @@ class NotificationState {
 		}
 		const i18n = this.i18n;
 		const {message, user, channel} = data;
+		// TeamDesk: "Ничего" keeps the counters and drops sounds and pop-ups
+		if (TeamDeskPrefs.values.notify === 'none') return;
 		if (channel.isPrivate()) {
 			NotificationUtils.playDirectMessageNotificationSoundIfEnabled();
 		} else {

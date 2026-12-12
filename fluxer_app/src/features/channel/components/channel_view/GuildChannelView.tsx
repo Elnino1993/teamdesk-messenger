@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import {MembersPanel} from '@app/features/teamdesk/pages/TeamDeskMobile';
+import {CallLayout} from '@app/features/teamdesk/calls/TeamDeskCall';
 import {TeamDeskPinnedBar} from '@app/features/teamdesk/TeamDeskPinnedBar';
 import {
 	AccountGateBarrier,
@@ -15,7 +17,7 @@ import {ChannelIcon} from '@app/features/channel/components/ChannelIcon';
 import styles from '@app/features/channel/components/ChannelIndexPage.module.css';
 import {ChannelMembers} from '@app/features/channel/components/ChannelMembers';
 import {Messages} from '@app/features/channel/components/ChannelMessages';
-import {ChannelSearchResults} from '@app/features/channel/components/ChannelSearchResults';
+import {ChatSearchPanel} from '@app/features/teamdesk/search/TeamDeskSearch';
 import {ChannelTextarea} from '@app/features/channel/components/ChannelTextarea';
 import {ChannelCompactCallSurface} from '@app/features/channel/components/channel_view/ChannelCompactCallSurface';
 import {ChannelViewScaffold} from '@app/features/channel/components/channel_view/ChannelViewScaffold';
@@ -233,7 +235,8 @@ export const GuildChannelView = observer(({channelId, guildId}: GuildChannelView
 	const guild = guildId ? Guilds.getGuild(guildId) : null;
 	const isVoiceChannel = Boolean(channel?.isVoiceLike());
 	const isStageChannel = Boolean(channel?.isStage());
-	const memberListDefaultHiddenForChannel = Boolean(isVoiceChannel);
+	// members stay hidden until asked for, as in the approved design
+	const memberListDefaultHiddenForChannel = true;
 	const isMemberListVisible = useMemberListVisible({
 		channelId,
 		defaultHiddenForChannel: memberListDefaultHiddenForChannel,
@@ -268,9 +271,6 @@ export const GuildChannelView = observer(({channelId, guildId}: GuildChannelView
 		isSearchActive,
 		handleSearchClose,
 		handleSearchSubmit,
-		searchRefreshKey,
-		activeSearchQuery,
-		activeSearchSegments,
 	} = searchState;
 	const isSearchPanelVisible = isSearchActive && !isMobileLayout;
 	const {
@@ -573,14 +573,7 @@ export const GuildChannelView = observer(({channelId, guildId}: GuildChannelView
 		if (isSearchPanelVisible) {
 			sidePanel = (
 				<div className={styles.searchPanel} data-flx="channel.channel-view.guild-channel-view.search-panel">
-					<ChannelSearchResults
-						channel={channel}
-						searchQuery={activeSearchQuery}
-						searchSegments={activeSearchSegments}
-						refreshKey={searchRefreshKey}
-						onClose={() => searchState.setIsSearchActive(false)}
-						data-flx="channel.channel-view.guild-channel-view.channel-search-results"
-					/>
+					<ChatSearchPanel key={channel.id} channel={channel} onClose={searchState.handleSearchClose} />
 				</div>
 			);
 		} else if (shouldRenderMemberList) {
@@ -646,6 +639,31 @@ export const GuildChannelView = observer(({channelId, guildId}: GuildChannelView
 					chatArea={null}
 					chatAreaInert={true}
 					data-flx="channel.channel-view.guild-channel-view.stage-grid"
+				/>
+			);
+		}
+		if (!isStageChannel && isConnectedToThisChannel && !isMobileLayout && !showPoppedOutChat) {
+			return (
+				<ChannelViewScaffold
+					className={clsx(styles.channelGridVoiceCallActive, styles.channelGridVoiceCallExpanded, styles.stageGrid)}
+					header={
+						<CallLayout
+							channel={channel}
+							surface={
+								<ChannelCompactCallSurface
+									channel={channel}
+									isExpanded={true}
+									onToggleExpanded={handleToggleVoiceTextCallExpanded}
+									unreadCount={voiceTextUnreadCount}
+									onFullscreenRequest={handleOpenVoiceCallFullscreenView}
+								/>
+							}
+							messages={<Messages key={channel.id} channel={channel} />}
+							textarea={renderChatArea(false)}
+						/>
+					}
+					chatArea={null}
+					chatAreaInert={true}
 				/>
 			);
 		}
@@ -745,14 +763,7 @@ export const GuildChannelView = observer(({channelId, guildId}: GuildChannelView
 	if (isSearchPanelVisible) {
 		sidePanel = (
 			<div className={styles.searchPanel} data-flx="channel.channel-view.guild-channel-view.search-panel--2">
-				<ChannelSearchResults
-					channel={channel}
-					searchQuery={activeSearchQuery}
-					searchSegments={activeSearchSegments}
-					refreshKey={searchRefreshKey}
-					onClose={() => searchState.setIsSearchActive(false)}
-					data-flx="channel.channel-view.guild-channel-view.channel-search-results--2"
-				/>
+				<ChatSearchPanel key={channel.id} channel={channel} onClose={searchState.handleSearchClose} />
 			</div>
 		);
 	} else if (shouldRenderMemberList && isThreadChannel) {
@@ -761,11 +772,13 @@ export const GuildChannelView = observer(({channelId, guildId}: GuildChannelView
 		);
 	} else if (shouldRenderMemberList) {
 		sidePanel = (
-			<ChannelMembers
-				channel={channel}
-				guild={guild}
-				data-flx="channel.channel-view.guild-channel-view.channel-members"
-			/>
+			<MembersPanel channel={channel}>
+				<ChannelMembers
+					channel={channel}
+					guild={guild}
+					data-flx="channel.channel-view.guild-channel-view.channel-members"
+				/>
+			</MembersPanel>
 		);
 	}
 	const scaffold = (
@@ -775,6 +788,7 @@ export const GuildChannelView = observer(({channelId, guildId}: GuildChannelView
 					<ChannelHeader
 						channel={channel}
 						showMembersToggle={true}
+						memberListDefaultHiddenForChannel={memberListDefaultHiddenForChannel}
 						showPins={true}
 						onSearchSubmit={handleSearchSubmit}
 						onSearchClose={handleSearchClose}
@@ -813,7 +827,13 @@ export const GuildChannelView = observer(({channelId, guildId}: GuildChannelView
 	);
 	return (
 		<ThreadSplitView parent={channel} data-flx="channel.channel-view.guild-channel-view.thread-split-view">
-			{scaffold}
+			{isThreadChannel ? (
+				<div className="td-contents" data-flx="threads.thread-side-panel.panel">
+					{scaffold}
+				</div>
+			) : (
+				scaffold
+			)}
 		</ThreadSplitView>
 	);
 });

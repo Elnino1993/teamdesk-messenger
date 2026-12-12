@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import {ChannelTypes} from '@fluxer/constants/src/ChannelConstants';
 import Accessibility from '@app/features/accessibility/state/Accessibility';
 import {registerJumpSectionFocusHandler} from '@app/features/accessibility/utils/JumpSections';
 import {ConfirmModal} from '@app/features/app/components/dialogs/ConfirmModal';
@@ -20,8 +21,8 @@ import {ChannelStickersArea} from '@app/features/channel/components/ChannelStick
 import {
 	CHANNEL_DESCRIPTOR,
 	MESSAGE_CHANNEL_DESCRIPTOR,
-	MESSAGE_GROUP_DESCRIPTOR,
-	MESSAGE_USER_DESCRIPTOR,
+	
+	
 	OPEN_MENU_DESCRIPTOR,
 	YOU_DO_NOT_HAVE_PERMISSION_TO_SEND_MESSAGES_DESCRIPTOR,
 } from '@app/features/channel/components/channel_textarea/shared';
@@ -49,7 +50,6 @@ import type {Channel} from '@app/features/channel/models/Channel';
 import ChannelSearch from '@app/features/channel/state/ChannelSearch';
 import ChannelSticker from '@app/features/channel/state/ChannelSticker';
 import Channels from '@app/features/channel/state/Channels';
-import * as ChannelDisplayUtils from '@app/features/channel/utils/ChannelUtils';
 import ExpressionPicker from '@app/features/emoji/state/ExpressionPicker';
 import type {FlatEmoji} from '@app/features/emoji/types/EmojiTypes';
 import {ExpressionPickerSheet} from '@app/features/expressions/components/modals/ExpressionPickerSheet';
@@ -122,6 +122,7 @@ import {SlashCommandIcon} from '@app/features/ui/components/icons/SlashCommandIc
 import {openPopout} from '@app/features/ui/popover/PopoverPopout';
 import ContextMenuState from '@app/features/ui/state/ContextMenu';
 import KeyboardMode from '@app/features/ui/state/KeyboardMode';
+import TeamDeskPrefs from '@app/features/teamdesk/TeamDeskPrefs';
 import {TeamDeskFormatBar} from '@app/features/teamdesk/TeamDeskFormatBar';
 import MobileLayout from '@app/features/ui/state/MobileLayout';
 import Users from '@app/features/user/state/Users';
@@ -1021,14 +1022,17 @@ export const LexicalChannelTextareaContent = observer(
 			placeholderText = placeholder;
 		} else if (disabled) {
 			placeholderText = i18n._(YOU_DO_NOT_HAVE_PERMISSION_TO_SEND_MESSAGES_DESCRIPTOR);
+		} else if (channel.isVoiceLike()) {
+			placeholderText = 'Написать в чат звонка…';
 		} else if (channel.guildId != null) {
 			placeholderText = i18n._(MESSAGE_CHANNEL_DESCRIPTOR, {channelName: channel.name || i18n._(CHANNEL_DESCRIPTOR)});
 			if (!mobileLayout.enabled) placeholderText += ' · # канал, @ человек';
-		} else if (channel.isDM()) {
-			placeholderText = i18n._(MESSAGE_USER_DESCRIPTOR, {userName: ChannelDisplayUtils.getDMDisplayName(channel)});
+		} else if (channel.type === ChannelTypes.DM_PERSONAL_NOTES) {
+			placeholderText = 'Записать для себя';
 		} else {
-			placeholderText = i18n._(MESSAGE_GROUP_DESCRIPTOR, {groupName: ChannelDisplayUtils.getDMDisplayName(channel)});
+			placeholderText = channel.isDM() ? 'Написать сообщение' : 'Написать в группу';
 		}
+		if (mobileLayout.enabled && !disabled && !placeholder) placeholderText = 'Сообщение';
 		useEffect(() => ActiveComposer.register(draftChannelId ?? channel.id), [channel.id, draftChannelId]);
 		useEffect(() => {
 			const unsubscribe = ComponentBus.subscribe('FOCUS_TEXTAREA', (payload?: unknown) => {
@@ -1449,7 +1453,7 @@ export const LexicalChannelTextareaContent = observer(
 										specialMentionsAllowed={specialMentionsAllowed}
 										channelId={channel.id}
 										guildId={channel.guildId}
-										submitOnEnter={submitOnEnter && !mobileLayout.enabled}
+										submitOnEnter={submitOnEnter && !mobileLayout.enabled && TeamDeskPrefs.values.sendOnEnter}
 										maxWireLength={maxMessageLength}
 										silentMessagePrefix={!isEditingMessageOnMobile}
 										selectionToolbar={bare || mobileLayout.enabled || channel.isThread()}

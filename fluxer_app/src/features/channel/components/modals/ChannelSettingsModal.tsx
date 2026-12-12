@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import {ChannelSettingsDialog} from '@app/features/teamdesk/dialogs/TeamDeskDialogs';
 import {DesktopChannelSettingsView} from '@app/features/app/components/dialogs/components/DesktopChannelSettingsView';
 import {MobileChannelSettingsView} from '@app/features/app/components/dialogs/components/MobileChannelSettingsView';
 import * as Modal from '@app/features/app/components/dialogs/Modal';
@@ -29,7 +30,7 @@ import {observer} from 'mobx-react-lite';
 import type React from 'react';
 import {useCallback, useEffect, useMemo, useState} from 'react';
 
-export const ChannelSettingsModal: React.FC<ChannelSettingsModalProps> = observer(({channelId, initialMobileTab}) => {
+const CategorySettingsModal: React.FC<ChannelSettingsModalProps> = observer(({channelId, initialMobileTab}) => {
 	const {i18n} = useLingui();
 	const channel = Channels.getChannel(channelId);
 	const guildId = channel?.guildId;
@@ -127,5 +128,15 @@ export const ChannelSettingsModal: React.FC<ChannelSettingsModalProps> = observe
 				)}
 			</SettingsModalContainer>
 		</Modal.Root>
+	);
+});
+
+/** TeamDesk: text and voice channels use the approved window, categories keep the original one. */
+export const ChannelSettingsModal: React.FC<ChannelSettingsModalProps> = observer((props) => {
+	const type = Channels.getChannel(props.channelId)?.type;
+	return type === ChannelTypes.GUILD_TEXT || type === ChannelTypes.GUILD_VOICE ? (
+		<ChannelSettingsDialog channelId={props.channelId} />
+	) : (
+		<CategorySettingsModal {...props} />
 	);
 });

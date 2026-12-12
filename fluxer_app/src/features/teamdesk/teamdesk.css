@@ -577,3 +577,491 @@ html[data-td-palette] [data-flx='channel.channel-view.channel-view-scaffold.div'
 [data-flx='user.advanced-settings-tab.switch-group-item.send-button'] {
 	display: none;
 }
+
+/* ---------- 14. Settings take the whole window ---------- */
+html[data-td-palette] [data-flx='user.user-settings-modal.modal-root']:has([data-flx='teamdesk.settings']) {
+	position: fixed !important;
+	inset: 0 !important;
+	width: 100% !important;
+	height: 100% !important;
+	max-width: none !important;
+	max-height: none !important;
+	margin: 0 !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+}
+
+/* ---------- 15. Menus: icon on the left, calm rows ---------- */
+html[data-td-palette] [class*='ContextMenu.module__contextMenu___'] {
+	min-width: 256px;
+	padding: 8px;
+	border: 0;
+	border-radius: 18px;
+	background: var(--td-p2);
+	box-shadow: 0 30px 80px -20px #000, 0 0 0 1px rgb(255 255 255 / 0.08);
+}
+html.theme-light[data-td-palette] [class*='ContextMenu.module__contextMenu___'] {
+	box-shadow: 0 30px 80px -30px rgb(15 31 74 / 0.6), 0 0 0 1px rgb(15 31 74 / 0.1);
+}
+html[data-td-palette] [class*='ContextMenu.module__item___'] {
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: 12px;
+	padding: 8px 10px;
+	border-radius: 9px;
+	font-size: 14.5px;
+	font-weight: 400;
+	line-height: 1.35;
+}
+html[data-td-palette] [class*='ContextMenu.module__itemIcon___'] {
+	grid-column: 1;
+	grid-row: 1;
+}
+html[data-td-palette] [class*='ContextMenu.module__itemLabel___'] {
+	grid-column: 1 / -1;
+	grid-row: 1;
+	padding-inline-start: 0;
+}
+html[data-td-palette] [class*='ContextMenu.module__item___']:has([class*='ContextMenu.module__itemIcon___']) [class*='ContextMenu.module__itemLabel___'] {
+	grid-column: 2;
+}
+/* a tick, a radio mark or a submenu arrow stays on the right */
+html[data-td-palette] [class*='ContextMenu.module__checkboxItem___'],
+html[data-td-palette] [class*='ContextMenu.module__item___']:has([class*='submenu' i]) {
+	grid-template-columns: minmax(0, 1fr) auto;
+}
+html[data-td-palette] [class*='ContextMenu.module__quickReactionsGroup___'] {
+	gap: 2px;
+	margin-bottom: 6px;
+	padding: 0 2px 8px;
+	border-bottom: 1px solid var(--border-color);
+}
+html[data-td-palette] [class*='ContextMenu.module__quickReactionItem___'] {
+	max-width: 38px;
+	border-radius: 9px;
+	background: none;
+}
+html[data-td-palette] [class*='ContextMenu.module__quickReactionItem___']:hover {
+	background: var(--background-modifier-hover);
+}
+html[data-td-palette] [class*='ContextMenu.module__quickReactionItem___']:last-child {
+	margin-inline-start: auto;
+	color: var(--td-tx2);
+}
+
+/* ---------- 16. Header, dividers, failed message ---------- */
+html[data-td-palette] [data-flx^='channel.divider.unread-container'] {
+	justify-content: center;
+}
+html[data-td-palette] [data-flx^='channel.divider.unread-line'],
+html[data-td-palette] [data-flx='channel.divider.unread-badge'] {
+	display: none;
+}
+html[data-td-palette] [data-flx='channel.divider.date-with-unread-text'],
+html[data-td-palette] [data-flx='channel.divider.unread-badge--2'] {
+	flex: none;
+	height: auto;
+	margin: 0 auto;
+	padding: 3px 12px;
+	border-radius: 999px;
+	background: var(--td-p3);
+	color: var(--td-accent-soft);
+	font-size: 12.5px;
+	font-weight: 600;
+	line-height: 1.5;
+	text-transform: none;
+	letter-spacing: 0;
+}
+html[data-td-palette] [data-flx='channel.divider.unread-badge--2']::before,
+html[data-td-palette] [data-flx='channel.divider.unread-badge--2']::after {
+	display: none;
+}
+.td-failed {
+	margin-top: 5px;
+	font-size: 12.5px;
+	line-height: 1.4;
+	color: #ff8a8e;
+}
+html.theme-light .td-failed {
+	color: #c62f35;
+}
+.td-failed button {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-decoration: underline;
+	cursor: pointer;
+}
+.td-sheet {
+	position: fixed;
+	inset: 0;
+	z-index: 200;
+	display: flex;
+	background: var(--td-p1);
+	padding-top: env(safe-area-inset-top);
+}
+
+/* ---------- 17. Calls ---------- */
+html[data-td-palette] {
+	--voice-call-canvas: var(--td-bg);
+}
+html[data-td-palette] [data-flx='teamdesk.call'] [data-flx*='compact-call-height-toggle-button'],
+html[data-td-palette] [data-flx='teamdesk.call'] [data-flx^='voice.compact-voice-call-view.compact-voice-call-view-inner.resize'] {
+	display: none;
+}
+html[data-td-palette] [data-voice-call-control-bar] {
+	--vc-button-size: 52px;
+	--vc-button-radius: 17px;
+	--vc-button-gap: 10px;
+	--vc-icon-size: 21px;
+	--vc-neutral-bg: var(--td-p3);
+	--vc-neutral-bg-hover: var(--td-p4);
+	--vc-neutral-color: var(--td-tx);
+	padding: 0;
+	border: 0;
+	background: none;
+	box-shadow: none;
+}
+html[data-td-palette] [data-voice-call-control-bar] [data-flx*='settings-button'] {
+	display: none;
+}
+html[data-td-palette] [data-voice-call-control-bar] button {
+	box-shadow: none;
+}
+html[data-td-palette] [data-flx='voice.voice-control-bar.voice-control-bar-inner.button.disconnect'] {
+	width: 76px;
+	background: #e5484d;
+	color: #fff;
+}
+html[data-td-palette] [class*='VoiceCallView.module__lkParticipantTile___'] {
+	border-radius: 16px;
+	background: var(--td-p2);
+}
+html[data-td-palette] [class*='VoiceCallView.module__lkParticipantTile___'][data-speaking='true'] {
+	box-shadow: inset 0 0 0 3px #4a6bff;
+}
+html[data-td-palette] [data-flx='voice.voice-participant-tile.voice-participant-tile-inner.participant-name-text'] {
+	font-size: 13px;
+}
+@media (max-width: 768px) {
+	html[data-td-palette] [data-voice-call-control-bar] {
+		--vc-button-size: 44px;
+		--vc-button-radius: 15px;
+		--vc-button-gap: 7px;
+	}
+	html[data-td-palette] [data-flx='voice.voice-control-bar.voice-control-bar-inner.button.disconnect'] {
+		width: 58px;
+	}
+}
+
+/* ---------- 18. Full-height side panel, header order, small details of the mockups ---------- */
+.td-split {
+	display: flex;
+	width: 100%;
+	height: 100%;
+	min-width: 0;
+	min-height: 0;
+}
+.td-split > [data-flx='channel.channel-view.channel-view-scaffold.channel-grid'] {
+	flex: 1 1 0;
+	width: auto;
+	min-width: 0;
+}
+.td-split [data-flx^='channel.channel-view.'][data-flx*='.search-panel'] {
+	flex: none;
+	width: min(380px, 36vw);
+	border: 0;
+}
+/* few messages start at the top, under the header */
+html[data-td-palette] [class*='ChannelMessages.module__scrollerInner___'] {
+	justify-content: flex-start;
+}
+html[data-td-palette] [data-flx^='channel.channel-header.desktop-button'],
+html[data-td-palette] [data-flx='channel.channel-header.group-dm-header-inner'] {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+html[data-td-palette] [data-flx^='channel.channel-header.dm-name-wrapper'] {
+	margin-inline-start: 0;
+}
+html[data-td-palette] [data-flx='channel.channel-header.avatar-wrapper--2'] > svg:first-child {
+	box-sizing: border-box;
+	flex: none;
+	width: 40px;
+	height: 40px;
+	padding: 10px;
+	margin-inline-end: 12px;
+	border-radius: 12px;
+	background: var(--td-p3);
+}
+/* a mention of me: a soft blue field, not a yellow stripe */
+html[data-td-palette] [class*='Message.module__messageMentioned___'] {
+	--message-mention-bg: rgb(37 71 244 / 0.11);
+	--message-mention-bg-hover: rgb(37 71 244 / 0.16);
+	border-radius: 14px;
+	background-color: var(--message-mention-bg);
+	box-shadow: none;
+}
+html[data-td-palette] [class*='Message.module__messageMentioned___']::before,
+html[data-td-palette] [class*='Message.module__messageMentioned___']::after {
+	display: none;
+}
+html[data-td-palette] [data-flx='teamdesk.inbox'] [class*='KeybindHint.module__keybindHint___'] {
+	gap: 4px;
+	padding: 1px 6px;
+	border: 1px solid var(--border-color);
+	border-radius: 6px;
+}
+html[data-td-palette] [data-flx='teamdesk.inbox'] [class*='KeybindHint.module__key'] {
+	min-width: 0;
+	height: auto;
+	padding: 0;
+	border: 0;
+	background: none;
+	box-shadow: none;
+	color: var(--td-tx3);
+	font: 500 11px/1.5 inherit;
+	font-family: inherit;
+	text-transform: capitalize;
+}
+/* row actions wait for the pointer or the keyboard */
+@media (hover: hover) {
+	html[data-td-palette] [data-flx='teamdesk.inbox'] [data-flx='app.channel-item.channel-item-core.channel-item-actions'] {
+		display: none;
+	}
+	html[data-td-palette] [data-flx='teamdesk.inbox'] :is(:hover, :focus-within) > * [data-flx='app.channel-item.channel-item-core.channel-item-actions'] {
+		display: flex;
+	}
+}
+
+/* ---------- 19. Call page: controls always there, tiles fill the space ---------- */
+html[data-td-palette] [data-flx='teamdesk.call'] [class*='VoiceCallView.module__voiceRoot___'] {
+	--voice-hud-opacity: 1 !important;
+	--voice-edge-gradient-base: transparent;
+	--voice-edge-gradient-mid: transparent;
+	--voice-edge-gradient-feather: transparent;
+}
+html[data-td-palette] [data-flx='teamdesk.call'] [data-flx='voice.compact-voice-call-view.compact-voice-call-view-inner.section.voice-root-pointer-activity'] {
+	--compact-call-grid-safe-top: 0px;
+	--compact-call-grid-safe-bottom: 0px;
+	--compact-call-control-padding-top: 2px;
+	--compact-call-control-padding-bottom: 20px;
+	cursor: auto;
+}
+html[data-td-palette] [data-flx='teamdesk.call'] [data-flx='voice.compact-voice-call-view.compact-voice-call-view-inner.control-bar-section'] {
+	position: relative;
+	flex: none;
+	opacity: 1;
+	pointer-events: auto;
+}
+html[data-td-palette] [data-flx='teamdesk.call'] [data-flx='voice.compact-voice-call-view.compact-voice-call-view-inner.control-bar-section']::before {
+	display: none;
+}
+html[data-td-palette] [data-flx='teamdesk.call'] [class*='VoiceCallView.module__lkParticipantMetadata'] {
+	opacity: 1;
+	visibility: visible;
+}
+html[data-td-palette] [data-flx='voice.voice-participant-tile.voice-participant-tile-inner.participant-connection-text'] {
+	display: none;
+}
+html[data-td-palette] [class*='VoiceCallView.module__lkParticipantMetadata___'] {
+	inset: 12px;
+}
+html[data-td-palette] [class*='VoiceCallView.module__lkParticipantMetadataItem___'] {
+	padding: 4px 9px;
+	border: 0;
+	border-radius: 8px;
+	background: rgb(0 0 0 / 0.63);
+	box-shadow: none;
+}
+html[data-td-palette] [data-flx='teamdesk.call'] [data-flx='voice.voice-grid-layout.grid'] {
+	--td-columns: 1;
+	display: grid;
+	grid-template-columns: repeat(var(--td-columns), minmax(0, 1fr));
+	grid-auto-rows: minmax(0, 1fr);
+	gap: 12px;
+	padding: 18px;
+	align-content: stretch;
+}
+html[data-td-palette] [data-flx='teamdesk.call'] [data-flx='voice.voice-grid-layout.grid']:has(> :nth-child(2)) {
+	--td-columns: 2;
+}
+html[data-td-palette] [data-flx='teamdesk.call'] [data-flx='voice.voice-grid-layout.grid']:has(> :nth-child(5)) {
+	--td-columns: 3;
+}
+html[data-td-palette] [data-flx='teamdesk.call'] [data-flx='voice.voice-grid-layout.grid']:has(> :nth-child(10)) {
+	--td-columns: 4;
+}
+html[data-td-palette] [data-flx='teamdesk.call'] [data-flx='voice.voice-grid-layout.grid-item'] {
+	width: auto;
+	min-width: 0;
+	min-height: 0;
+	aspect-ratio: auto;
+}
+html[data-td-palette] [data-flx='teamdesk.call'] [data-flx='voice.voice-grid-layout.grid-item'] [class*='VoiceCallView.module__lkParticipantTile___'] {
+	height: 100%;
+	aspect-ratio: auto;
+}
+html[data-td-palette] [data-flx='teamdesk.call'] [data-flx='voice.voice-grid-layout.grid-item'] video {
+	border-radius: 16px;
+	object-fit: cover;
+}
+/* the speaker is outlined once, on the tile, in the accent colour */
+html[data-td-palette] [class*='VoiceCallView.module__lkParticipantTile___']::after {
+	border-color: #4a6bff;
+	border-radius: 16px;
+}
+html[data-td-palette] [class*='VoiceCallView.module__lkParticipantTile___'][data-speaking='true'] {
+	box-shadow: none;
+}
+html[data-td-palette] [class*='VoiceParticipantTile.module__avatarRingSpeaking___'] {
+	box-shadow: none;
+}
+/* shared screen in the middle, people in a strip on the right */
+html[data-td-palette] [data-flx='teamdesk.call'] [data-flx='voice.voice-call-layout-content.focus-layout-node.focus-layout'] {
+	padding: 18px;
+}
+html[data-td-palette] [data-flx='teamdesk.call'] [data-flx='voice.voice-call-layout-content.focus-layout-node.focus-layout']:has([data-flx='voice.voice-call-layout-content.focus-layout-node.members-row']) {
+	padding-inline-end: 230px;
+}
+html[data-td-palette] [data-flx='teamdesk.call'] [data-flx='voice.voice-call-layout-content.focus-layout-node.members-row'] {
+	inset: 18px 18px 18px auto;
+	width: 200px;
+	height: auto;
+	padding: 0;
+	align-items: stretch;
+	overflow: hidden auto;
+}
+html[data-td-palette] [data-flx='teamdesk.call'] [data-flx='voice.voice-call-layout-content.focus-layout-node.members-row-inner'] {
+	flex: 1;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 10px;
+	min-width: 0;
+	margin: 0;
+}
+html[data-td-palette] [data-flx='teamdesk.call'] [data-flx='voice.voice-call-layout-content.focus-layout-node.members-row-tile'] {
+	flex: 0 1 190px;
+	width: 100%;
+	min-height: 96px;
+	aspect-ratio: auto;
+}
+html[data-td-palette] [data-flx='teamdesk.call'] [data-flx='voice.voice-call-layout-content.focus-layout-node.members-row-tile'] [class*='VoiceCallView.module__lkParticipantTile___'] {
+	aspect-ratio: auto;
+	border-radius: 16px;
+}
+html[data-td-palette] [data-flx='teamdesk.call'] [class*='VoiceCallView.module__focusLayoutMain___'] {
+	max-width: none;
+	height: 100%;
+	max-height: none;
+	aspect-ratio: auto;
+	border-radius: 16px;
+}
+html[data-td-palette] [data-flx='teamdesk.call'] [class*='VoiceCallView.module__focusMembersToggleWrap___'],
+html[data-td-palette] [data-flx='teamdesk.call'] [class*='VoiceCallView.module__focusMembersRowDivider___'] {
+	display: none;
+}
+/* inside the call chat: one plain field, as in a thread */
+html[data-td-palette] [data-flx='teamdesk.call'] [data-flx='teamdesk.format-bar'] {
+	display: none;
+}
+/* the small call panel above my name is for other screens, not for the call itself */
+html[data-td-palette]:has([data-flx='teamdesk.call']) [class*='UserArea.module__voiceConnectionWrapper___'],
+html[data-td-palette]:has([data-flx='teamdesk.call']) [data-flx^='voice.voice-connection-status.resolved'] {
+	display: none;
+}
+html[data-td-palette] [data-flx='teamdesk.call'] [data-flx='voice.compact-voice-call-view.compact-voice-call-view-inner.voice-call-corner-controls'],
+html[data-td-palette] [data-flx='teamdesk.call'] [data-flx='voice.voice-call-corner-controls.wrap'] {
+	opacity: 0;
+}
+html[data-td-palette] [data-flx='teamdesk.call'] section:is(:hover, :focus-within) > div [data-flx='voice.voice-call-corner-controls.wrap'] {
+	opacity: 1;
+}
+html[data-td-palette] [data-flx='voice.voice-control-bar.voice-control-bar-inner.button.disconnect'] svg {
+	transform: rotate(135deg);
+}
+html[data-td-palette] [data-flx='teamdesk.call'] [data-flx='voice.voice-participant-tile.voice-participant-tile-inner.menu-button'] {
+	display: none;
+}
+html[data-td-palette] [data-flx='teamdesk.call'] [data-flx^='channel.textarea.textarea-buttons.textarea-button.expression-picker-toggle'] {
+	display: none;
+}
+
+/* ---------- 20. Phone header, threads, composer; direct chats ---------- */
+.td-contents {
+	display: flex;
+	flex: 1;
+	min-width: 0;
+	width: 100%;
+	height: 100%;
+}
+html[data-td-palette] [data-flx='channel.channel-header.search'] {
+	order: 3;
+}
+html[data-td-palette] [data-flx='channel.channel-header.header-container']:has([data-flx^='channel.channel-header.desktop-button'], [data-flx='channel.channel-header.avatar-wrapper--2']) [data-flx='channel.channel-header.overflow-slot.pins'] {
+	position: static;
+	display: flex;
+	visibility: visible;
+	pointer-events: auto;
+}
+html[data-td-palette] .td-direct [data-flx^='channel.message-username'] {
+	display: none;
+}
+html[data-td-palette] [data-flx='teamdesk.inbox'] [data-flx='teamdesk.mention-row'][aria-current] {
+	background: var(--td-sel);
+}
+html[data-td-palette] {
+	--markup-mention-fill: transparent;
+	--markup-mention-border: transparent;
+	--markup-mention-color: var(--td-accent-soft);
+}
+html[data-td-palette] [data-td-own] {
+	--markup-mention-color: #fff;
+}
+html[data-td-palette] [data-flx='app.mobile-bottom-nav.container'] [aria-current='page'] {
+	color: var(--td-accent-soft);
+}
+html[data-td-palette] [data-flx='app.mobile-bottom-nav.container'] svg {
+	width: 22px;
+	height: 22px;
+}
+html[data-td-palette] [data-flx='app.mobile-bottom-nav.container'] span {
+	font-size: 11px;
+}
+@media (max-width: 768px) {
+	html[data-td-palette] [data-flx='channel.channel-header.back-icon-bold'] {
+		width: 20px;
+		height: 20px;
+	}
+	html[data-td-palette] [data-flx='channel.channel-header.channel-name--3'] {
+		font-size: 17px;
+	}
+}
+html[data-td-palette] .td-direct [data-flx^='channel.user-message.message-author-info'] {
+	display: none;
+}
+@media (max-width: 768px) {
+	/* a round field between the plus and the buttons */
+	html[data-td-palette] [data-flx='channel.lexical-channel-textarea-content.content-area-dense'] {
+		margin-block: 6px;
+		padding: 2px 14px !important;
+		border-radius: 20px;
+		background: var(--td-p3);
+	}
+	html[data-td-palette] [data-flx^='channel.textarea.textarea-buttons.textarea-button.expression-picker-toggle'] {
+		color: var(--td-tx2);
+	}
+	html[data-td-palette] .td-contents [data-flx^='channel.user-message.message-content'] {
+		margin-inline-start: 10px;
+	}
+}
+
+[data-flx='channel.user-message.message-content--2']:has(> .td-failed),
+html[data-td-palette] [data-td-own] [data-flx^='channel.user-message.message-content']:has(.td-failed) {
+	background: color-mix(in srgb, var(--td-accent) 55%, var(--td-bg));
+}
+html[data-td-palette] [data-flx^='channel.user-message.message-content'] .td-failed {
+	color: #ffd2d4;
+}

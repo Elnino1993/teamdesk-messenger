@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import ChannelChatReveal from '@app/features/channel/state/ChannelChatReveal';
+import {CallChat} from '@app/features/teamdesk/calls/TeamDeskCall';
 import Channels from '@app/features/channel/state/Channels';
 import * as VoiceStateCommands from '@app/features/devtools/commands/VoiceStateCommands';
 import {MORE_OPTIONS_DESCRIPTOR, TURN_OFF_CAMERA_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors';
@@ -107,10 +109,10 @@ import {
 	GearIcon,
 	MicrophoneIcon,
 	MicrophoneSlashIcon,
-	MonitorArrowUpIcon,
-	PhoneXIcon,
-	SpeakerHighIcon,
-	SpeakerSlashIcon,
+	MonitorIcon,
+	PhoneIcon,
+	ChatCircleTextIcon,
+	HeadphonesIcon,
 	VideoCameraIcon,
 	VideoCameraSlashIcon,
 } from '@phosphor-icons/react';
@@ -695,13 +697,11 @@ const VoiceControlBarInner = observer(function VoiceControlBarInner() {
 						>
 							{isMutePressed ? (
 								<MicrophoneSlashIcon
-									weight="fill"
 									className={styles.icon}
 									data-flx="voice.voice-control-bar.voice-control-bar-inner.icon"
 								/>
 							) : (
 								<MicrophoneIcon
-									weight="fill"
 									className={styles.icon}
 									data-flx="voice.voice-control-bar.voice-control-bar-inner.icon--2"
 								/>
@@ -762,14 +762,12 @@ const VoiceControlBarInner = observer(function VoiceControlBarInner() {
 							data-flx="voice.voice-control-bar.voice-control-bar-inner.button.undefined--2"
 						>
 							{isDeafenPressed ? (
-								<SpeakerSlashIcon
-									weight="fill"
+								<HeadphonesIcon
 									className={styles.icon}
 									data-flx="voice.voice-control-bar.voice-control-bar-inner.icon--3"
 								/>
 							) : (
-								<SpeakerHighIcon
-									weight="fill"
+								<HeadphonesIcon
 									className={styles.icon}
 									data-flx="voice.voice-control-bar.voice-control-bar-inner.icon--4"
 								/>
@@ -820,13 +818,11 @@ const VoiceControlBarInner = observer(function VoiceControlBarInner() {
 					>
 						{isCameraEnabled ? (
 							<VideoCameraIcon
-								weight="fill"
 								className={styles.icon}
 								data-flx="voice.voice-control-bar.voice-control-bar-inner.icon--5"
 							/>
 						) : (
 							<VideoCameraSlashIcon
-								weight="fill"
 								className={styles.icon}
 								data-flx="voice.voice-control-bar.voice-control-bar-inner.icon--6"
 							/>
@@ -876,8 +872,7 @@ const VoiceControlBarInner = observer(function VoiceControlBarInner() {
 						aria-pressed={isScreenShareEnabled}
 						data-flx="voice.voice-control-bar.voice-control-bar-inner.button.undefined--4"
 					>
-						<MonitorArrowUpIcon
-							weight="bold"
+						<MonitorIcon
 							className={styles.icon}
 							data-flx="voice.voice-control-bar.voice-control-bar-inner.icon--7"
 						/>
@@ -930,7 +925,7 @@ const VoiceControlBarInner = observer(function VoiceControlBarInner() {
 					aria-label={disconnectLabel}
 					data-flx="voice.voice-control-bar.voice-control-bar-inner.button.disconnect"
 				>
-					<PhoneXIcon
+					<PhoneIcon
 						weight="fill"
 						className={styles.icon}
 						data-flx="voice.voice-control-bar.voice-control-bar-inner.icon--9"
@@ -1007,7 +1002,7 @@ const VoiceControlBarInner = observer(function VoiceControlBarInner() {
 			) : (
 				micControl
 			)}
-			{outputControl}
+			{stageChannel && outputControl}
 			{stageChannel ? (
 				<StageControlSlot
 					shown={stageSpeaker}
@@ -1053,8 +1048,22 @@ const VoiceControlBarInner = observer(function VoiceControlBarInner() {
 					/>
 				</StageControlSlot>
 			)}
-			{moreControl}
-			{separator}
+			{!stageChannel && outputControl}
+			{!stageChannel && channelId && (
+				<button
+					type="button"
+					className={clsx(styles.button, styles.buttonUnmuted)}
+					aria-label="Чат звонка"
+					title="Чат звонка"
+					aria-pressed={isMobile ? undefined : CallChat.open}
+					onClick={() => (isMobile ? ChannelChatReveal.request(channelId) : CallChat.set(!CallChat.open))}
+					data-flx="teamdesk.call-chat-button"
+				>
+					<ChatCircleTextIcon className={styles.icon} />
+				</button>
+			)}
+			{(stageChannel || isMobile) && moreControl}
+			{stageChannel && separator}
 			{disconnectControl}
 			{canStopWatchingFocusedStream && (
 				<Tooltip

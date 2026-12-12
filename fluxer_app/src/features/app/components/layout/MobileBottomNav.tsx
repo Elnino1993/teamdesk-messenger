@@ -12,14 +12,12 @@ import Navigation from '@app/features/navigation/state/Navigation';
 import * as RouterUtils from '@app/features/navigation/utils/RouterUtils';
 import {createNamedLoadableComponent} from '@app/features/platform/components/loadable/LoadableComponent';
 import {useLocation} from '@app/features/platform/components/router/RouterReact';
-import {StatusAwareAvatar} from '@app/features/ui/components/StatusAwareAvatar';
 import {useClearedOnInput} from '@app/features/ui/hooks/useLayoutHeldUntilInput';
-import type {User} from '@app/features/user/models/User';
 import {useConnectedVoiceSession} from '@app/features/voice/hooks/useConnectedVoiceSession';
 import StageChannels from '@app/features/voice/state/StageChannels';
 import {ChannelTypes} from '@fluxer/constants/src/ChannelConstants';
 import {Trans, useLingui} from '@lingui/react/macro';
-import {BellIcon, HouseIcon} from '@phosphor-icons/react';
+import {BellIcon, ChatCircleTextIcon, CheckSquareIcon, UserIcon} from '@phosphor-icons/react';
 import {clsx} from 'clsx';
 import {observer} from 'mobx-react-lite';
 import {useCallback, useEffect, useRef, useState} from 'react';
@@ -36,18 +34,18 @@ const DirectCallLobbyBottomSheet = createNamedLoadableComponent<Record<string, u
 });
 
 interface MobileBottomNavProps {
-	currentUser: User;
 	inert: boolean;
 }
 
-export const MobileBottomNav = observer(({currentUser, inert}: MobileBottomNavProps) => {
+export const MobileBottomNav = observer(({inert}: MobileBottomNavProps) => {
 	const {i18n} = useLingui();
 	const location = useLocation();
 	const lastChannelRef = useRef<{guildId: string | null; channelId: string | null} | null>(null);
 	const [voiceLobbyOpen, setVoiceLobbyOpen] = useState(false);
 	const [voiceLobbyLoaded, setVoiceLobbyLoaded] = useState(false);
 	const isHomeActive = Routes.isChannelRoute(location.pathname);
-	const isNotificationsActive = location.pathname === Routes.NOTIFICATIONS;
+	const isTasksActive = location.pathname === Routes.NOTIFICATIONS && location.search.includes('view=tasks');
+	const isNotificationsActive = location.pathname === Routes.NOTIFICATIONS && !isTasksActive;
 	const isYouActive = location.pathname === Routes.YOU;
 	const {channel: voiceChannel, guild: voiceGuild, isConnected: isConnectedToVoice} = useConnectedVoiceSession();
 	const lastStageRef = useRef<string | null>(null);
@@ -83,18 +81,18 @@ export const MobileBottomNav = observer(({currentUser, inert}: MobileBottomNavPr
 	}, [location.pathname]);
 	const handleHomeNavigation = useCallback(() => {
 		const last = lastChannelRef.current;
-		if (last?.channelId && (isNotificationsActive || isYouActive)) {
+		if (last?.channelId && (isNotificationsActive || isTasksActive || isYouActive)) {
 			NavigationCommands.selectChannel(last.guildId ?? undefined, last.channelId);
 		} else {
 			NavigationCommands.deselectGuild();
 		}
-	}, [isNotificationsActive, isYouActive]);
+	}, [isNotificationsActive, isTasksActive, isYouActive]);
 	const handleNavigation = useCallback(
 		(path: string) => {
-			if (location.pathname === path) return;
+			if (location.pathname + location.search === path) return;
 			RouterUtils.transitionTo(path);
 		},
-		[location.pathname],
+		[location.pathname, location.search],
 	);
 	const handleVoiceIndicatorPress = useCallback(() => {
 		setVoiceLobbyLoaded(true);
@@ -118,9 +116,9 @@ export const MobileBottomNav = observer(({currentUser, inert}: MobileBottomNavPr
 					aria-current={isHomeActive ? 'page' : undefined}
 					data-flx="app.mobile-bottom-nav.nav-button.home-navigation"
 				>
-					<HouseIcon weight="fill" className={styles.icon} data-flx="app.mobile-bottom-nav.icon" />
+					<ChatCircleTextIcon className={styles.icon} data-flx="app.mobile-bottom-nav.icon" />
 					<span className={styles.label} data-flx="app.mobile-bottom-nav.label">
-						<Trans>Home</Trans>
+						Чаты
 					</span>
 				</button>
 				{showVoiceButton && (
@@ -152,14 +150,24 @@ export const MobileBottomNav = observer(({currentUser, inert}: MobileBottomNavPr
 				)}
 				<button
 					type="button"
+					onClick={() => handleNavigation(`${Routes.NOTIFICATIONS}?view=tasks`)}
+					className={clsx(styles.navButton, isTasksActive ? styles.navButtonActive : styles.navButtonInactive)}
+					aria-current={isTasksActive ? 'page' : undefined}
+					data-flx="app.mobile-bottom-nav.nav-button.tasks"
+				>
+					<CheckSquareIcon className={styles.icon} />
+					<span className={styles.label}>Задачи</span>
+				</button>
+				<button
+					type="button"
 					onClick={() => handleNavigation(Routes.NOTIFICATIONS)}
 					className={clsx(styles.navButton, isNotificationsActive ? styles.navButtonActive : styles.navButtonInactive)}
 					aria-current={isNotificationsActive ? 'page' : undefined}
 					data-flx="app.mobile-bottom-nav.nav-button.navigation"
 				>
-					<BellIcon weight="fill" className={styles.icon} data-flx="app.mobile-bottom-nav.icon--3" />
+					<BellIcon className={styles.icon} data-flx="app.mobile-bottom-nav.icon--3" />
 					<span className={styles.label} data-flx="app.mobile-bottom-nav.label--3">
-						<Trans>Notifications</Trans>
+						Уведомления
 					</span>
 				</button>
 				<button
@@ -169,14 +177,9 @@ export const MobileBottomNav = observer(({currentUser, inert}: MobileBottomNavPr
 					aria-current={isYouActive ? 'page' : undefined}
 					data-flx="app.mobile-bottom-nav.nav-button.navigation--2"
 				>
-					<StatusAwareAvatar
-						user={currentUser}
-						size={24}
-						showOffline={true}
-						data-flx="app.mobile-bottom-nav.status-aware-avatar"
-					/>
+					<UserIcon className={styles.icon} />
 					<span className={styles.label} data-flx="app.mobile-bottom-nav.label--4">
-						<Trans>You</Trans>
+						Профиль
 					</span>
 				</button>
 			</nav>

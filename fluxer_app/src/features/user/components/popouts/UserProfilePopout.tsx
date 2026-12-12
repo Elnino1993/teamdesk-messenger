@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import {PersonCard} from '@app/features/teamdesk/dialogs/TeamDeskCards';
 import {UserSettingsModal} from '@app/features/app/components/dialogs/LoadableSettingsModals';
 import {CustomStatusDisplay} from '@app/features/app/components/shared/custom_status_display/CustomStatusDisplay';
 import {useHover} from '@app/features/app/hooks/useHover';
@@ -398,6 +399,20 @@ export const UserProfilePopout: React.FC<UserProfilePopoutProps> = observer(
 				>
 					{isBlocked ? i18n._(OPEN_DM_DESCRIPTOR) : <Trans context="message-action">Message</Trans>}
 				</Button>
+			);
+		}
+		if (!isWebhook) {
+			return (
+				<FocusRingScope containerRef={popoutContainerRef}>
+					<div ref={popoutContainerRef}>
+						<PersonCard
+							user={user}
+							bio={profileData?.bio}
+							onClose={requestClose}
+							onEdit={isCurrentUser && canOpenProfileEditor(user) ? handleEditProfile : undefined}
+						/>
+					</div>
+				</FocusRingScope>
 			);
 		}
 		return (

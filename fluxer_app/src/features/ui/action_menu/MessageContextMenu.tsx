@@ -1,8 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import {PlusIcon} from '@phosphor-icons/react';
+import Channels from '@app/features/channel/state/Channels';
+import {MessageMenuItems} from '@app/features/teamdesk/dialogs/TeamDeskCards';
 import Accessibility from '@app/features/accessibility/state/Accessibility';
 import {messageActionMenuItemIds, useMessageActionMenuData} from '@app/features/channel/components/MessageActionMenu';
-import {getEffectiveContent, triggerAddReaction} from '@app/features/channel/components/MessageActionUtils';
+import { triggerAddReaction} from '@app/features/channel/components/MessageActionUtils';
 import {
 	QuickReactionEmoji,
 	REACT_WITH_EMOJI_DESCRIPTOR,
@@ -13,7 +16,7 @@ import type {Channel} from '@app/features/channel/models/Channel';
 import type {FlatEmoji} from '@app/features/emoji/types/EmojiTypes';
 import {
 	COPY_LINK_DESCRIPTOR,
-	COPY_TEXT_DESCRIPTOR,
+	
 	OPEN_LINK_DESCRIPTOR,
 } from '@app/features/i18n/utils/CommonMessageDescriptors';
 import {getCachedNumberFormat} from '@app/features/i18n/utils/IntlCache';
@@ -36,7 +39,6 @@ import {SubMenu as MenuItemSubmenu, useContextMenuClose} from '@app/features/ui/
 import contextMenuStyles from '@app/features/ui/action_menu/ContextMenu.module.css';
 import {CopyIdIcon, CopyLinkIcon, CopyTextIcon, OpenLinkIcon} from '@app/features/ui/action_menu/ContextMenuIcons';
 import type {MediaMenuHandlers} from '@app/features/ui/action_menu/items/MediaMenuData';
-import {TranslateMenuItems} from '@app/features/ui/action_menu/items/TranslateMenuItems';
 import {WebSearchMenuItems} from '@app/features/ui/action_menu/items/WebSearchMenuItems';
 import {MenuGroup} from '@app/features/ui/action_menu/MenuGroup';
 import {MenuItem} from '@app/features/ui/action_menu/MenuItem';
@@ -56,14 +58,6 @@ import {observer} from 'mobx-react-lite';
 import type React from 'react';
 import {useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
 
-const OTHER_REACTION_DESCRIPTOR = msg({
-	message: 'Other reaction…',
-	comment: 'Message action that opens the full reaction picker.',
-});
-const REMOVE_REACTIONS_DESCRIPTOR = msg({
-	message: 'Remove reactions',
-	comment: 'Message action that removes a specific reaction from the selected message.',
-});
 const MORE_MEDIA_ACTIONS_DESCRIPTOR = msg({
 	message: 'More media actions',
 	comment: 'Submenu label that contains additional media context menu actions.',
@@ -81,7 +75,7 @@ const PRESS_SHORTCUT_TO_REACT_DESCRIPTOR = msg({
 	comment:
 		'Tooltip hint for a quick reaction in the message context menu. Preserve {shortcut}; it is a keyboard key such as 1.',
 });
-const QUICK_REACTION_SHORTCUTS = ['1', '2', '3', '4'] as const;
+const QUICK_REACTION_SHORTCUTS = ['1', '2', '3', '4', '5'] as const;
 
 interface SelectionSnapshot {
 	text: string;
@@ -433,7 +427,7 @@ export const MessageContextMenu: React.FC<MessageContextMenuProps> = observer(
 				sourceChannel,
 				onOpenReactionsSheet: handleOpenReactionsModal,
 				onOpenEmojiPicker: handleOpenEmojiPickerAction,
-				quickReactionCount: 4,
+				quickReactionCount: 5,
 				submenuReactionCount: 16,
 				hideReply,
 			});
@@ -498,39 +492,11 @@ export const MessageContextMenu: React.FC<MessageContextMenuProps> = observer(
 		}
 		const ids = messageActionMenuItemIds;
 		const addReactionItem = itemById.get(ids.addReaction);
-		const viewReactionsItem = itemById.get(ids.viewReactions);
-		const removeAllReactionsItem = itemById.get(ids.removeAllReactions);
-		const editItem = itemById.get(ids.edit);
-		const replyItem = itemById.get(ids.reply);
-		const forwardItem = itemById.get(ids.forward);
-		const createThreadItem = itemById.get(ids.createThread);
-		const crosspostItem = itemById.get(ids.crosspost);
-		const copyMessageItem = itemById.get(ids.copyMessage);
-		const pinMessageItem = itemById.get(ids.pinMessage);
-		const bookmarkMessageItem = itemById.get(ids.bookmarkMessage);
-		const markUnreadItem = itemById.get(ids.markUnread);
-		const copyMessageLinkItem = itemById.get(ids.copyMessageLink);
-		const speakMessageItem = itemById.get(ids.speakMessage);
-		const suppressEmbedsItem = itemById.get(ids.suppressEmbeds);
-		const deleteItem = itemById.get(ids.deleteMessage);
-		const reportMessageItem = itemById.get(ids.reportMessage);
-		const copyMessageIdItem = itemById.get(ids.copyMessageId);
-		const debugMessageItem = itemById.get(ids.debugMessage);
-		const canShowRemoveReactionsSubmenu = Boolean(removeAllReactionsItem) && reactions.length > 0;
-		const hasMessageContent = Boolean(copyMessageItem);
-		const copyTextAvailable = !excludeMediaActions && hasMessageContent;
-		const messageTextContent = getEffectiveContent(message).trim();
-		const translateText = selectionText || messageTextContent;
-		const renderCopyTextItem = () => {
-			if (!copyTextAvailable || !copyMessageItem) return null;
-			return renderDataMenuItem(copyMessageItem, 'copy-message', i18n._(COPY_TEXT_DESCRIPTOR));
-		};
 		const hasSelectionGroup = Boolean(selectionText);
 		const renderReactionsHeader = () => {
 			const showQuickReactions = quickReactionRowVisible && quickReactionEmojis.length > 0;
 			const showAddReaction = Boolean(addReactionItem);
-			const showViewReactions = Boolean(viewReactionsItem) && reactions.length > 0;
-			if (!showQuickReactions && !showAddReaction && !showViewReactions) {
+			if (!showQuickReactions) {
 				return null;
 			}
 			return (
@@ -549,129 +515,18 @@ export const MessageContextMenu: React.FC<MessageContextMenuProps> = observer(
 									data-flx="ui.action-menu.message-context-menu.render-reactions-header.quick-reaction-context-menu-item"
 								/>
 							))}
+							{showAddReaction && (
+								<BaseContextMenu.Item
+									className={contextMenuStyles.quickReactionItem}
+									onClick={handleOpenEmojiPickerAction}
+									label="Другая реакция"
+									aria-label="Другая реакция"
+								>
+									<PlusIcon size={18} />
+								</BaseContextMenu.Item>
+							)}
 						</BaseContextMenu.Group>
 					)}
-					{showAddReaction && addReactionItem && (
-						<MenuItemSubmenu
-							label={addReactionItem.label}
-							onTriggerSelect={handleOpenEmojiPickerAction}
-							render={() => (
-								<>
-									{submenuReactionEmojis.length > 0 && (
-										<MenuGroup data-flx="ui.action-menu.message-context-menu.render-reactions-header.menu-group--2">
-											{submenuReactionEmojis.map((emoji) => (
-												<AddReactionSubmenuItem
-													key={`${emoji.id ?? ''}:${emoji.name}`}
-													emoji={emoji}
-													onSelect={handleQuickReact}
-													data-flx="ui.action-menu.message-context-menu.render-reactions-header.add-reaction-submenu-item.quick-react"
-												/>
-											))}
-										</MenuGroup>
-									)}
-									<MenuGroup data-flx="ui.action-menu.message-context-menu.render-reactions-header.menu-group--3">
-										<MenuItem
-											onClick={handleOpenEmojiPickerAction}
-											data-flx="ui.action-menu.message-context-menu.render-reactions-header.menu-item.open-emoji-picker"
-										>
-											{i18n._(OTHER_REACTION_DESCRIPTOR)}
-										</MenuItem>
-									</MenuGroup>
-								</>
-							)}
-							data-flx="ui.action-menu.message-context-menu.render-reactions-header.menu-item-submenu"
-						/>
-					)}
-					{showViewReactions && viewReactionsItem && renderDataMenuItem(viewReactionsItem, 'view-reactions')}
-				</MenuGroup>
-			);
-		};
-		const renderInteractionGroup = () => {
-			if (!editItem && !replyItem && !forwardItem && !createThreadItem && !crosspostItem) return null;
-			return (
-				<MenuGroup data-flx="ui.action-menu.message-context-menu.render-interaction-group.menu-group">
-					{editItem && renderDataMenuItem(editItem, 'edit')}
-					{replyItem && renderDataMenuItem(replyItem, 'reply')}
-					{forwardItem && renderDataMenuItem(forwardItem, 'forward')}
-					{createThreadItem && renderDataMenuItem(createThreadItem, 'create-thread')}
-					{crosspostItem && renderDataMenuItem(crosspostItem, 'crosspost')}
-				</MenuGroup>
-			);
-		};
-		const renderUtilityGroup = () => {
-			const hasAny =
-				copyTextAvailable ||
-				pinMessageItem ||
-				bookmarkMessageItem ||
-				markUnreadItem ||
-				copyMessageLinkItem ||
-				speakMessageItem;
-			if (!hasAny) return null;
-			return (
-				<MenuGroup data-flx="ui.action-menu.message-context-menu.render-utility-group.menu-group">
-					{renderCopyTextItem()}
-					{pinMessageItem && renderDataMenuItem(pinMessageItem, 'pin-message')}
-					{bookmarkMessageItem && renderDataMenuItem(bookmarkMessageItem, 'bookmark-message')}
-					{markUnreadItem && renderDataMenuItem(markUnreadItem, 'mark-unread')}
-					{copyMessageLinkItem && renderDataMenuItem(copyMessageLinkItem, 'copy-message-link')}
-					{speakMessageItem && renderDataMenuItem(speakMessageItem, 'speak-message')}
-					{suppressEmbedsItem && renderDataMenuItem(suppressEmbedsItem, 'suppress-embeds')}
-				</MenuGroup>
-			);
-		};
-		const renderDangerGroup = () => {
-			const hasAny = canShowRemoveReactionsSubmenu || removeAllReactionsItem || deleteItem || reportMessageItem;
-			if (!hasAny) return null;
-			return (
-				<MenuGroup data-flx="ui.action-menu.message-context-menu.render-danger-group.menu-group">
-					{canShowRemoveReactionsSubmenu && (
-						<MenuItemSubmenu
-							label={i18n._(REMOVE_REACTIONS_DESCRIPTOR)}
-							danger
-							render={() => (
-								<RemoveReactionsSubmenu
-									reactions={reactions}
-									channelId={message.channelId}
-									messageId={message.id}
-									data-flx="ui.action-menu.message-context-menu.render-danger-group.remove-reactions-submenu"
-								/>
-							)}
-							data-flx="ui.action-menu.message-context-menu.render-danger-group.menu-item-submenu"
-						/>
-					)}
-					{removeAllReactionsItem && renderDataMenuItem(removeAllReactionsItem, 'remove-all-reactions')}
-					{deleteItem && renderDataMenuItem(deleteItem, 'delete')}
-					{reportMessageItem && renderDataMenuItem(reportMessageItem, 'report-message')}
-				</MenuGroup>
-			);
-		};
-		const renderIdGroup = () => {
-			if (!copyMessageIdItem && !debugMessageItem) return null;
-			return (
-				<MenuGroup data-flx="ui.action-menu.message-context-menu.render-id-group.menu-group">
-					{copyMessageIdItem && (
-						<MenuItem
-							key="copy-message-id"
-							icon={copyMessageIdItem.icon}
-							danger={copyMessageIdItem.danger}
-							disabled={copyMessageIdItem.disabled}
-							hint={copyMessageIdItem.hint}
-							shortcut={copyMessageIdItem.shortcut}
-							closeOnSelect={copyMessageIdItem.closeOnSelect}
-							onClick={(event) => {
-								if (event.shiftKey) {
-									void TextCopyCommands.copy(i18n, `${message.channelId}-${message.id}`);
-									onClose();
-									return;
-								}
-								copyMessageIdItem.onClick?.(event);
-							}}
-							data-flx="ui.action-menu.message-context-menu.render-id-group.menu-item.click"
-						>
-							{copyMessageIdItem.label}
-						</MenuItem>
-					)}
-					{debugMessageItem && renderDataMenuItem(debugMessageItem, 'debug-message')}
 				</MenuGroup>
 			);
 		};
@@ -809,20 +664,15 @@ export const MessageContextMenu: React.FC<MessageContextMenuProps> = observer(
 						data-flx="ui.action-menu.message-context-menu.web-search-menu-items"
 					/>
 				)}
-				{translateText && (
-					<TranslateMenuItems
-						selectionText={translateText}
-						onClose={onClose}
-						data-flx="ui.action-menu.message-context-menu.translate-menu-items"
-					/>
-				)}
-				{renderInteractionGroup()}
+				<MessageMenuItems
+					items={itemById}
+					text={message.content}
+					link={`${window.location.origin}/channels/${Channels.getChannel(message.channelId)?.guildId ?? '@me'}/${message.channelId}/${message.id}`}
+					onClose={onClose}
+				/>
 				{renderMediaInlineGroups()}
 				{renderEmbeddedLinkGroup()}
-				{renderUtilityGroup()}
-				{renderDangerGroup()}
 				{inlineStickerOrEmojiItems}
-				{renderIdGroup()}
 			</>
 		);
 	},

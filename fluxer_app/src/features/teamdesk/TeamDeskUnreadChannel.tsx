@@ -10,15 +10,13 @@ import ReadStates from '@app/features/read_state/state/ReadStates';
 import styles from '@app/features/teamdesk/TeamDeskInbox.module.css';
 import {initialsOf} from '@app/features/teamdesk/TeamDeskInitials';
 import * as NicknameUtils from '@app/features/user/utils/NicknameUtils';
-import {formatShortRelativeTime} from '@app/features/ui/utils/ShortRelativeTimeLabels';
+import {listTime} from '@app/features/teamdesk/TeamDeskTime';
 import {extractTimestamp} from '@fluxer/snowflake/src/SnowflakeUtils';
-import {useLingui} from '@lingui/react/macro';
 import {observer} from 'mobx-react-lite';
 import type React from 'react';
 
 /** A channel with unread messages, shown among the unread chats with its latest message. */
 export const TeamDeskUnreadChannel: React.FC<{guild: Guild; channel: Channel}> = observer(({guild, channel}) => {
-	const {i18n} = useLingui();
 	const last = Messages.getCachedMessages(channel.id)?.newest();
 	const mentions = ReadStates.getMentionCount(channel.id);
 	const unread = ReadStates.getUnreadCount(channel.id);
@@ -57,7 +55,7 @@ export const TeamDeskUnreadChannel: React.FC<{guild: Guild; channel: Channel}> =
 				)}
 			</span>
 			<span className="td-row-side">
-				{channel.lastMessageId && formatShortRelativeTime(i18n, extractTimestamp(channel.lastMessageId), '1m')}
+				{channel.lastMessageId && listTime(extractTimestamp(channel.lastMessageId))}
 				{mentions > 0 ? <em className="td-at">@</em> : <em>{unread || '•'}</em>}
 			</span>
 		</button>

@@ -14,6 +14,7 @@ import {MessageTimeoutIndicator} from '@app/features/channel/components/MessageT
 import {MessageUsername} from '@app/features/channel/components/MessageUsername';
 import {useMessageViewContext} from '@app/features/channel/components/MessageViewContext';
 import {ReplyPreview} from '@app/features/channel/components/ReplyPreview';
+import TeamDeskPrefs from '@app/features/teamdesk/TeamDeskPrefs';
 import {TeamDeskTaskChips} from '@app/features/teamdesk/TeamDeskTaskChips';
 import {TimestampWithTooltip} from '@app/features/channel/components/TimestampWithTooltip';
 import {createSystemMessage} from '@app/features/devtools/utils/CommandUtils';
@@ -22,7 +23,6 @@ import {checkEmojiAvailability} from '@app/features/expressions/utils/Expression
 import {isOriginalPoster} from '@app/features/forum/utils/ForumChannelUtils';
 import {RoleIcon} from '@app/features/guild/components/RoleIcon';
 import Guilds from '@app/features/guild/state/Guilds';
-import {TRY_AGAIN_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessageDescriptors';
 import {dropTrailingEmptyBlockquoteLines} from '@app/features/lexical/composer/blockquoteLines';
 import GuildMembers from '@app/features/member/state/GuildMembers';
 import * as MessageCommands from '@app/features/messaging/commands/MessageCommands';
@@ -56,7 +56,7 @@ import {MessageFlags, MessageStates, MessageTypes} from '@fluxer/constants/src/C
 import type {I18n} from '@lingui/core';
 import {msg} from '@lingui/core/macro';
 import {Trans, useLingui} from '@lingui/react/macro';
-import {ArrowsClockwiseIcon, BellSlashIcon, EyeIcon, WarningCircleIcon} from '@phosphor-icons/react';
+import { BellSlashIcon, EyeIcon, } from '@phosphor-icons/react';
 import {clsx} from 'clsx';
 import {observer} from 'mobx-react-lite';
 import {type MouseEvent, useCallback, useMemo} from 'react';
@@ -79,14 +79,6 @@ function getDisplayedContent(message: Message, i18n: I18n): string {
 const EDITED_DESCRIPTOR = msg({
 	message: '(edited)',
 	comment: 'Button or menu action label in the channel and chat user message. Keep it concise.',
-});
-const FAILED_TO_SEND_MESSAGE_HOLD_FOR_OPTIONS_DESCRIPTOR = msg({
-	message: 'Failed to send message. Hold for options.',
-	comment: 'Error message in the channel and chat user message.',
-});
-const FAILED_TO_SEND_MESSAGE_DESCRIPTOR = msg({
-	message: 'Failed to send message.',
-	comment: 'Error message in the channel and chat user message.',
 });
 const THIS_WAS_A_MESSAGE_DESCRIPTOR = msg({
 	message: 'This was a {silentMention} message.',
@@ -181,8 +173,7 @@ export const UserMessage = observer(() => {
 	const member = GuildMembers.getMember(guild?.id ?? '', author?.id ?? '');
 	const iconRole = previewOverrides?.iconRole !== undefined ? previewOverrides.iconRole : member?.getIconRole();
 	const mobileLayout = MobileLayout;
-	const shouldShowFailedFooter =
-		message.state === MessageStates.FAILED && (mobileLayout.enabled || shouldHideContent || !hasStyleableTextContent);
+	const shouldShowFailedFooter = message.state === MessageStates.FAILED;
 	const shouldApplyFailedTextStyling =
 		message.state === MessageStates.FAILED && !shouldHideContent && hasStyleableTextContent;
 	let messageStateClassName: string | undefined;
@@ -365,45 +356,24 @@ export const UserMessage = observer(() => {
 		if (!shouldShowFailedFooter) {
 			return null;
 		}
-		const failedLabel = mobileLayout.enabled
-			? i18n._(FAILED_TO_SEND_MESSAGE_HOLD_FOR_OPTIONS_DESCRIPTOR)
-			: i18n._(FAILED_TO_SEND_MESSAGE_DESCRIPTOR);
 		return (
-			<div className={styles.failedFooter} data-flx="channel.user-message.render-failed-footer.failed-footer">
-				<div
-					className={styles.failedFooterMessage}
-					data-flx="channel.user-message.render-failed-footer.failed-footer-message"
-				>
-					<WarningCircleIcon
-						weight="fill"
-						className={styles.failedFooterIcon}
-						data-flx="channel.user-message.render-failed-footer.failed-footer-icon"
-					/>
-					<span
-						className={styles.failedFooterLabel}
-						data-flx="channel.user-message.render-failed-footer.failed-footer-label"
-					>
-						{failedLabel}
-					</span>
-				</div>
-				{!mobileLayout.enabled && !previewContext && message.nonce && (
-					<button
-						type="button"
-						className={styles.failedRetryButton}
-						onClick={handleRetryFailedMessage}
-						data-flx="channel.user-message.render-failed-footer.failed-retry-button.retry-failed-message"
-					>
-						<ArrowsClockwiseIcon
-							weight="bold"
-							className={styles.failedRetryIcon}
-							data-flx="channel.user-message.render-failed-footer.failed-retry-icon"
-						/>
-						<span data-flx="channel.user-message.render-failed-footer.span">{i18n._(TRY_AGAIN_DESCRIPTOR)}</span>
-					</button>
+			<div className="td-failed" role="alert" data-flx="channel.user-message.render-failed-footer.failed-footer">
+				Не отправлено.
+				{!previewContext && message.nonce && (
+					<>
+						{' '}
+						<button type="button" onClick={handleRetryFailedMessage}>
+							Повторить
+						</button>
+						{' · '}
+						<button type="button" onClick={() => MessageCommands.deleteLocal(message.channelId, message.id)}>
+							Удалить
+						</button>
+					</>
 				)}
 			</div>
 		);
-	}, [handleRetryFailedMessage, message.nonce, mobileLayout.enabled, previewContext, shouldShowFailedFooter, i18n]);
+	}, [handleRetryFailedMessage, message.channelId, message.id, message.nonce, previewContext, shouldShowFailedFooter]);
 	if (message.type === MessageTypes.CLIENT_SYSTEM && message.author.id === FLUXERBOT_ID) {
 		return (
 			<SpoilerSyncProvider data-flx="channel.user-message.spoiler-sync-provider">
@@ -691,7 +661,7 @@ export const UserMessage = observer(() => {
 							{DateUtils.getFormattedTime(message.timestamp)}
 						</time>
 					)}
-					{!isEditing && <TeamDeskTaskChips content={message.content} />}
+					{!isEditing && TeamDeskPrefs.values.taskCards && <TeamDeskTaskChips content={message.content} />}
 					{!isEditing && <MessageBubbleFooter />}
 				</div>
 			)}

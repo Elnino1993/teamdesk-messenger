@@ -38,7 +38,7 @@ import {MenuBottomSheet} from '@app/features/ui/menu_bottom_sheet/MenuBottomShee
 import KeyboardMode from '@app/features/ui/state/KeyboardMode';
 import MobileLayout from '@app/features/ui/state/MobileLayout';
 import {Tooltip} from '@app/features/ui/tooltip/Tooltip';
-import {formatShortRelativeTime} from '@app/features/ui/utils/ShortRelativeTimeLabels';
+import {listTime} from '@app/features/teamdesk/TeamDeskTime';
 import type {User} from '@app/features/user/models/User';
 import UserGuildSettings from '@app/features/user/state/UserGuildSettings';
 import Users from '@app/features/user/state/Users';
@@ -233,7 +233,7 @@ const ResolvedDMListItem = observer(function ResolvedDMListItem({
 		transition: {duration: 0},
 	};
 	const relativeTime = channel.lastMessageId
-		? formatShortRelativeTime(i18n, extractTimestamp(channel.lastMessageId), '1m')
+		? listTime(extractTimestamp(channel.lastMessageId))
 		: null;
 	const shouldShowMessagePreviewSetting = (() => {
 		if (Accessibility.dmMessagePreviewMode === DMMessagePreviewMode.ALL) {

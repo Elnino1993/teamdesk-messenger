@@ -77,3 +77,35 @@ export function loadTasks(keys: ReadonlyArray<string>): Promise<void> {
 	if (!timer) timer = setTimeout(() => void flush(), 60);
 	return Promise.all(all).then(() => undefined);
 }
+
+/** Creates a task from a message. Returns the task, or why it did not work. */
+export async function createTaskFromMessage(
+	title: string,
+	description: string,
+): Promise<TeamDeskTask | 'signed-out' | 'error'> {
+	try {
+		const res = await fetch(`${TEAMDESK_ORIGIN}/api/messenger/tasks`, {
+			method: 'POST',
+			credentials: 'include',
+			headers: {'content-type': 'application/json'},
+			body: JSON.stringify({title, description: description.slice(0, 10_000)}),
+		});
+		if (res.status === 401) return 'signed-out';
+		if (!res.ok) return 'error';
+		return ((await res.json()) as {task: TeamDeskTask}).task;
+	} catch {
+		return 'error';
+	}
+}
+
+/** My open tasks, or why they could not be loaded. */
+export async function fetchMyTasks(): Promise<Array<TeamDeskTask> | 'signed-out' | 'error'> {
+	try {
+		const res = await fetch(`${TEAMDESK_ORIGIN}/api/messenger/tasks?mine=1`, {credentials: 'include'});
+		if (res.status === 401) return 'signed-out';
+		if (!res.ok) return 'error';
+		return ((await res.json()) as {tasks?: Array<TeamDeskTask>}).tasks ?? [];
+	} catch {
+		return 'error';
+	}
+}

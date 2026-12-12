@@ -65,7 +65,7 @@ const MAX_FRECENT_EMOJIS = 42;
 const MAX_FAVORITE_EMOJIS = 500;
 const MAX_COLLAPSED_CATEGORIES = 200;
 const USAGE_SYNC_DEBOUNCE_MS = 1_500;
-const DEFAULT_EMOJI_NAMES = ['thumbsup', 'ok_hand', 'tada', 'heart'];
+const DEFAULT_EMOJI_NAMES = ['thumbsup', 'ok_hand', 'tada', 'heart', 'joy'];
 const DEFAULT_EMOJI_KEYS = DEFAULT_EMOJI_NAMES.map((name) => `${UNICODE_EMOJI_USAGE_KEY_PREFIX}${name}`);
 
 function reactionUsageOrGeneral(message: EmojiPickerState): EmojiPickerState['usage'] {

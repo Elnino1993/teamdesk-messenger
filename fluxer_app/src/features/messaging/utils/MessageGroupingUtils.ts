@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import {dayLabel} from '@app/features/teamdesk/TeamDeskTime';
 import Authentication from '@app/features/auth/state/Authentication';
 import type {Channel} from '@app/features/channel/models/Channel';
 import type {Message} from '@app/features/messaging/models/MessagingMessage';
@@ -180,7 +181,7 @@ export function createChannelStream(props: {
 			const dateString = DateUtils.getFormattedFullDate(message.timestamp);
 			stream.push({
 				type: ChannelStreamType.DIVIDER,
-				content: dateString,
+				content: dayLabel(message.timestamp),
 				contentKey: dateString,
 			});
 			lastDateDividerTimestamp = message.timestamp;

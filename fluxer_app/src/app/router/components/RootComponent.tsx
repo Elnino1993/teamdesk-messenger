@@ -402,7 +402,6 @@ export const RootComponent: React.FC<{children?: React.ReactNode}> = observer(({
 					)}
 					{showBottomNav && currentUser && (
 						<MobileBottomNav
-							currentUser={currentUser}
 							inert={bottomNavUnderChat}
 							data-flx="app.router.root-component.mobile-bottom-nav"
 						/>

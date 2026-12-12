@@ -24,6 +24,7 @@ export const ChannelViewScaffold: React.FC<ChannelViewScaffoldProps> = ({
 	chatAreaInert = false,
 }) => {
 	return (
+		<div className="td-split">
 		<div
 			className={clsx(styles.channelGrid, className)}
 			data-voice-text-split-view={voiceTextSplitView ? 'true' : undefined}
@@ -45,6 +46,8 @@ export const ChannelViewScaffold: React.FC<ChannelViewScaffoldProps> = ({
 				>
 					{chatArea}
 				</div>
+			</div>
+		</div>
 				{sidePanel != null && (
 					<div
 						className={styles.sidePanelSlot}
@@ -54,7 +57,6 @@ export const ChannelViewScaffold: React.FC<ChannelViewScaffoldProps> = ({
 						{sidePanel}
 					</div>
 				)}
-			</div>
 		</div>
 	);
 };

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import {showsTeamDeskLogin, TeamDeskLogin} from '@app/features/teamdesk/pages/TeamDeskLogin';
 import {Routes} from '@app/app/Routes';
 import {readHashParam} from '@app/features/app/hooks/useHashParam';
 import {runtimeInstanceKey} from '@app/features/app/state/InstanceSnapshotStore';
@@ -131,6 +132,9 @@ const LoginPageContainer = observer(() => {
 				data-flx="auth.login-page.login-page-container.sign-in-link-page"
 			/>
 		);
+	}
+	if (loginState !== LoginState.MFA && showsTeamDeskLogin(window.location.search)) {
+		return <TeamDeskLogin redirectTo={safeRedirectTarget(new URLSearchParams(window.location.search).get('redirect_to'))} />;
 	}
 	return (
 		<>

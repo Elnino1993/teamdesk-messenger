@@ -97,7 +97,8 @@ export function useConnectionNotice(): ConnectionNotice | null {
 	if (Nagbar.forceHideConnectionNotice) {
 		return null;
 	}
-	let connectionUnavailable = reconnecting;
+	// TeamDesk: a lost connection is announced inside the chat (TeamDeskPinnedBar)
+	let connectionUnavailable = false;
 	if (booting) {
 		connectionUnavailable = bootStalled;
 	}
