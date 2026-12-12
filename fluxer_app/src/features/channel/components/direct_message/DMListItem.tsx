@@ -239,10 +239,8 @@ const ResolvedDMListItem = observer(function ResolvedDMListItem({
 		if (Accessibility.dmMessagePreviewMode === DMMessagePreviewMode.ALL) {
 			return true;
 		}
-		if (Accessibility.dmMessagePreviewMode === DMMessagePreviewMode.UNREAD_ONLY) {
-			return hasUnreadMessages();
-		}
-		return false;
+		// TeamDesk: the chat list always shows the latest message; only an explicit "none" turns it off
+		return Accessibility.dmMessagePreviewMode !== DMMessagePreviewMode.NONE;
 	})();
 	const getMessagePreview = (): React.ReactNode | null => {
 		if (!lastMessage) return null;

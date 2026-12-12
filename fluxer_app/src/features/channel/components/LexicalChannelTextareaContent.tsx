@@ -6,7 +6,6 @@ import {ConfirmModal} from '@app/features/app/components/dialogs/ConfirmModal';
 import {reportSkeletonComposerLayout} from '@app/features/app/components/skeleton/SkeletonLayoutMemory';
 import {useContextMenuHoverState} from '@app/features/app/hooks/useContextMenuHoverState';
 import {useSkeletonLayoutReport} from '@app/features/app/hooks/useSkeletonLayoutMemoryCapture';
-import RuntimeConfig from '@app/features/app/state/RuntimeConfig';
 import {Limits} from '@app/features/app/utils/UserLimits';
 import {registerBootFrameComposer} from '@app/features/boot_state/BootDomFrame';
 import {fetchSlowmodeState} from '@app/features/channel/commands/ChannelCommands';
@@ -318,11 +317,13 @@ export const LexicalChannelTextareaContent = observer(
 			}
 			setIsFocused(false);
 		}, [inputSuppressed]);
-		const showGifButton = Accessibility.showGifButton && RuntimeConfig.gifEnabled;
-		const showMemesButton = Accessibility.showMemesButton;
-		const showStickersButton = Accessibility.showStickersButton;
+		// TeamDesk: the composer looks the same for everyone, whatever older account settings say.
+		// GIFs, saved media and stickers are tabs of the emoji picker.
+		const showGifButton = false;
+		const showMemesButton = false;
+		const showStickersButton = false;
 		const showEmojiButton = Accessibility.showEmojiButton;
-		const showMessageSendButton = Accessibility.showMessageSendButton;
+		const showMessageSendButton = true;
 		const desktopComposerActionCount = [
 			showAllButtons && showGifButton,
 			showAllButtons && showMemesButton,

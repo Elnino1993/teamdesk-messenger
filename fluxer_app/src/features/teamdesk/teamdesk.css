@@ -569,3 +569,11 @@ html[data-td-palette] [data-flx='channel.channel-view.channel-view-scaffold.div'
 		max-width: 88%;
 	}
 }
+
+/* ---------- 13. Settings for buttons that are now a fixed part of the composer ---------- */
+[data-flx='user.advanced-settings-tab.switch-group-item.gif-button'],
+[data-flx='user.advanced-settings-tab.switch-group-item.media-button'],
+[data-flx='user.advanced-settings-tab.switch-group-item.stickers-button'],
+[data-flx='user.advanced-settings-tab.switch-group-item.send-button'] {
+	display: none;
+}

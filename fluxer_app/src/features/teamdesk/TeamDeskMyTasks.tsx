@@ -58,7 +58,7 @@ export const TeamDeskMyTasks: React.FC = () => {
 					<a className={styles.task} href={task.url} target="_blank" rel="noopener noreferrer">
 						<span className={styles.title}>{task.title}</span>
 						<span className={styles.meta}>
-							<code>{task.key}</code>
+							<code className={styles.key}>{task.key}</code>
 							{STATUS_LABEL[task.status] ?? task.status}
 						</span>
 					</a>
