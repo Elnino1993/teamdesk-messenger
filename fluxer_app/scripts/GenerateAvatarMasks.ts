@@ -307,7 +307,7 @@ output += `			<mask id="flx-mask-presence-online" maskContentUnits="objectBoundi
 				<ellipse fill="black" cx="0.5" cy="${DESIGN_RULES.mobileWheelY}" rx="${DESIGN_RULES.mobileWheelRadius}" ry="${(DESIGN_RULES.mobileWheelRadius * DESIGN_RULES.mobileAspectRatio).toFixed(3)}" />
 			</mask>
 			<mask id="flx-mask-avatar-plain" maskContentUnits="objectBoundingBox" viewBox="0 0 1 1">
-				<circle fill="white" cx="0.5" cy="0.5" r="0.5" />
+				<rect fill="white" x="0" y="0" width="1" height="1" rx="0.32" ry="0.32" />
 			</mask>
 		</defs>
 	</svg>

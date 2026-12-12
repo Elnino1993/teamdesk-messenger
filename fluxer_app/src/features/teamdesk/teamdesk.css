@@ -190,6 +190,16 @@ html[data-td-palette] [data-flx='teamdesk.dm-item-time'] {
 	font-size: 11.5px;
 	flex: none;
 }
+/* the close button takes the place of the time on hover, so the time can sit at the edge */
+html[data-td-palette] [data-flx='channel.direct-message.dm-list-item.dm-item-close-button.remove-channel'] {
+	position: absolute;
+	inset-inline-end: 6px;
+	bottom: 6px;
+	background: var(--td-p4);
+}
+html[data-td-palette] [data-flx^='channel.direct-message.dm-list-item.dm-item'][data-flx*='navigate-to'] {
+	position: relative;
+}
 
 /* ---------- 6. Chat header ---------- */
 html[data-td-palette] [data-flx^='channel.channel-header.dm-name-wrapper'],
@@ -342,9 +352,11 @@ html[data-td-palette] [data-flx='threads.message-thread-chip.count'] {
 /* ---------- 11. Room for the pinned strip under the header ---------- */
 html[data-td-palette] [data-flx='channel.channel-view.channel-view-scaffold.channel-grid']:has([data-flx='teamdesk.pinned-bar']) {
 	grid-template-rows: auto minmax(0, 1fr);
+	grid-template-columns: minmax(0, 1fr);
 }
 html[data-td-palette] [data-flx='channel.channel-view.channel-view-scaffold.div']:has([data-flx='teamdesk.pinned-bar']) {
 	height: auto;
+	min-width: 0;
 }
 
 /* ---------- 12. Phone ---------- */

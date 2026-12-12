@@ -246,7 +246,9 @@ export const TeamDeskInbox: React.FC = observer(() => {
 			<button type="button" className={styles.search} onClick={() => QuickSwitcher.show()}>
 				<MagnifyingGlassIcon />
 				<span>Поиск по всему</span>
-				<KeybindHint action="nav_quick_switcher" />
+				<span className={styles.shortcutKey}>
+					<KeybindHint action="nav_quick_switcher" />
+				</span>
 			</button>
 			<div className={styles.filters} role="group" aria-label="Фильтр чатов">
 				{FILTERS.map(({value, label}) => (

@@ -8,7 +8,7 @@ import Authentication from '@app/features/auth/state/Authentication';
 import {UnreadDividerSlot} from '@app/features/channel/components/UnreadDividerSlot';
 import type {Channel} from '@app/features/channel/models/Channel';
 import type {Message} from '@app/features/messaging/models/MessagingMessage';
-import type {MessagePreviewContext} from '@fluxer/constants/src/ChannelConstants';
+import {type MessagePreviewContext, MessageTypes} from '@fluxer/constants/src/ChannelConstants';
 import {observer} from 'mobx-react-lite';
 import type React from 'react';
 import {Fragment, memo, useMemo} from 'react';
@@ -41,6 +41,9 @@ export interface MessageGroupProps {
 	renderMessageWrapper?: (props: MessageGroupRenderWrapperProps) => React.ReactNode;
 	getMessageHeadingActivate?: (message: Message) => (() => void) | undefined;
 }
+
+// calls, pins and other system lines keep their icon and stay on the left
+const OWN_BUBBLE_TYPES: ReadonlySet<number | undefined> = new Set([MessageTypes.DEFAULT, MessageTypes.REPLY]);
 
 const MessageGroupBase: React.FC<MessageGroupProps> = observer((props) => {
 	const {
@@ -159,7 +162,7 @@ const MessageGroupBase: React.FC<MessageGroupProps> = observer((props) => {
 			data-jump-sequence-id={jumpTicket}
 			data-group-id={groupId}
 			// TeamDesk: own messages render as right-aligned bubbles, threads stay flat
-			data-td-own={!channel.isThread() && messages[0]?.author.id != null && messages[0]?.author.id === Authentication.currentUserId ? 'true' : undefined}
+			data-td-own={!channel.isThread() && OWN_BUBBLE_TYPES.has(messages[0]?.type) && messages[0]?.author.id != null && messages[0]?.author.id === Authentication.currentUserId ? 'true' : undefined}
 			data-flx="channel.message-group.group"
 		>
 			{renderedMessages}
