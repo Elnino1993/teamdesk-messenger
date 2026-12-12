@@ -670,7 +670,8 @@ class Accessibility {
 	alwaysUnderlineLinks = false;
 	dimStrikethroughText = true;
 	enableTextSelection = false;
-	showMessageSendButton = false;
+	// TeamDesk: the send button is part of the composer design
+	showMessageSendButton = true;
 	showTextareaFocusRing = true;
 	hideKeyboardHints = false;
 	syncReducedMotionWithSystem = true;

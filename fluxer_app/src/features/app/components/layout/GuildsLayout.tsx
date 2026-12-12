@@ -2340,7 +2340,7 @@ export const GuildsLayout = observer(({children}: {children: React.ReactNode}) =
 					{nagbars}
 				</div>
 			)}
-			{!isVoiceCallFullscreenActive && (!mobileLayout.enabled || showGuildListOnMobile) && (
+			{!isVoiceCallFullscreenActive && mobileLayout.enabled && showGuildListOnMobile && (
 				<GuildList key="guild-list" inert={mobileUnderlayInert} data-flx="app.guilds-layout.guild-list" />
 			)}
 			<div

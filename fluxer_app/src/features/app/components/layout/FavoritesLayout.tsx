@@ -13,6 +13,7 @@ import Favorites from '@app/features/messaging/state/Favorites';
 import Navigation from '@app/features/navigation/state/Navigation';
 import SelectedChannel from '@app/features/navigation/state/SelectedChannel';
 import {useParams} from '@app/features/platform/components/router/RouterReact';
+import {TeamDeskBackToInbox} from '@app/features/teamdesk/TeamDeskBackToInbox';
 import MobileLayout from '@app/features/ui/state/MobileLayout';
 import VoiceCallFullscreen from '@app/features/voice/state/VoiceCallFullscreen';
 import {observer} from 'mobx-react-lite';
@@ -43,7 +44,12 @@ export const FavoritesLayout = observer(({children}: {children: React.ReactNode}
 			<div className={styles.guildLayoutContainer} data-flx="app.favorites-layout.guild-layout-container">
 				<div className={styles.guildLayoutContent} data-flx="app.favorites-layout.guild-layout-content">
 					<GuildSidebar
-						header={<FavoritesGuildHeader data-flx="app.favorites-layout.favorites-guild-header" />}
+						header={
+							<>
+								<TeamDeskBackToInbox />
+								<FavoritesGuildHeader data-flx="app.favorites-layout.favorites-guild-header" />
+							</>
+						}
 						content={<FavoritesChannelListContent data-flx="app.favorites-layout.favorites-channel-list-content" />}
 						data-flx="app.favorites-layout.guild-sidebar"
 					/>
@@ -97,7 +103,12 @@ export const FavoritesLayout = observer(({children}: {children: React.ReactNode}
 		<div className={styles.guildLayoutContainer} data-flx="app.favorites-layout.guild-layout-container--4">
 			<div className={styles.guildLayoutContent} data-flx="app.favorites-layout.guild-layout-content--2">
 				<GuildSidebar
-					header={<FavoritesGuildHeader data-flx="app.favorites-layout.favorites-guild-header--3" />}
+					header={
+							<>
+								<TeamDeskBackToInbox />
+								<FavoritesGuildHeader data-flx="app.favorites-layout.favorites-guild-header--3" />
+							</>
+						}
 					content={<FavoritesChannelListContent data-flx="app.favorites-layout.favorites-channel-list-content--3" />}
 					data-flx="app.favorites-layout.guild-sidebar--3"
 				/>

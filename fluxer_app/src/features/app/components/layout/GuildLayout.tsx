@@ -32,6 +32,7 @@ import Permission from '@app/features/permissions/state/Permission';
 import * as PermissionUtils from '@app/features/permissions/utils/PermissionUtils';
 import {useParams} from '@app/features/platform/components/router/RouterReact';
 import {ComponentBus} from '@app/features/platform/utils/ComponentBus';
+import {TeamDeskInbox} from '@app/features/teamdesk/TeamDeskInbox';
 import * as ModalCommands from '@app/features/ui/commands/ModalCommands';
 import {modal} from '@app/features/ui/commands/ModalCommands';
 import * as NagbarCommands from '@app/features/ui/commands/NagbarCommands';
@@ -653,7 +654,7 @@ export const GuildLayout = observer(({children}: {children: React.ReactNode}) =>
 				>
 					{guildNagbars}
 					<div className={styles.guildLayoutContent} data-flx="app.guild-layout.guild-layout-content--4">
-						<GuildNavbar guild={guild!} data-flx="app.guild-layout.guild-navbar--2" />
+						<TeamDeskInbox />
 						<div className={styles.guildMainContent} data-flx="app.guild-layout.guild-main-content--6">
 							<GuildUnavailable
 								icon={SmileySadIcon}
@@ -698,7 +699,7 @@ export const GuildLayout = observer(({children}: {children: React.ReactNode}) =>
 			>
 				{guildNagbars}
 				<div className={styles.guildLayoutContent} data-flx="app.guild-layout.guild-layout-content--6">
-					<GuildNavbar guild={guild!} data-flx="app.guild-layout.guild-navbar--3" />
+					<TeamDeskInbox />
 					<div className={styles.guildMainContent} data-flx="app.guild-layout.guild-main-content--8">
 						{children}
 					</div>

@@ -1,0 +1,49 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+.inbox { display: flex; flex-direction: column; height: 100%; min-height: 0; width: var(--layout-sidebar-width); min-width: 0; background: var(--background-secondary); }
+.inbox button { font: inherit; border: 0; cursor: pointer; }
+.inbox button:focus-visible { outline: 2px solid var(--brand-primary); outline-offset: 2px; }
+.workspace { display: flex; align-items: center; gap: 10px; padding: 14px 14px 10px; }
+.logo { width: 34px; height: 34px; border-radius: 10px; background: var(--background-textarea); display: grid; grid-template-columns: repeat(3, 5px); gap: 2px; place-content: center; flex: none; }
+.logo i { width: 5px; height: 5px; border-radius: 1.4px; background: var(--text-primary); }
+.logo i:nth-child(2), .logo i:nth-child(4) { opacity: .5; }
+.logo i:nth-child(3) { opacity: .25; }
+.logo i:nth-child(5) { background: var(--brand-primary); }
+.workspaceText { min-width: 0; }
+.workspaceText b { display: block; font-size: 16px; font-weight: 700; line-height: 1.25; color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.workspaceText small { display: block; font-size: 12px; color: var(--text-primary-muted); }
+.compose { margin-inline-start: auto; width: 34px; height: 34px; border-radius: 10px; background: var(--brand-primary); color: #fff; display: grid; place-items: center; font-size: 17px; flex: none; }
+.compose svg { width: 17px; height: 17px; }
+.compose:hover { background: var(--brand-secondary); }
+.search { margin: 0 12px; display: flex; align-items: center; gap: 8px; background: var(--background-textarea); border-radius: 10px; padding: 9px 12px; color: var(--text-primary-muted); text-align: start; }
+.inbox .search { font-size: 14px; }
+.search svg { width: 16px; height: 16px; flex: none; }
+.search > span:first-of-type { flex: 1; }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 12px 6px; }
+.inbox .chip { font-size: 12.5px; }
+.chip { display: flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; background: var(--background-textarea); color: var(--text-primary-muted); }
+.chip:hover { color: var(--text-primary); }
+.inbox .chipOn, .inbox .chipOn:hover { background: var(--text-primary); color: var(--background-primary); font-weight: 600; }
+.chip em { font-style: normal; font-size: 11px; font-weight: 700; background: var(--brand-primary); color: #fff; border-radius: 999px; padding: 0 6px; }
+.scroller { flex: 1; min-height: 0; }
+.content { padding: 2px 8px calc(var(--layout-user-area-overlay-height, 0px) + 8px); }
+.section { display: flex; align-items: center; gap: 2px; padding: 12px 8px 6px; color: var(--text-primary-muted); }
+.sectionLabel, .sectionToggle { font-size: 12px; font-weight: 600; }
+.inbox .sectionToggle { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; padding: 0; background: none; color: inherit; font-size: 12px; font-weight: 600; }
+.caret, .caretClosed { width: 11px; height: 11px; transition: transform 0.15s ease-out; }
+.caretClosed { transform: rotate(-90deg); }
+.sectionAction { width: 24px; height: 24px; border-radius: 7px; display: grid; place-items: center; background: none; color: inherit; }
+.sectionAction svg { width: 14px; height: 14px; }
+.sectionAction:hover { background: var(--background-modifier-hover); color: var(--text-primary); }
+.shortcuts { display: flex; gap: 4px; padding: 6px 4px 0; }
+.inbox .shortcut { font-size: 12.5px; }
+.shortcut { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 7px 6px; border-radius: 9px; background: none; color: var(--text-primary-muted); }
+.shortcut svg { width: 16px; height: 16px; flex: none; }
+.shortcut:hover { background: var(--background-modifier-hover); color: var(--text-primary); }
+.shortcutOn { background: var(--background-modifier-selected); color: var(--text-primary); }
+.empty { padding: 24px 12px; font-size: 13.5px; line-height: 1.5; color: var(--text-primary-muted); text-align: center; }
+.inbox .emptyAction { font-size: 14px; }
+.emptyAction { width: 100%; padding: 9px 10px; border-radius: 9px; text-align: start; background: none; color: var(--text-link); }
+.emptyAction:hover { background: var(--background-modifier-hover); }
+@media (prefers-reduced-motion: reduce) { .caret, .caretClosed { transition: none; } }
+.back { display: flex; align-items: center; gap: 8px; width: 100%; padding: 12px 16px; border: 0; background: none; cursor: pointer; font: inherit; font-size: 14px; color: var(--text-primary-muted); }
+.back:hover { color: var(--text-primary); background: var(--background-modifier-hover); }

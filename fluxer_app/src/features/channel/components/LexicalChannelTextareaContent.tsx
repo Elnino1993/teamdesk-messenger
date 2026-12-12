@@ -123,6 +123,7 @@ import {SlashCommandIcon} from '@app/features/ui/components/icons/SlashCommandIc
 import {openPopout} from '@app/features/ui/popover/PopoverPopout';
 import ContextMenuState from '@app/features/ui/state/ContextMenu';
 import KeyboardMode from '@app/features/ui/state/KeyboardMode';
+import {TeamDeskFormatBar} from '@app/features/teamdesk/TeamDeskFormatBar';
 import MobileLayout from '@app/features/ui/state/MobileLayout';
 import Users from '@app/features/user/state/Users';
 import {openVoiceMessageComposerModal} from '@app/features/voice/components/VoiceMessageComposerModal';
@@ -1394,6 +1395,9 @@ export const LexicalChannelTextareaContent = observer(
 							/>,
 							styles.collapsibleSection,
 						)}
+					{!bare && !mobileLayout.enabled && (
+						<TeamDeskFormatBar handleRef={handleRef} disabled={textareaInputDisabled} />
+					)}
 					{renderSection(
 						<flx-channel-textarea-box
 							className={flxElementClassName(

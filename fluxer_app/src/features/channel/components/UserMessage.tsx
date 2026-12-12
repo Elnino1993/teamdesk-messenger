@@ -679,6 +679,16 @@ export const UserMessage = observer(() => {
 						{renderMessageContent()}
 					</div>
 					{!isEditing && <TeamDeskTaskChips content={message.content} />}
+					{!isEditing && (
+						<time
+							className="td-bubble-time"
+							dateTime={message.timestamp.toISOString()}
+							title={formattedDate}
+							data-flx="teamdesk.bubble-time"
+						>
+							{DateUtils.getFormattedTime(message.timestamp)}
+						</time>
+					)}
 				</div>
 			)}
 			{shouldGroup && (

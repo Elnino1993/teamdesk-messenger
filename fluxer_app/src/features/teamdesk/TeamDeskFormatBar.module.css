@@ -1,0 +1,7 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+.bar { display: flex; gap: 2px; padding: 6px 8px 0; }
+.bar button { width: 30px; height: 28px; display: grid; place-items: center; border: 0; border-radius: 7px; background: none; color: var(--text-primary-muted); cursor: pointer; }
+.bar button:hover { background: var(--background-modifier-hover); color: var(--text-primary); }
+.bar button:focus-visible { outline: 2px solid var(--brand-primary); }
+.bar button:disabled { opacity: .4; cursor: default; }
+.bar svg { width: 15px; height: 15px; }

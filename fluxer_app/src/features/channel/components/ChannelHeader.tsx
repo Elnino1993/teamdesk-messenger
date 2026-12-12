@@ -95,6 +95,7 @@ import Relationships from '@app/features/relationship/state/Relationships';
 import type {SearchSegment} from '@app/features/search/utils/SearchSegmentManager';
 import {remFromPx} from '@app/features/theme/layout/RemFromPx';
 import markupStyles from '@app/features/theme/styles/Markup.module.css';
+import {TeamDeskHeaderSubtitle} from '@app/features/teamdesk/TeamDeskHeaderSubtitle';
 import {ThreadContextMenu} from '@app/features/threads/components/ThreadContextMenu';
 import {
 	hasThreadsButton,
@@ -846,6 +847,7 @@ export const ChannelHeader = observer(
 										{directMessageName}
 									</span>
 								</Tooltip>
+								<TeamDeskHeaderSubtitle channel={channel} />
 								{isBotDMRecipient && (
 									<UserTag
 										className={styles.userTag}
@@ -894,6 +896,7 @@ export const ChannelHeader = observer(
 											{groupDMName}
 										</span>
 									</Tooltip>
+									<TeamDeskHeaderSubtitle channel={channel} />
 								</div>
 							</div>
 							<PencilIcon
@@ -947,6 +950,7 @@ export const ChannelHeader = observer(
 							className={styles.channelIcon}
 							data-flx="channel.channel-header.channel-icon--3"
 						/>
+						<span className="td-header-title">
 						<Tooltip
 							text={isGuildChannelNameOverflowing && channelName ? channelName : ''}
 							data-flx="channel.channel-header.tooltip--8"
@@ -959,6 +963,8 @@ export const ChannelHeader = observer(
 								{channelName}
 							</span>
 						</Tooltip>
+						<TeamDeskHeaderSubtitle channel={channel} />
+						</span>
 						{!isMobile && (
 							<ChannelFollowButton
 								channel={channel}

@@ -126,24 +126,21 @@ html[data-td-palette] [data-td-own] [data-flx^='channel.user-message.message-tex
 
 /* ---------- 3. Chat list ---------- */
 html[data-td-palette] [data-flx^='channel.direct-message.dm-list-item.dm-item'][data-flx*='navigate-to'] {
-	border-radius: 12px;
-	margin: 1px 8px;
-	min-height: 58px;
-	padding-left: 8px;
-	padding-right: 8px;
+	border-radius: 10px;
+	margin: 0;
+	width: 100%;
+	min-height: 54px;
+	padding: 7px 8px;
 }
-/* the selected chat is filled with the accent, like Telegram */
 html[data-td-palette] [data-flx^='channel.direct-message.dm-list-item.dm-item'][data-flx*='navigate-to'][class*='dmItemSelected'] {
-	background: var(--td-accent) !important;
-}
-html[data-td-palette] [class*='dmItemSelected'] [data-flx^='channel.direct-message.dm-list-item'] {
-	color: #fff !important;
+	background: var(--td-p4) !important;
+	box-shadow: inset 0 0 0 1px var(--border-color);
 }
 html[data-td-palette] [data-flx^='channel.direct-message.dm-list-item.dm-item-avatar-wrapper'] {
 	zoom: 1.25;
 }
 html[data-td-palette] [data-flx^='channel.direct-message.dm-list-item.dm-item-name'] {
-	font-size: 15px;
+	font-size: 14.5px;
 	font-weight: 600;
 }
 
@@ -163,4 +160,132 @@ html[data-td-palette] [data-flx='channel.channel-message-stream.render-channel-s
 	font-size: 12.5px;
 	text-transform: none;
 	letter-spacing: 0;
+}
+
+/* ---------- 5. Desktop frame: no community rail, one left column ---------- */
+html[data-td-palette]:not(.mobile-layout) [data-flx='app.guilds-layout.guilds-layout']:not([class*='Mobile']) {
+	--layout-guild-list-width: 0px;
+	--layout-sidebar-width: 340px;
+}
+
+/* ---------- 6. Chat header ---------- */
+html[data-td-palette] [data-flx^='channel.channel-header.dm-name-wrapper'],
+.td-header-title {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0;
+	min-width: 0;
+	max-width: 28rem;
+}
+html[data-td-palette] [data-flx^='channel.channel-header.channel-name'] {
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.3;
+	margin-inline-start: 0;
+	max-width: 100%;
+}
+html[data-td-palette] [data-flx='teamdesk.header-subtitle'] {
+	font-size: 12.5px;
+	line-height: 1.3;
+	font-weight: 400;
+	color: var(--text-primary-muted);
+}
+html[data-td-palette] [data-flx='channel.channel-header.channel-icon--3'] {
+	box-sizing: border-box;
+	width: 40px;
+	height: 40px;
+	padding: 10px;
+	margin-inline-end: 12px;
+	border-radius: 12px;
+	background: var(--td-p3);
+}
+
+/* ---------- 7. Time and name inside the bubble, avatar at its foot ---------- */
+html[data-td-palette] [data-flx='channel.user-message.message-content--2'] {
+	display: block;
+}
+html[data-td-palette] [data-flx='channel.user-message.message-content--2'] [data-flx='channel.user-message.message-text--2'] {
+	display: inline;
+	overflow: visible;
+}
+html[data-td-palette] [data-flx='channel.user-message.message-content--2'] [data-flx='channel.user-message.message-text--2'] > div {
+	display: inline;
+}
+.td-bubble-time {
+	float: inline-end;
+	margin: 8px 0 -2px 10px;
+	font-size: 11.5px;
+	line-height: 1.2;
+	color: var(--text-primary-muted);
+	user-select: none;
+}
+html[data-td-palette] [data-td-own] .td-bubble-time {
+	color: rgb(255 255 255 / 0.76);
+}
+/* the bubble carries the time, so the date beside the name and the hover time are redundant */
+html[data-td-palette] [data-flx='channel.user-message.message-content--2'] [data-flx='channel.user-message.message-timestamp--2'],
+html[data-td-palette] [data-flx='channel.user-message.message-author-info--3'] {
+	display: none;
+}
+html[data-td-palette] [data-flx='channel.user-message.message-author-info--2'] {
+	font-size: 13px;
+	line-height: 1.4;
+	min-height: 0;
+}
+html[data-td-palette] [data-flx='channel.user-message.message-avatar--2'] {
+	align-self: end;
+}
+html[data-td-palette] [data-td-own] [data-flx='channel.user-message.message-avatar--2'] {
+	display: none;
+}
+html[data-td-palette] [data-td-own] [data-flx='channel.user-message.message-content--2'] {
+	border-end-end-radius: 5px;
+}
+html[data-td-palette] [data-flx='channel.message-group.group']:not([data-td-own]) [data-flx='channel.user-message.message-content--2'] {
+	border-end-start-radius: 5px;
+}
+
+/* ---------- 8. Composer: formatting row, text, then buttons with Send ---------- */
+html[data-td-palette] [data-flx='channel.lexical-channel-textarea-content.main-wrapper-dense']:has([data-flx='channel.textarea.textarea-buttons.textarea-button.submit--2']) {
+	grid-template-columns: auto minmax(0, 1fr);
+	row-gap: 4px;
+	padding: 4px 8px 8px;
+}
+html[data-td-palette] [data-flx='channel.lexical-channel-textarea-content.main-wrapper-dense']:has([data-flx='channel.textarea.textarea-buttons.textarea-button.submit--2']) > [data-flx='channel.lexical-channel-textarea-content.content-area-dense'] {
+	grid-column: 1 / -1;
+	grid-row: 1;
+	padding-inline: 6px;
+}
+html[data-td-palette] [data-flx='channel.lexical-channel-textarea-content.main-wrapper-dense']:has([data-flx='channel.textarea.textarea-buttons.textarea-button.submit--2']) > [data-flx='channel.lexical-channel-textarea-content.upload-button-column'] {
+	grid-column: 1;
+	grid-row: 2;
+}
+html[data-td-palette] [data-flx='channel.lexical-channel-textarea-content.main-wrapper-dense']:has([data-flx='channel.textarea.textarea-buttons.textarea-button.submit--2']) > [data-flx='channel.textarea.textarea-buttons.button-container-dense'] {
+	grid-column: 2;
+	grid-row: 2;
+}
+html[data-td-palette] [data-flx='channel.textarea.textarea-buttons.divider'] {
+	background: none;
+	flex: 1;
+}
+html[data-td-palette] [data-flx='channel.textarea.textarea-buttons.textarea-button.submit--2'] {
+	width: auto;
+	height: 34px;
+	padding: 0 14px;
+	gap: 8px;
+	display: inline-flex;
+	flex-direction: row-reverse;
+	align-items: center;
+	border-radius: 10px;
+	background: var(--td-accent);
+	color: #fff;
+	font-size: 13.5px;
+	font-weight: 600;
+}
+html[data-td-palette] [data-flx='channel.textarea.textarea-buttons.textarea-button.submit--2']::after {
+	content: 'Отправить';
+}
+html[data-td-palette] [data-flx='channel.textarea.textarea-buttons.textarea-button.submit--2']:disabled {
+	opacity: 0.45;
 }

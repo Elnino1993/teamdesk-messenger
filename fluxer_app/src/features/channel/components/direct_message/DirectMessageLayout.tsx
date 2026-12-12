@@ -12,6 +12,7 @@ import {DIRECT_MESSAGES_DESCRIPTOR} from '@app/features/i18n/utils/CommonMessage
 import {RecentMentionsPage} from '@app/features/messaging/components/pages/RecentMentionsPage';
 import {SavedMessagesPage} from '@app/features/messaging/components/pages/SavedMessagesPage';
 import {useLocation, useParams} from '@app/features/platform/components/router/RouterReact';
+import {TeamDeskInbox} from '@app/features/teamdesk/TeamDeskInbox';
 import MobileLayout from '@app/features/ui/state/MobileLayout';
 import Users from '@app/features/user/state/Users';
 import VoiceCallFullscreen from '@app/features/voice/state/VoiceCallFullscreen';
@@ -136,7 +137,7 @@ export const DMLayout = observer(({children}: DMLayoutProps) => {
 				data-jump-section="channels"
 				data-flx="channel.direct-message.dm-layout.dm-list-column--2"
 			>
-				<DMList data-flx="channel.direct-message.dm-layout.dm-list--2" />
+				<TeamDeskInbox />
 			</nav>
 			<div className={styles.contentColumn} data-flx="channel.direct-message.dm-layout.content-column--2">
 				<main className={styles.contentInner} data-flx="channel.direct-message.dm-layout.content-inner--2">
