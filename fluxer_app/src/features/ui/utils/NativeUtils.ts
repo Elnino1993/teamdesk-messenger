@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import {markLeavingPage} from '@app/features/app/utils/LeavingPage';
 import {isApiAttachmentUrl} from '@app/features/messaging/utils/ApiAttachmentUrl';
 import {attachmentUrlMayNeedRefresh} from '@app/features/messaging/utils/AttachmentCdnUrl';
 import {unwrapDesktopLocalResourceURL} from '@app/features/messaging/utils/DesktopLocalResourceTarget';
@@ -191,6 +192,7 @@ export async function navigateToExternalURL(url: string): Promise<void> {
 	if (hasUnavailableElectronNativeContext()) {
 		throw new Error('Desktop external navigation bridge is unavailable');
 	}
+	markLeavingPage();
 	window.location.assign(safeUrl);
 }
 

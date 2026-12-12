@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import {isLeavingPage} from '@app/features/app/utils/LeavingPage';
 import * as RouterUtils from '@app/features/navigation/utils/RouterUtils';
 import {useEffect, useRef} from 'react';
 
@@ -135,7 +136,8 @@ export function useModalBackHandler(onClose: () => void, disableHistoryManagemen
 				historyEntryPushedRef.current &&
 				!closedViaBackButtonRef.current &&
 				isActiveModalHistoryEntry &&
-				isStillOnModalUrl
+				isStillOnModalUrl &&
+				!isLeavingPage()
 			) {
 				historyEntryPushedRef.current = false;
 				globalCleanupInProgress = true;
